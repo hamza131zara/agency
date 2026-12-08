@@ -103,3 +103,55 @@ The latest documentation head is `3a8ee3f37051b2d5408fe0d39d5b04a9858e573d`. Wor
 - Netlify Deploy Preview header/pages checks: in progress.
 
 The overall workflow and preview are not yet complete. No failure was reported at this checkpoint. No production deployment occurred.
+
+
+## Post-approval progress — 8 December 2026
+
+### Documentation baseline
+- Owner review approved.
+- PR #58 was marked ready and squash-merged to `main`.
+- Merge commit: `61d6bab337c3e1398d82695fb1ce0917eca27404`.
+- PR-head workflow #48081795186 passed `validate`, `browser-and-accessibility` and `automation-sandbox`.
+- Netlify preview header rule passed; redirect/pages checks were neutral for documentation-only changes.
+
+### Route/navigation audit
+- Compared primary navigation across all 30 HTML routes.
+- Nested service, Work and Product pages use the expected parent navigation links and active states.
+- About/Approach/Team are intentionally represented by the About navigation state.
+- No missing same-page hash targets were found in the inspected pages.
+- The merge push's `validate` job passed the repository's full local-link/fragment validator.
+
+### Release-governance finding
+`docs/LAUNCH_APPROVALS.json` remains `blocked-pending-owner-inputs`. Production provider/domain/commit mapping, DNS, SSL, backup, legal, monitored inbox, delivery test and manual approvals remain unverified/false. Direct public-domain fetch was unavailable; no production mapping is asserted.
+
+### Follow-up test-only remediation
+Created `fix/redesign-r1-product-route-qa-coverage` and added the five product detail routes to both responsive and accessibility Playwright route lists. Awaiting PR-head CI before marking R1-F04 resolved.
+
+### Current R1 boundary
+R1.2 source review is complete, R1.1/R1.3 are substantially complete, but visual, performance, manual accessibility, production mapping and project-asset approval work remains. R1 is not closed.
+
+
+## Visual artifact review — 8 December 2026
+
+Downloaded CI artifact `phase-one-browser-review` (artifact 16177556862) from run #48081795186. It contains 52 PNG screenshots and the Playwright report: 25 routes at desktop 1440px, 25 at mobile 390px, plus homepage at 320px and 768px.
+
+Representative Home, Work, Products and Contact screenshots were inspected. The fixed Ask SDC bubble overlaps content near viewport edges in some screenshots, including mobile atlas/filter areas and right-side desktop controls/forms. Logged as R1-F10 for a dedicated, keyboard-safe responsive fix.
+
+Additional QA limits logged:
+- Axe scans currently use 1440×1000 only (R1-F11).
+- Only critical/serious axe impacts fail the test; moderate/minor findings are not enforced (R1-F12).
+- Full-page captures are 1440/390 across the 25-route list; 320/768 screenshot capture is homepage-only, although responsive overflow checks cover the listed route set at 320/390/768/1440.
+
+R1 remains open pending mobile accessibility review, severity policy, fixed assistant overlap validation, all-route manual review, performance measurement and production deployment verification.
+
+
+### Final main-branch CI result
+
+After the PR #58 merge, main push run [#48082752593](https://github.com/hamza131zara/agency/actions/runs/48082752593) completed successfully on `61d6bab337c3e1398d82695fb1ce0917eca27404`; `validate`, `browser-and-accessibility` and `automation-sandbox` all passed.
+
+PR #59 has a separate 30-route test-coverage change. At the latest check on 8 December, its `validate` and `automation-sandbox` jobs passed and `browser-and-accessibility` was still running on the initial test-change SHA `7224d06fb0f39dea636fc53a1c0858f6c59eee54`.
+
+
+### Production deploy status caveat
+
+PR #58's documentation-only merge pushed commit `61d6bab337c3e1398d82695fb1ce0917eca27404` to `main`. No production promotion was explicitly invoked. However, a connected host can deploy automatically on a main-branch push; direct Netlify dashboard/domain access was unavailable, so whether an automatic production deploy ran remains unverified. Owner must check Netlify production deploy history before the audit records “no production deployment.” The commit changed README/docs only and did not alter website runtime files or Netlify build configuration.

@@ -406,7 +406,7 @@ A draft documentation PR was opened for owner review:
 - Head SHA: `60bfdb68004974d0cf37df1eb3537d61769114a5`
 - Base: `main` at `63bbeb08fcc871792b5e2794a6a5149ae5720b18`
 - Changed files: 11; additions: 1,482; deletions: 0.
-- PR remains draft/open/unmerged.
+- At the time this section was first written, PR #58 was draft/open/unmerged; it was later marked ready and squash-merged. See section 17.
 
 Opening the PR automatically triggered connected checks:
 - GitHub Actions `validate`: passed.
@@ -430,3 +430,116 @@ At the latest status check:
 - Netlify header and changed-page Deploy Preview checks: in progress.
 
 No test failures had been reported in the two still-running jobs at that checkpoint. Do not record the overall run as passed until all jobs and required preview checks finish.
+
+
+## 17. Post-approval R1 progress — 8 December 2026
+
+### Documentation PR acceptance and merge
+
+- Owner approved documentation review.
+- PR #58 was marked ready and squash-merged to `main`.
+- Merge commit: `61d6bab337c3e1398d82695fb1ce0917eca27404`.
+- PR-head workflow run [#48081795186](https://github.com/hamza131zara/agency/actions/runs/48081795186) passed all three required jobs: `validate`, `browser-and-accessibility` and `automation-sandbox`.
+- Netlify PR Deploy Preview: header rules passed; redirect and pages-changed checks completed neutral because the change was documentation-only.
+
+### Route and navigation source review
+
+All 30 current HTML routes were fetched from GitHub and their shared primary navigation was compared:
+- Root routes and legal/404 routes use the expected root-relative navigation structure.
+- Nested service pages use the same navigation destinations with `../` path prefixes and mark Services active.
+- Work details mark Work active.
+- Product details mark Products active.
+- Approach and Team are grouped under the About navigation state.
+- All inspected same-page hash links resolve to IDs within their respective page.
+- The 30-route GitHub Actions `validate` job passed `scripts/validate_site.py`, which checks page metadata, local links and local fragments.
+
+The source review did not execute every menu interaction in a live browser. Existing Playwright tests cover mobile menu opening, Escape close, focus restoration and navigation.
+
+### SEO and release-governance source review
+
+- Repository `sitemap.xml` contains 26 apex-host URLs, matching the 26 indexable route count documented in README.
+- `robots.txt` points to `https://softwaredamagecontrol.com/sitemap.xml`.
+- Privacy, Terms, Disclaimer and 404 remain excluded from the sitemap under their noindex policy.
+- `_headers` and `.htaccess` contain the same base CSP and security-header policy for their respective hosting paths.
+- `netlify.toml` identifies the static build command and `dist` publish directory; `.htaccess` documents the PHP-enabled alternative.
+- `docs/LAUNCH_APPROVALS.json` still records `blocked-pending-owner-inputs`, with provider/plan confirmation, document root, PHP version, SSL, redirect, backup, approved commit, deployment approval, mail delivery, legal review and manual release approvals outstanding.
+
+The public-domain and production deployment check is not closed. Direct access to the domain and DNS lookup were unavailable to this environment; a cached third-party snapshot is not accepted as current proof. The Netlify PR preview proves a preview integration exists, not that the canonical apex domain currently serves this exact commit or that production release is approved.
+
+### QA route-coverage remediation
+
+Finding R1-F04 is being remediated in a separate test-only branch:
+`fix/redesign-r1-product-route-qa-coverage`.
+
+The five product detail pages are being added to:
+- `tests/e2e/responsive.spec.cjs`
+- `tests/e2e/accessibility.spec.cjs`
+
+This brings both route arrays into line with the documented 30-route platform. The fix has not yet been merged; its exact-head CI result must be recorded before closing R1-F04.
+
+### Merge push CI checkpoint
+
+The documentation merge triggered main-branch run [#48082752593](https://github.com/hamza131zara/agency/actions/runs/48082752593) for merge SHA `61d6bab337c3e1398d82695fb1ce0917eca27404`. At the latest inspection, `validate` and `automation-sandbox` had passed while `browser-and-accessibility` was still running. Do not record the entire push run as passed until the browser job completes.
+
+### Updated R1 acceptance status
+
+| Work package | Status | Evidence / remaining work |
+|---|---|---|
+| R1.1 Repository/source map | Substantially complete | Key site, contact, chatbot, test, build and governance paths reviewed; automation-runtime internals remain outside this pass |
+| R1.2 Routes/navigation | Source review complete | All 30 routes and nav structures inspected; CI site validator passed |
+| R1.3 Feature/interaction map | Source review substantially complete | Key shared JS features identified; fresh browser validation still required |
+| R1.4 Portfolio evidence | Partial | Evidence rules reviewed; current project status and owner-approved real assets still pending |
+| R1.5 CI/deployment | Partial | Main workflow and PR workflow reviewed; exact production commit/DNS/hosting mapping remains unverified |
+| R1.6 Accessibility/performance/security | Partial | Automated tests exist; fresh screenshots, performance measurements, manual keyboard/screen-reader and effective deployed headers remain outstanding |
+
+**R1 remains open.** Current progress is suitable to move into the evidence-intake preparation work, but not to declare the maintenance audit accepted or the website production-ready.
+
+
+## 18. CI visual evidence inspection — 8 December 2026
+
+The successful PR #58 browser job uploaded artifact `phase-one-browser-review` (artifact ID `16177556862`, 15.7 MB) in workflow run [#48081795186](https://github.com/hamza131zara/agency/actions/runs/48081795186). It contains 52 PNG captures plus the Playwright HTML report:
+- 25 route full-page desktop captures at 1440px.
+- 25 route full-page mobile captures at 390px.
+- Home captures at 320px and 768px.
+
+Representative Home, Work, Products and Contact captures were inspected at desktop and mobile widths. The current page layouts are coherent in those reviewed samples; this is a baseline inspection of the existing design, not acceptance of the proposed redesign.
+
+### Additional visual/QA findings
+
+| ID | Priority | Observation | Follow-up |
+|---|---|---|---|
+| R1-F10 | P2 | The fixed “Ask SDC” assistant bubble overlaps content in representative screenshots: it sits over the service-atlas area on mobile, over the Work filter section at mobile width, and over right-side controls/form content near the bottom of desktop captures. | Review fixed-widget safe areas, scroll position and viewport-aware placement; preserve keyboard access and never obscure form/filter controls. |
+| R1-F11 | P2 | The axe test sets a single desktop viewport (1440×1000) before scanning each route. Mobile accessibility behavior is not separately axe-scanned. | Add a mobile viewport pass after triaging any baseline violations; preserve reasonable CI time. |
+| R1-F12 | P2 | The axe test currently fails only on critical/serious-impact violations; moderate/minor findings are not enforced as failures by this test. | Capture and review lower-impact findings, then define a documented severity policy instead of silently ignoring them. |
+
+The screenshot artifact does not cover every route at 320px/768px; those widths are used in the overflow check for the route list, while full-page screenshot captures at those widths are currently homepage-only. The accessibility scan is currently desktop-only.
+
+No fresh local browser capture was created. The screenshots came from GitHub-hosted Playwright CI. No application code or visual asset was changed during this evidence review.
+
+### Product route coverage correction
+
+PR #59 is open to add the five product detail routes to both responsive and axe route lists. The arrays now each contain 30 routes on its current branch. Await PR-head CI before merging and marking R1-F04 resolved.
+
+### R1.6 status refinement
+
+- Automated desktop browser/accessibility CI has passed for the previous 25-route test set.
+- Representative existing-page screenshots were inspected.
+- The five missing product routes are covered by the open PR #59 remediation but have not yet passed CI.
+- Mobile axe scans, lower-severity violation review, complete route-by-route screenshot review, performance metrics, manual keyboard/screen-reader validation and fixed assistant-widget overlap validation remain open.
+
+
+### Final main-branch CI result for documentation merge
+
+Main push run [#48082752593](https://github.com/hamza131zara/agency/actions/runs/48082752593) has now completed successfully on merge commit `61d6bab337c3e1398d82695fb1ce0917eca27404`. All three jobs passed:
+- `validate`
+- `browser-and-accessibility`
+- `automation-sandbox`
+
+This confirms the documentation merge did not break the existing main-branch validation/browser/automation suites. The run still used the pre-remediation responsive/axe route arrays; PR #59 carries the five-product-route coverage correction.
+
+
+### Production deployment verification limitation
+
+PR #58 was merged to `main` as a documentation-only commit. No production deployment was explicitly requested or manually promoted by this workflow. The Netlify app created PR Deploy Preview checks while the PR was open; GitHub's latest check-run record for the main merge commit showed the three GitHub Actions jobs, but did not provide a definitive Netlify production deployment record.
+
+Because the live domain and Netlify dashboard could not be accessed directly from this session, the merge may still have been subject to an external automatic deploy-on-main-push rule. **Do not claim that production was untouched or that no automatic deployment ran until the owner checks Netlify's production deploy history.** The actual deployed production SHA/provider mapping remains unverified. The merged changes affect README/docs only; no site HTML, CSS, JavaScript, PHP, assets or Netlify build configuration changed.

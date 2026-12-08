@@ -10,6 +10,9 @@ const ROUTES = [
   '/disclaimer.html', '/404.html',
   '/work/strideto.html', '/work/regexlab.html', '/work/jotjson.html',
   '/work/siteintel-pulse.html', '/work/free-ai-mixer.html',
+  '/products/strideto.html', '/products/regexlab.html',
+  '/products/jotjson.html', '/products/siteintel-pulse.html',
+  '/products/free-ai-mixer.html',
   '/brief-builder.html'
 ];
 const VIEWPORTS = [
