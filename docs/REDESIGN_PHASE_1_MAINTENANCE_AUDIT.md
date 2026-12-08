@@ -595,3 +595,15 @@ R1-F04 is resolved. R1 remains open for:
 - Performance measurements and manual keyboard/screen-reader review.
 - Current production host/deployed SHA, DNS/TLS/redirect and automatic deployment mapping.
 - Owner-approved project contribution and asset publication records.
+
+
+## 20. Final post-merge CI result — 8 December 2026
+
+Main push run [#48085892819](https://github.com/hamza131zara/agency/actions/runs/48085892819) for merge commit `d07e0c44b0ebb114e0603b2d841fb4a004003457` has now completed successfully. All three jobs passed:
+- `validate`
+- `automation-sandbox`
+- `browser-and-accessibility`
+
+This confirms the 30-route responsive/axe test update passes both its exact PR-head workflow #48085112858 and the post-merge main workflow #48085892819.
+
+R1 remains open for the non-test items listed in section 19: assistant-widget overlap, mobile axe coverage, lower-impact axe triage, manual keyboard/screen-reader review, performance measurements and production deployment mapping/approval.
