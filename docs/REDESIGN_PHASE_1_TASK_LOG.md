@@ -143,3 +143,10 @@ Additional QA limits logged:
 - Full-page captures are 1440/390 across the 25-route list; 320/768 screenshot capture is homepage-only, although responsive overflow checks cover the listed route set at 320/390/768/1440.
 
 R1 remains open pending mobile accessibility review, severity policy, fixed assistant overlap validation, all-route manual review, performance measurement and production deployment verification.
+
+
+### Final main-branch CI result
+
+After the PR #58 merge, main push run [#48082752593](https://github.com/hamza131zara/agency/actions/runs/48082752593) completed successfully on `61d6bab337c3e1398d82695fb1ce0917eca27404`; `validate`, `browser-and-accessibility` and `automation-sandbox` all passed.
+
+PR #59 has a separate 30-route test-coverage change. At the latest check on 8 December, its `validate` and `automation-sandbox` jobs passed and `browser-and-accessibility` was still running on the initial test-change SHA `7224d06fb0f39dea636fc53a1c0858f6c59eee54`.
