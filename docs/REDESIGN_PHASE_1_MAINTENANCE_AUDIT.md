@@ -286,3 +286,113 @@ During this initial review:
 - Supporting docs: `README.md`, `docs/PLATFORM_MASTER_PLAN.md`, `docs/PHASE_1_EXECUTION_PLAN.md`, `docs/PHASE_4_EXECUTION_PLAN.md`, `docs/PHASE_4_QA_ACCEPTANCE.md`, `docs/PORTFOLIO_CONTENT_EVIDENCE.md`, `docs/PORTFOLIO_EVIDENCE_VISUAL_GOVERNANCE.md`, `docs/PORTFOLIO_PROJECTS.json`, `docs/VISUAL_DESIGN_3D_STANDARD.md`, `package.json`, `netlify.toml`.
 
 This record must be amended with exact tree paths, test run IDs, visual evidence references, runtime findings and final owner decisions as R1.1–R1.6 are completed.
+
+
+## 14. Source-level audit findings — verified against main
+
+### 14.1 Exact current public HTML route inventory
+
+The current main-branch directory listing confirms the 30-route breakdown below.
+
+| Group | Routes |
+|---|---|
+| Root pages (14) | `index.html`, `services.html`, `work.html`, `products.html`, `automation.html`, `about.html`, `approach.html`, `team.html`, `contact.html`, `brief-builder.html`, `privacy.html`, `terms.html`, `disclaimer.html`, `404.html` |
+| Service detail (6) | `services/software-engineering.html`, `services/ai-automation.html`, `services/blockchain-web3.html`, `services/creative-design.html`, `services/digital-growth.html`, `services/ecommerce-operations.html` |
+| Work/project notes (5) | `work/strideto.html`, `work/regexlab.html`, `work/jotjson.html`, `work/siteintel-pulse.html`, `work/free-ai-mixer.html` |
+| Product detail (5) | `products/strideto.html`, `products/regexlab.html`, `products/jotjson.html`, `products/siteintel-pulse.html`, `products/free-ai-mixer.html` |
+
+Total: 30 HTML routes. README reports 26 indexable sitemap URLs. The four non-indexable pages are Privacy, Terms, Disclaimer and 404; verify generated sitemap and deployed canonical behavior again in R1.5/R1.6.
+
+### 14.2 Key source files and their roles
+
+| Path | Source-level observation |
+|---|---|
+| `assets/css/styles.css` | Shared stylesheet; 131,431 bytes in GitHub tree metadata. Includes global layout, typography, service atlas, project/product/automation components, responsive breakpoints and reduced-motion rules. |
+| `assets/js/main.js` | Shared browser behavior; 36,534 bytes in tree metadata. Initializes mobile navigation, inquiry form/local-copy behavior, Service Finder, Work and Product filters, Automation explorer and Project Brief Builder. |
+| `assets/js/sdc-chatbot.js` | Separate sitewide customer assistant browser widget. |
+| `netlify/functions/sdc-chat.mjs` | Server-side SDC Assistant handler; reads provider configuration from environment and applies request validation/rate limiting. Secrets were not inspected. |
+| `netlify/functions/knowledge.mjs` | Curated company knowledge source for the assistant. |
+| `contact.php` | PHP-hosted inquiry endpoint; source includes same-origin POST check, CSRF validation, honeypot, field validation, bounded request size, session-based rate limiting and safe unconfigured-mail response. |
+| `scripts/build-netlify.mjs` | Static Netlify artifact builder. |
+| `scripts/preview-server.mjs` | Local Node preview server. |
+| `scripts/validate_site.py` | HTML/page metadata/local-link/required-file validation. |
+| `scripts/validate_portfolio_evidence.py` | Portfolio claim/visual evidence and approval guard. |
+| `scripts/validate_portfolio_acceptance.py` | Work catalogue and project-page structure guard. |
+| `scripts/validate_discoverability.py` | SEO/discoverability validation. |
+| `scripts/validate_launch_readiness.py` | Report-only launch blockers and strict preflight controls. |
+| `tests/e2e/site.spec.cjs` | 30-route route/content smoke tests and customer journey checks. |
+| `tests/e2e/responsive.spec.cjs` | Responsive overflow and screenshot suite; its declared route list currently contains 25 routes. |
+| `tests/e2e/accessibility.spec.cjs` | Axe WCAG scan; its declared route list currently contains 25 routes. |
+| `.github/workflows/quality.yml` | CI workflow with validate, browser/accessibility and automation sandbox jobs. |
+
+### 14.3 Current visual-system baseline
+
+Source inspection confirms the current implementation is not yet the newly approved redesign system.
+
+- CSS root palette: paper `#FCFAF6`, ink `#171B22`, gold `#FBBC04`, brown `#B3261E`, blue `#4285F4`, plus neutral and status colors.
+- Current CSS font variables: Manrope/Arial fallback for sans-serif and DM Mono for monospace. Homepage also loads Manrope and DM Mono from Google Fonts.
+- The approved redesign changes heading typography to Arial Bold and proposes a separate readable body/button font; that is a future design decision and must be implemented only after R3/R6 approval.
+- Existing motion includes smooth page scrolling, transitions, reveal styling/IntersectionObserver behavior and explicit `prefers-reduced-motion` CSS.
+- Existing service ecosystem visual is a CSS 3D service atlas with six real service links, not a WebGL scene.
+- Homepage service-card symbols currently include text glyphs such as `⌘`, `✳`, `◈`, `◒`, `◎` and a directional arrow. Hero/action links also use arrow glyphs. The new semantic icon system is not yet implemented.
+- The Work catalogue currently presents five project cards using CSS illustrative artwork and explicitly tells visitors that the visuals are illustrative compositions, not production screenshots.
+- The current Work page offers project notes and external demo/source links. No project quick-preview dialog/modal was found in the inspected shared JS/CSS entry points.
+- A reusable case-study/evidence system already exists from historical Phase 4; the redesign should enhance its visitor presentation and retain its evidence validators rather than build a duplicate content model.
+
+### 14.4 Feature and behavior findings
+
+- Main browser JavaScript listens for click, keydown, submit, change, input and reset events.
+- Inspected shared JS includes navigation, contact/local inquiry copy, service finder recommendation, portfolio search/category/status filters, product search/category/status filters, automation filters, and brief builder actions (copy, download, JSON export, print and handoff).
+- Shared JS uses IntersectionObserver and sessionStorage; the inspected file does not use localStorage.
+- The contact route has two hosting contexts: PHP endpoint for PHP-enabled hosting and Netlify static-form handling in the generated static build. `contact.php` is not a generic dead file; it is a PHP-hosting path and is not executable as PHP on static Netlify hosting.
+- The project brief builder is documented as browser-local. Do not convert drafts into remote storage or add new data collection without a separately approved privacy/security design.
+- The Groq assistant configuration is server-side. Do not expose, fetch or record secret values during the audit.
+
+### 14.5 Test coverage inconsistency — action required
+
+The README says responsive checks and axe scans cover the full 30-page route set. Direct source inspection found:
+- `tests/e2e/site.spec.cjs` enumerates 30 routes, including all five `products/*.html` detail pages.
+- `tests/e2e/responsive.spec.cjs` enumerates 25 routes and does not include the five product detail routes.
+- `tests/e2e/accessibility.spec.cjs` also enumerates 25 routes and does not include the five product detail routes.
+
+This is a documentation/test-coverage discrepancy. It is not evidence that product pages currently fail. Add the five product-detail routes to responsive and accessibility coverage during the QA implementation phase, or correct the documented coverage only if a separate verified test already covers them. Do not silently claim full 30-page responsive/axe coverage until reconciled.
+
+### 14.6 Current CI evidence
+
+For main commit `63bbeb08fcc871792b5e2794a6a5149ae5720b18`, GitHub returned workflow run [#473 / #42479963155](https://github.com/hamza131zara/agency/actions/runs/42479963155), event `push`, completed with conclusion `success` on 8 November 2026.
+
+All three jobs passed:
+- `validate`
+- `automation-sandbox`
+- `browser-and-accessibility`
+
+The run executed HTML/link validation, portfolio evidence and structure validators, product release governance, launch readiness/discoverability checks, JS/PHP syntax, chatbot endpoint tests, preview-server tests, Netlify build tests, contact endpoint smoke tests, Playwright browser/responsive/WCAG checks and PostgreSQL automation integration.
+
+This is the latest retrieved main-head run for the commit reviewed. It is dated 8 November 2026, so it is historical baseline evidence, not a fresh December 2026 rerun. No local tests or fresh browser captures were run in this session.
+
+### 14.7 Findings register
+
+| ID | Priority | Finding | Recommended disposition |
+|---|---|---|---|
+| R1-F01 | P1 | Authentic project screenshot approval is absent in the last visual evidence register; current Work art is illustrative. | Owner asset intake; use only approved authentic images or clear illustrative labels. |
+| R1-F02 | P1 | Project quick-preview modal/interactive project detail preview is not present in inspected shared JS/CSS. | Design and specify in R5/R7-R8; implement with accessible dialog behavior. |
+| R1-F03 | P2 | Current service icons/CTA indicators use mixed text glyphs and generic arrows. | Build consistent semantic icon set in R3/R7; keep arrows only for direction. |
+| R1-F04 | P2 | README's full 30-route responsive/axe coverage statement conflicts with 25-route lists in responsive and accessibility specs. | Add five product-detail routes to both suites and update acceptance evidence. |
+| R1-F05 | P2 | Current typography is Manrope + DM Mono, not the newly approved Arial Bold heading direction. | Record as planned design-system transition; do not change before design approval. |
+| R1-F06 | P2 | Current theme tokens are a warm light/paper palette with gold/brown/blue accents; hybrid immersive dark/light is a new design target. | Design token migration and contrast review in R3. |
+| R1-F07 | P2 | Five public project notes exist, but the evidence register distinguishes project notes from full client case studies. | Use truthful page labels and only expand into full case studies where evidence supports them. |
+| R1-F08 | P2 | Current project quick views and responsive touch affordances need explicit design because hover must not be required on mobile. | Include desktop hover, keyboard focus and visible mobile actions in the project-preview spec. |
+| R1-F09 | P1 | Actual production deployment provider/site mapping/deployed commit was not established through repository metadata or available public page inspection. | Verify via owner-visible Netlify/hosting configuration and public production response in R1.5/R1.6. |
+
+## 15. Updated R1 acceptance status
+
+| Work package | Current status | Evidence |
+|---|---|---|
+| R1.1 Repository structure/source map | Substantially complete | Root, assets, services, work, products, tests, scripts, Netlify and workflow paths inspected; full automation-runtime internals not audited |
+| R1.2 Route/navigation inventory | Partial | 30 routes extracted; primary header reviewed; complete route/link crawl still pending |
+| R1.3 Feature/interaction inventory | Substantially complete | Shared JS entry points and key pages inspected; full interactive browser validation pending |
+| R1.4 Project evidence readiness | Partial | Registers and project records reviewed; live project recheck and owner asset permissions pending |
+| R1.5 CI/deployment audit | Partial | Workflow and latest main-head run #473 reviewed; production mapping/deployed SHA pending |
+| R1.6 Accessibility/performance/security | Pending | Historical tests and source safeguards reviewed; fresh visual, metric and manual review pending |
+
+**R1 is still in progress and is not accepted.** The next required work is a complete current route/link crawl, fresh browser/visual checks, deployment mapping verification and owner project-asset evidence intake.
