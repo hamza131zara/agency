@@ -143,3 +143,21 @@ README-level review is now complete for the seven additional repositories, but t
 - InterviewOS's README documents a private employer interview product with a voice proof of concept and material capabilities still incomplete.
 
 No repository README statement is treated as independent proof of current uptime, a successful public workflow, a security audit or release approval.
+
+## Manifest cross-check — R2.9, 9 December 2026
+
+| Step | Task | Status | Evidence / note |
+|---|---|---|---|
+| R2.9.1 | Inspect root package manifests for the 12 projects | Complete with exceptions | Root manifests inspected; Trade Intelligence Platform root manifest not found. |
+| R2.9.2 | Inspect nested manifests for Strideto and DRF | Partial | Strideto client/server and DRF frontend/contracts inspected; DRF backend manifest not found at the expected path. |
+| R2.9.3 | Record manifest-supported stack signals and blob hashes | Complete | Added to `REDESIGN_PHASE_2_SOURCE_RECHECK.md` §11. |
+| R2.9.4 | Confirm active source usage for every package and advertised capability | Pending | Manifest presence alone is not proof of runtime use. |
+| R2.9.5 | Verify deployment/runtime, independent domain and public workflow for each product | Pending | Exact URL, host and deployed version evidence remains outstanding. |
+
+### Material stack-evidence cautions
+
+- STRIDETO's root package is an orchestration shell; use the nested client and server manifests to describe its React/Vite frontend and Express/Mongoose backend.
+- DRF's root manifest is a workspace runner; the checked frontend/contracts manifests do not fully establish the backend service dependency tree.
+- Trade Intelligence Platform has no root `package.json` at the checked path and has a very sparse README. Do not invent a stack.
+- Auto-Trading-Agent's root manifest only shows its TypeScript tooling and Node engine range. Its wider private architecture needs a restricted source review.
+- Optional dependencies such as payment, storage, email, AI, analytics or cache SDKs must not be shown as active production integrations without source and operational verification.
