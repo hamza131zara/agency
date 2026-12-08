@@ -106,7 +106,8 @@ The source `LICENSE` files for STRIDETO, RegexLab and JotJSON were inspected and
 - [ ] Live URLs and actual product workflows tested.
 - [ ] SiteIntel owner resolves public/live wording against current deployment status.
 - [ ] Free AI Mixer API configured and demo tested in an approved safe environment.
-- [ ] SiteIntel and Free AI Mixer licence/notice files inspected.
+- [x] SiteIntel and Free AI Mixer root `LICENSE`, `LICENSE.md` and `NOTICE.md` paths checked; all returned 404.
+- [ ] Review any licence/notice references elsewhere in SiteIntel and Free AI Mixer, including third-party dependencies and visual assets.
 - [ ] SDC relationship/contribution approved for each public project.
 - [ ] Exact screenshots/videos/logos approved for SDC publication and sensitive-data reviewed.
 
