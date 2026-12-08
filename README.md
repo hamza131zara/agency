@@ -134,3 +134,14 @@ A merge or green CI run is evidence of repository implementation and automated v
 The site is not considered deployed merely because CI passes. The owner supplied Software Damage Control (SDC) and `softwaredamagecontrol.com`; DNS/hosting, logo approval, legal operator, monitored inbox, verified sender and final content still require confirmation and production evidence. Follow `docs/HOSTINGER_DEPLOYMENT.md` only after explicit launch approval.
 
 Never commit `config.php`, credentials, API keys, private customer data or production secrets.
+
+## SDC-owned product portfolio and release tracks
+
+The owner has confirmed 12 SDC-owned projects. See `docs/REDESIGN_MASTER_ROADMAP.md` §14 and `docs/REDESIGN_PHASE_2_CONTENT_EVIDENCE_PLAN.md` for the full ownership/release matrix.
+
+- **Public free; AdSense intended (approval not confirmed):** Prompt Pilot, RepoHealth, SiteIntel Pulse, Free AI Mixer and STRIDETO.
+- **Private / licensed:** Auto-Trading-Agent (paid licence-based sales).
+- **Private employer service:** InterviewOS (AI-assisted job-specific candidate interviews; currently a proof of concept with substantial launch gates).
+- **Release track pending:** RegexLab, JotJSON, Trade Intelligence Platform, Decentralized Research Funding and API QuickTest.
+
+The public website must distinguish ownership, availability and release readiness. Do not equate SDC ownership with a live production deployment or AdSense approval.
