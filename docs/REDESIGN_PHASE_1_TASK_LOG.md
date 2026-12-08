@@ -92,3 +92,14 @@ Newly recorded findings are in `docs/REDESIGN_PHASE_1_MAINTENANCE_AUDIT.md`. R1 
 - PR remains draft, open and unmerged. Recheck final CI/preview results before owner review.
 
 R1 remains in progress; automated CI alone does not close visual, runtime, deployment mapping or owner evidence gaps.
+
+
+### Updated PR-head CI checkpoint
+
+The latest documentation head is `3a8ee3f37051b2d5408fe0d39d5b04a9858e573d`. Workflow run [#48081651850](https://github.com/hamza131zara/agency/actions/runs/48081651850) is running for the PR:
+- `validate`: passed.
+- `automation-sandbox`: in progress.
+- `browser-and-accessibility`: in progress.
+- Netlify Deploy Preview header/pages checks: in progress.
+
+The overall workflow and preview are not yet complete. No failure was reported at this checkpoint. No production deployment occurred.
