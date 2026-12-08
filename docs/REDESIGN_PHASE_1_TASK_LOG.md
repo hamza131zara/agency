@@ -129,3 +129,17 @@ Created `fix/redesign-r1-product-route-qa-coverage` and added the five product d
 
 ### Current R1 boundary
 R1.2 source review is complete, R1.1/R1.3 are substantially complete, but visual, performance, manual accessibility, production mapping and project-asset approval work remains. R1 is not closed.
+
+
+## Visual artifact review — 8 December 2026
+
+Downloaded CI artifact `phase-one-browser-review` (artifact 16177556862) from run #48081795186. It contains 52 PNG screenshots and the Playwright report: 25 routes at desktop 1440px, 25 at mobile 390px, plus homepage at 320px and 768px.
+
+Representative Home, Work, Products and Contact screenshots were inspected. The fixed Ask SDC bubble overlaps content near viewport edges in some screenshots, including mobile atlas/filter areas and right-side desktop controls/forms. Logged as R1-F10 for a dedicated, keyboard-safe responsive fix.
+
+Additional QA limits logged:
+- Axe scans currently use 1440×1000 only (R1-F11).
+- Only critical/serious axe impacts fail the test; moderate/minor findings are not enforced (R1-F12).
+- Full-page captures are 1440/390 across the 25-route list; 320/768 screenshot capture is homepage-only, although responsive overflow checks cover the listed route set at 320/390/768/1440.
+
+R1 remains open pending mobile accessibility review, severity policy, fixed assistant overlap validation, all-route manual review, performance measurement and production deployment verification.
