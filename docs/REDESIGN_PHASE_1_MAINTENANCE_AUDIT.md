@@ -417,3 +417,16 @@ Opening the PR automatically triggered connected checks:
 The Netlify event is a **PR Deploy Preview**, not a production deployment. It was triggered automatically by the repository integration; no production deployment, domain change or manual staging promotion was requested or performed. The preview status must be checked before review. A preview result does not alter the production branch unless separately merged/deployed.
 
 No source-code, asset or application behavior change is included in this PR.
+
+
+### Latest PR validation state — 8 December 2026
+
+The PR head moved to `3a8ee3f37051b2d5408fe0d39d5b04a9858e573d` after the final documentation updates. GitHub Actions run [#48081651850](https://github.com/hamza131zara/agency/actions/runs/48081651850) is associated with that exact head.
+
+At the latest status check:
+- `validate`: completed successfully.
+- `automation-sandbox`: in progress.
+- `browser-and-accessibility`: in progress.
+- Netlify header and changed-page Deploy Preview checks: in progress.
+
+No test failures had been reported in the two still-running jobs at that checkpoint. Do not record the overall run as passed until all jobs and required preview checks finish.
