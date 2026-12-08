@@ -434,3 +434,24 @@ Do not confuse "SDC-owned" with "publicly available", "production-ready", "custo
 - Create Auto-Trading-Agent sales-package document inventory and approval gates.
 - Create InterviewOS employer integration and candidate interview readiness checklist with privacy, consent, fairness, human review and billing/cost gates.
 - Keep R2 open until source review, release classification, live validation, asset permissions and evidence-backed copy are complete.
+
+## 15. Agency portfolio case studies and independent product domains — owner direction, 9 December 2026
+
+The owner confirms that each tool will be deployed separately on its own domain and hosting arrangement. Some product deployments already exist. The SDC agency website is the **portfolio showcase**, not the shared host for these applications.
+
+The Work / Projects section will present SDC-owned project case studies with:
+- Product screenshots and approved visual assets.
+- Plain-language problem, audience and solution.
+- Evidence-backed feature descriptions and workflows.
+- Technology information grouped by frontend, backend, database/authentication, AI/provider, blockchain, storage, infrastructure and testing where relevant.
+- Current lifecycle/release status and known limitations.
+- An agency-hosted case-study page with a stable URL.
+- An optional external **Visit live product** link, added only after the product's separate domain is live, the URL is owner-approved and the intended workflow is smoke-tested.
+
+The agency site must not imply that it hosts a product, shares its runtime/database/authentication or provides a single cross-product account. Do not use an iframe or reverse proxy by default. The product's own domain and hosting remain the operational destination. Advertising/AdSense, where approved, is operated on the corresponding independent public product site rather than inferred from the agency case study.
+
+The content schema, technology-evidence rules, screenshot approval fields, live-link gates and independent deployment register are specified in `docs/REDESIGN_PORTFOLIO_CASE_STUDY_SPEC.md`.
+
+R2 now includes README-level review for all seven repositories added in the owner confirmation. That review level is not equivalent to full code/manifest verification: the Trade Intelligence Platform README is only a short one-line description and does not document a stack or release state; other projects require source cross-checking for exact stack and feature claims.
+
+The public website may publish an evidence-backed case study before a separate product site is live. In that case it must omit the Visit action and show the correct lifecycle state. The link can be added later without changing the case-study URL.
