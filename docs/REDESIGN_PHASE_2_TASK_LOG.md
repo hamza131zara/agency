@@ -89,3 +89,24 @@ R2 source documentation has been prepared in PR #60. The source review does not 
 The R2 source recheck now contains an explicit five-project decision register. For STRIDETO, RegexLab, JotJSON, SiteIntel Pulse and Free AI Mixer, the SDC relationship, specific contribution, current live status, approved visual assets and SDC demo test remain unconfirmed or not recorded.
 
 No image may be published and no agency-delivery claim may be added until the owner confirms the relationship and records asset-specific rights, scope, redaction and approval.
+
+## Owner confirmation: SDC portfolio ownership and business model — 9 December 2026
+
+The SDC owner confirmed that the five earlier portfolio projects (STRIDETO, RegexLab, JotJSON, SiteIntel Pulse and Free AI Mixer) are SDC-owned and added seven owned repositories: RepoHealth, Trade Intelligence Platform, Decentralized Research Funding, Prompt Pilot, API QuickTest, Auto-Trading-Agent and InterviewOS.
+
+The owner selected five tools for the free-public experience with AdSense monetization intended: Prompt Pilot, RepoHealth, SiteIntel Pulse, Free AI Mixer and STRIDETO. Approval from Google AdSense is not yet evidenced and remains pending. The owner selected Auto-Trading-Agent for private licence-based sales and InterviewOS as a private AI interview service for employers. Other owned projects' intended release models remain unselected.
+
+| Step | Task | Status | Evidence / note |
+|---|---|---|---|
+| R2.7.1 | Record explicit SDC ownership for 12 named projects | Complete | Owner confirmation in chat, 9 Dec 2026 |
+| R2.7.2 | Record five free-public/AdSense-intended products | Complete | Prompt Pilot, RepoHealth, SiteIntel Pulse, Free AI Mixer, STRIDETO |
+| R2.7.3 | Record Auto-Trading-Agent private licence-based sales intent | Complete | Owner confirmation; repo README has detailed commercial/safety gates |
+| R2.7.4 | Record InterviewOS private employer AI-interview intent | Complete | Owner confirmation; README confirms POC and incomplete commercial capabilities |
+| R2.7.5 | Review README and technical scope of seven additional repositories | Partial | RepoHealth and Auto-Trading-Agent README inspected in detail; InterviewOS README inspected; remaining four repository README review/feature evidence to complete |
+| R2.7.6 | Build one consolidated 12-project release matrix | Complete | Added to R2 content/evidence plan and master roadmap |
+| R2.7.7 | Verify live URLs, end-to-end workflows and operational hosting | Pending | Not completed in this owner-decision update |
+| R2.7.8 | Create AdSense site-readiness and account-approval evidence | Pending | Approval/application status not verified |
+| R2.7.9 | Prepare Auto-Trading-Agent sales documentation inventory and approval gates | Pending | Product repo already contains commercial access, self-hosting and safety documentation; package review remains |
+| R2.7.10 | Prepare InterviewOS employer integration, privacy and candidate-readiness checklist | Pending | Product README documents POC and incomplete assessment/billing capabilities |
+| R2.7.11 | Confirm release track for RegexLab, JotJSON, Trade Intelligence Platform, Decentralized Research Funding and API QuickTest | Pending | Owner has not selected each remaining track |
+| R2.7.12 | Confirm asset-level publication rights and evidence | Pending | Repository screenshot inventory is not a publication licence |
