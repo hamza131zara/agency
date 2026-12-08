@@ -83,6 +83,14 @@ The SDC portfolio redesign is a separate program using the **R0–R13** phase pr
 
 The redesign is documentation-only until the relevant design and implementation gates are approved. Current R1 status is recorded in its task log; a historical green CI run does not replace a fresh visual/performance audit or owner approval.
 
+## R2 project content and evidence documentation
+
+- `docs/REDESIGN_PHASE_2_CONTENT_EVIDENCE_PLAN.md` — project content, evidence intake and asset-permission checklist, updated with the December source recheck.
+- `docs/REDESIGN_PHASE_2_SOURCE_RECHECK.md` — latest public repository metadata, README/commit evidence, declared features, licence observations and available screenshot inventories for the five agency portfolio candidates.
+- `docs/REDESIGN_PHASE_2_TASK_LOG.md` — step-by-step R2 source review log and remaining owner/live verification items.
+
+R2 source review does not establish that SDC delivered a project or may republish its screenshots, logos or branding. Keep attribution and visual permissions separate until approved.
+
 ## Local preview and checks
 
 For a local visual preview on Windows, macOS or Linux, install Node.js 22 or newer, clone/download this repository, open a terminal in the repository root, then run:
