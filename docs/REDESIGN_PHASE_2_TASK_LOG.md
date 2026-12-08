@@ -16,8 +16,8 @@
 | R2.1.3 | Refresh JotJSON repository metadata, README and latest commit | Complete | README blob `07a2c2e`; commit `56dbf63`, dated 18 Oct 2026 |
 | R2.1.4 | Refresh SiteIntel Pulse repository metadata, README and latest commit | Complete | README blob `52b4f1b`; commit `6e90369`, dated 2 Nov 2026 |
 | R2.1.5 | Refresh Free AI Mixer repository metadata, README and latest commit | Complete | README blob `cb1fdf2`; commit `cafeb3e`, dated 4 Jul 2026 |
-| R2.2.1 | Inspect source LICENSE files | Partial | STRIDETO, RegexLab and JotJSON LICENSE files contain MIT terms; SiteIntel/Free AI Mixer licence files not yet checked |
-| R2.3.1 | Inventory existing project screenshot locations | Partial | STRIDETO 25 responsive PNG entries, RegexLab 7 PNG entries, JotJSON 6 PNG entries; other two inventories incomplete |
+| R2.2.1 | Inspect source LICENSE files | Partial | STRIDETO, RegexLab and JotJSON root LICENSE files contain MIT terms; SiteIntel/Free AI Mixer root LICENSE/LICENSE.md/NOTICE.md paths returned 404; wider notice/dependency review remains |
+| R2.3.1 | Inventory existing project screenshot locations | Partial | STRIDETO 25 responsive PNG entries, RegexLab 7 PNG entries, JotJSON 6 PNG entries; SiteIntel public folder only .gitkeep; Free AI Mixer docs-asset inventory pending |
 | R2.4.1 | Recheck current live application/demo URLs | Pending | Live browser access/testing not completed |
 | R2.4.2 | Reconcile SiteIntel public/live wording with static showcase boundary | Pending | Owner decision needed before public copy changes |
 | R2.4.3 | Verify Free AI Mixer generation API and safe demo availability | Pending | No configured public generation endpoint verified |
@@ -56,3 +56,8 @@
 - Result:
 - Owner permission/decision:
 - Follow-up:
+
+
+## Additional licence-path check — 8 December 2026
+
+Exact root paths `LICENSE`, `LICENSE.md` and `NOTICE.md` were checked for SiteIntel Pulse and Free AI Mixer. Each lookup returned 404. This records only the absence of those specific root files; licence terms or notices may exist in other paths, dependencies or asset directories and remain to be reviewed.
