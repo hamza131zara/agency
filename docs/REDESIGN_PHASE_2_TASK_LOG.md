@@ -110,3 +110,36 @@ The owner selected five tools for the free-public experience with AdSense moneti
 | R2.7.10 | Prepare InterviewOS employer integration, privacy and candidate-readiness checklist | Pending | Product README documents POC and incomplete assessment/billing capabilities |
 | R2.7.11 | Confirm release track for RegexLab, JotJSON, Trade Intelligence Platform, Decentralized Research Funding and API QuickTest | Pending | Owner has not selected each remaining track |
 | R2.7.12 | Confirm asset-level publication rights and evidence | Pending | Repository screenshot inventory is not a publication licence |
+
+## Owner clarification and next content step — 9 December 2026
+
+The owner confirmed that each product has, or will have, separate hosting and its own domain. Some product deployments are already live. The agency site is the central portfolio/case-study showcase; the actual applications remain on their independent product destinations. A Visit link will be added to a case study only when the target URL and public workflow have been verified.
+
+### Step register — R2.8
+
+| Step | Task | Status | Evidence / note |
+|---|---|---|---|
+| R2.8.1 | Confirm agency portfolio is a showcase, not the shared product host | Complete | Owner clarification, 9 Dec 2026 |
+| R2.8.2 | Specify case-study content model and page sequence | Complete | `REDESIGN_PORTFOLIO_CASE_STUDY_SPEC.md` created |
+| R2.8.3 | Define screenshots, captions, alt text, rights and redaction record | Complete | Included in the case-study specification; asset-level approvals remain pending |
+| R2.8.4 | Define stack evidence levels and source-of-truth rules | Complete | Verified in source / documented in README/docs / planned |
+| R2.8.5 | README-level review of seven additional repositories | Complete | RepoHealth, Trade Intelligence Platform, DRF, Prompt Pilot, API QuickTest, Auto-Trading-Agent and InterviewOS reviewed; detail levels vary |
+| R2.8.6 | Cross-check documented stack/features against manifests and implementation | Pending | Requires source/manifest inspection per repository |
+| R2.8.7 | Verify each product's separate domain, hosting, deployed version and public workflow | Pending | Some are already live per owner; exact URLs and tests not yet captured in this record |
+| R2.8.8 | Collect approved product screenshots and case-study copy | Pending | Use current product UI and synthetic/redacted demo data; asset rights/approval record required |
+| R2.8.9 | Add Visit live product links after separate URL verification | Pending | Do not publish placeholders or temporary preview URLs |
+| R2.8.10 | Build and review case-study pages on agency site | Future implementation phase | Wait for R2 evidence intake and R6 design acceptance before page implementation |
+| R2.8.11 | Create per-product deployment/operations register | Pending | Domains, hosting, runtime, data, providers, cost/quota, privacy, monitoring and release owner |
+
+### Repository-source review detail
+
+README-level review is now complete for the seven additional repositories, but that level varies:
+- RepoHealth has a detailed README describing the repository-quality analyzer, assessment model and security diagnostics.
+- Trade Intelligence Platform has only a short one-line README; source code, documentation, manifests and deployment evidence must be examined before writing a detailed case study.
+- DRF has a detailed README describing governance, escrow, milestone and IPFS workflows and its stated Solidity/React/Node stack.
+- Prompt Pilot describes a prompt/video-planning workflow and explicitly does not render media files itself; direct provider dispatch remains planned per README.
+- API QuickTest documents browser-direct and SSRF-hardened proxy modes, frontend/backend stack and GitHub Pages/Render deployment targets; current deployments and security behavior still need validation.
+- Auto-Trading-Agent's README documents a private, safety-gated Solana product and commercial licence path.
+- InterviewOS's README documents a private employer interview product with a voice proof of concept and material capabilities still incomplete.
+
+No repository README statement is treated as independent proof of current uptime, a successful public workflow, a security audit or release approval.
