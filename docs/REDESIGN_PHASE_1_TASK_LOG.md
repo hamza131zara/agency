@@ -168,3 +168,10 @@ All five product-detail pages were reviewed at desktop and mobile sizes. They re
 Main push CI run #48085892819 after PR #59 merge had `validate` and `automation-sandbox` passed, while `browser-and-accessibility` was still running at the latest check. Exact PR-head CI is green; post-merge overall status is not yet confirmed.
 
 R1-F04 resolved. R1 remains open for assistant-widget overlap, mobile axe review, lower-severity axe findings, performance, manual keyboard/screen-reader review and production mapping/approval.
+
+
+## Final post-merge R1 CI result — 8 December 2026
+
+Main push run [#48085892819](https://github.com/hamza131zara/agency/actions/runs/48085892819) completed successfully on `d07e0c44b0ebb114e0603b2d841fb4a004003457`. The `validate`, `automation-sandbox` and `browser-and-accessibility` jobs all passed.
+
+This completes the automated PR/merge verification for R1-F04. The remaining R1 items are manual/performance/production-mapping tasks, not this route-coverage discrepancy.
