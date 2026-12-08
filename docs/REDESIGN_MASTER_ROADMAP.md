@@ -277,3 +277,41 @@ Until a specific implementation phase is approved:
 - Keep audit and design work on dedicated review branches.
 - Use a preview environment for owner review after implementation is authorized.
 - Maintain an explicit rollback path before release.
+
+
+## 11. Initial repository connection and R1 progress — 8 December 2026
+
+### Repository baseline
+
+- Connected repository: `hamza131zara/agency`.
+- Default branch: `main`.
+- Current audit baseline: `63bbeb08fcc871792b5e2794a6a5149ae5720b18` (8 November 2026).
+- Isolated review branch: `docs/redesign-phase-1-maintenance-audit`.
+- Audit permissions reported by GitHub: admin, maintain, push and pull.
+- No application source, assets, dependencies, hosting configuration or production deployment were modified.
+
+### R1 source-review progress
+
+Read-only inspection has covered repository metadata, route tree, README, platform master plan, historic Phase 1–6 records, shared stylesheet, browser JavaScript entry points, homepage/work/product/contact pages, PHP inquiry endpoint, Netlify AI function, build/preview scripts, workflow definition, responsive and axe test route arrays, and portfolio evidence/visual-governance records.
+
+Confirmed:
+- 30 HTML routes: 14 root, six service detail, five work notes and five product details.
+- Existing Work catalogue/case-study/evidence system is already implemented; redesign should enhance it.
+- Project previews are currently illustrative; last portfolio evidence record did not approve authentic visual assets.
+- Current styles use Manrope/DM Mono and a warm light palette; approved Arial Bold + hybrid theme is a future design-system target.
+- Semantic iconography is not yet consistently applied; current homepage uses mixed glyphs/arrows.
+- Shared JS already supports navigation, service finder, portfolio/product/automation filters, local inquiry copy and Project Brief Builder.
+- Netlify static form handling, PHP inquiry and Netlify AI Function are distinct environment-specific pathways.
+- README says 30-page responsive/axe coverage, but the inspected responsive and axe tests enumerate 25 routes and omit five product detail pages.
+- The latest retrieved main CI run #473 / #42479963155 passed all three jobs on 8 November 2026. It is historical evidence, not a fresh December run.
+
+### R1 remains open
+
+No full local test run, fresh browser screenshot capture, repeatable performance measurement, manual keyboard/screen-reader review or current production deployment SHA mapping has been performed yet. Production provider/site mapping needs owner-visible evidence. Project asset permissions and current live project states need revalidation.
+
+See:
+- `docs/REDESIGN_PHASE_1_MAINTENANCE_AUDIT.md`
+- `docs/REDESIGN_PHASE_1_TASK_LOG.md`
+- `docs/REDESIGN_ROUTE_FEATURE_INVENTORY.md`
+
+The redesign documentation is being prepared on the isolated docs branch and is intended for review through a draft pull request. Do not mark R1 complete until R1.1–R1.6 evidence is complete and the maintenance findings are accepted.
