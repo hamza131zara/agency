@@ -145,3 +145,9 @@ The owner has confirmed 12 SDC-owned projects. See `docs/REDESIGN_MASTER_ROADMAP
 - **Release track pending:** RegexLab, JotJSON, Trade Intelligence Platform, Decentralized Research Funding and API QuickTest.
 
 The public website must distinguish ownership, availability and release readiness. Do not equate SDC ownership with a live production deployment or AdSense approval.
+
+## SDC portfolio case studies and product destinations
+
+The agency website is the SDC portfolio and case-study hub. SDC-owned tools are deployed separately on their own product domains and hosting arrangements; the agency website does not host or proxy those applications by default. Each case study presents approved screenshots, project purpose, capabilities, technology stack, status and constraints. A **Visit live product** link is added only after the product's external domain and public workflow are verified.
+
+See `docs/REDESIGN_PORTFOLIO_CASE_STUDY_SPEC.md` for the case-study content model, screenshot and rights records, stack evidence rules, external-link gates and independent deployment register. Product operations, login, data, APIs, hosting and advertising remain on their individual product sites.
