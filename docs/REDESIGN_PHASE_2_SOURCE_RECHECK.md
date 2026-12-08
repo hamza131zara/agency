@@ -174,3 +174,22 @@ For each project, collect:
 This source snapshot was performed on 8 December 2026 using GitHub repository metadata, README files, directory listings and LICENSE files on each repository's `main` branch. The recorded latest commit dates range from 4 July to 2 November 2026. The sources were not cloned or locally built during this pass; no tests, public website workflows, live application uptime, deployment or security behavior were independently reproduced.
 
 Update this document when a repository changes, an owner supplies a new approved screenshot/demo, or a live status is rechecked. Preserve old commit hashes and review dates as historical evidence rather than silently replacing the audit record.
+
+
+## 8. Owner decision register — awaiting confirmation
+
+The following is the current publication/attribution baseline. Every field remains unconfirmed unless evidence is recorded.
+
+| Project | SDC relationship | Specific SDC contribution | Current live status | Approved public assets | Demo tested by SDC |
+|---|---|---|---|---|---|
+| STRIDETO | Not confirmed | Not confirmed | Not rechecked | None recorded | No |
+| RegexLab | Not confirmed | Not confirmed | Not rechecked in this review; README names a public app | None recorded | No |
+| JotJSON | Not confirmed | Not confirmed | Not rechecked in this review; README names a public app | None recorded | No |
+| SiteIntel Pulse | Not confirmed | Not confirmed | In development per existing SDC evidence register; current Node host not verified | None recorded | No |
+| Free AI Mixer | Not confirmed | Not confirmed | In development per existing SDC evidence register; public API/demo not verified | None recorded | No |
+
+For each row, the owner must confirm the relationship category (agency delivery, SDC-owned product, open-source/community project, collaboration, client work, or reference-only project), what SDC actually contributed, and which exact assets can be used on the SDC website or other channels.
+
+An approved asset record must include source path and SHA-256, rights holder, approving person, permission scope, allowed edits/channels, sensitive-data/redaction review, alt text/caption and approval date. Until that record exists, the current SDC website should continue using its explicitly labelled illustrative visual or omit the image.
+
+Do not change public status labels, agency attribution, project case-study wording or visuals based on this table alone. It is a pending owner-decision register, not an approval.
