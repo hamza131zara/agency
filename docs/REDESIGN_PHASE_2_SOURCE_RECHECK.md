@@ -230,7 +230,7 @@ This section extends the first five-project recheck after the owner confirmed al
 
 ### 9.1 Repository README evidence references
 
-- RepoHealth README blob: `(reviewed 9 Dec 2026)`; repository: https://github.com/Hafiz-Hamza-Liaqat/repo-health
+- RepoHealth README blob: `82a1d15ab06c5c54409aacfe59497bd89fc65ce8`; repository: https://github.com/Hafiz-Hamza-Liaqat/repo-health
 - Trade Intelligence Platform README blob: `d071e11dbefb0bed0713c538d12f3daf106439a8`; repository: https://github.com/Hafiz-Hamza-Liaqat/trade-intelligence-platform
 - Decentralized Research Funding README blob: `eb7c3c81098f02a82960e8c25977c2eb0c34f937`; repository: https://github.com/Hafiz-Hamza-Liaqat/Decentralized-Research-Funding
 - Prompt Pilot README blob: `a3b3fad10f9a0d11e035391ca6bd7edb789ac59f`; repository: https://github.com/Hafiz-Hamza-Liaqat/Prompt-Pilot
