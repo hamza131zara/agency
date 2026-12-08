@@ -150,3 +150,8 @@ R1 remains open pending mobile accessibility review, severity policy, fixed assi
 After the PR #58 merge, main push run [#48082752593](https://github.com/hamza131zara/agency/actions/runs/48082752593) completed successfully on `61d6bab337c3e1398d82695fb1ce0917eca27404`; `validate`, `browser-and-accessibility` and `automation-sandbox` all passed.
 
 PR #59 has a separate 30-route test-coverage change. At the latest check on 8 December, its `validate` and `automation-sandbox` jobs passed and `browser-and-accessibility` was still running on the initial test-change SHA `7224d06fb0f39dea636fc53a1c0858f6c59eee54`.
+
+
+### Production deploy status caveat
+
+PR #58's documentation-only merge pushed commit `61d6bab337c3e1398d82695fb1ce0917eca27404` to `main`. No production promotion was explicitly invoked. However, a connected host can deploy automatically on a main-branch push; direct Netlify dashboard/domain access was unavailable, so whether an automatic production deploy ran remains unverified. Owner must check Netlify production deploy history before the audit records “no production deployment.” The commit changed README/docs only and did not alter website runtime files or Netlify build configuration.
