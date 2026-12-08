@@ -71,3 +71,14 @@ R1 finding R1-F04 was resolved by merged test-only PR #59:
 - Responsive and accessibility Playwright route lists now each contain the five product detail pages, reaching the full 30 HTML routes.
 
 This does not close R1 as a whole: the remaining manual accessibility/performance, assistant overlap and production mapping checks remain recorded in the R1 audit.
+
+
+## R2 cross-phase checkpoint — 8 December 2026
+
+R1-F04 has now been corrected and verified after merge:
+- PR #59 merged to `main` at `d07e0c44b0ebb114e0603b2d841fb4a004003457`.
+- Exact-head CI #48085112858 passed all three jobs.
+- Post-merge main CI #48085892819 passed all three jobs.
+- Both responsive and axe route arrays now include all 30 public HTML routes.
+
+R2 source documentation has been prepared in PR #60. The source review does not itself approve SDC project attribution or visual publication permissions.
