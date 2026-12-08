@@ -82,3 +82,10 @@ R1-F04 has now been corrected and verified after merge:
 - Both responsive and axe route arrays now include all 30 public HTML routes.
 
 R2 source documentation has been prepared in PR #60. The source review does not itself approve SDC project attribution or visual publication permissions.
+
+
+## Owner decision register preparation — 8 December 2026
+
+The R2 source recheck now contains an explicit five-project decision register. For STRIDETO, RegexLab, JotJSON, SiteIntel Pulse and Free AI Mixer, the SDC relationship, specific contribution, current live status, approved visual assets and SDC demo test remain unconfirmed or not recorded.
+
+No image may be published and no agency-delivery claim may be added until the owner confirms the relationship and records asset-specific rights, scope, redaction and approval.
