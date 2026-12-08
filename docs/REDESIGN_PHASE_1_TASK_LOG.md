@@ -12,20 +12,20 @@
 | R1.0.2 | Confirm repository permissions and default branch | Complete | Admin/maintain/push/pull; default branch `main` |
 | R1.0.3 | Record latest commit baseline | Complete | `63bbeb08fcc871792b5e2794a6a5149ae5720b18`, 8 Nov 2026 |
 | R1.0.4 | Create isolated documentation branch | Complete | `docs/redesign-phase-1-maintenance-audit` created from `main` |
-| R1.1.1 | Read README and existing documentation index | Complete | Architecture, routes, scripts, existing plans reviewed |
+| R1.1.1 | Read README and existing documentation index | Complete | Architecture, routes, scripts, historical plans and acceptance boundaries reviewed |
 | R1.1.2 | Review historical Phase 1 and master roadmap | Complete | Confirmed historic Phase 1 is completed; redesign audit uses R-prefix |
-| R1.1.3 | Review portfolio evidence and visual governance | Complete | Current project status and approval boundaries documented |
-| R1.1.4 | Review Phase 4 catalogue/case-study specification | Complete | Existing portfolio is already implemented; enhancements must preserve validators |
-| R1.1.5 | Review design/3D standard | Complete | Existing CSS 3D, static fallback, reduced-motion and performance rules noted |
-| R1.2.1 | Extract exact route list from current main tree | Pending | Need recursive tree/route parser output |
-| R1.2.2 | Map navigation and internal destinations | Pending | Source-level page/link review required |
-| R1.3.1 | Inspect shared CSS and token architecture | Pending | Source review required |
-| R1.3.2 | Inspect JavaScript entry points and component behavior | Pending | Source review required |
-| R1.3.3 | Inspect form, brief builder, service finder and AI assistant | Pending | Source review required |
-| R1.4.1 | Reconcile project inventory with source repositories | Pending | Recheck status and source snapshots |
+| R1.1.3 | Review portfolio evidence and visual governance | Complete | Current project status and asset/claim approval boundaries documented |
+| R1.1.4 | Review Phase 4 catalogue/case-study specification | Complete | Existing five-project Work catalogue, case-study rules and validators reviewed |
+| R1.1.5 | Review design/3D standard | Complete | Existing CSS 3D, theme tokens, typography, static fallback, reduced-motion and performance rules reviewed |
+| R1.2.1 | Extract exact route list from current main tree | Complete | 30 HTML routes enumerated: 14 root, 6 service, 5 work and 5 product detail routes |
+| R1.2.2 | Review primary navigation | Partial | Homepage shared header inspected; full all-route nav/link crawl remains pending |
+| R1.3.1 | Inspect shared CSS and token architecture | Complete | Shared stylesheet, current palette/font variables, responsive breakpoints and reduced-motion rules reviewed |
+| R1.3.2 | Inspect JavaScript entry points and feature selectors | Complete | Global nav, inquiry, service finder, portfolio/product/automation filters and brief builder entry points inspected; browser validation pending |
+| R1.3.3 | Inspect form, brief builder, service finder and AI assistant | Partial | Shared code, PHP endpoint, local draft behavior and Netlify Function inspected; end-to-end behavior not freshly exercised |
+| R1.4.1 | Review current project inventory and evidence registers | Partial | Six project records and visibility boundaries reviewed; source repos/live states not rechecked |
 | R1.4.2 | Record authentic screenshot/demo/permission availability | Pending | Requires owner-provided approved assets/permission |
-| R1.5.1 | Inspect CI workflow definitions and recent runs | Pending | Workflow endpoint retrieval required |
-| R1.5.2 | Verify current main-head CI state | Pending | Exact head/status evidence required |
+| R1.5.1 | Inspect CI workflow definitions and recent runs | Complete | `.github/workflows/quality.yml` reviewed; run #473 and all three jobs inspected |
+| R1.5.2 | Verify current main-head CI state | Complete (historical baseline) | Main SHA 63bbeb0 run #473 completed successfully on 8 Nov 2026; no fresh December run executed |
 | R1.5.3 | Verify production deploy commit and mapping | Pending | Owner-visible deployment record/public validation required |
 | R1.6.1 | Capture current visual baseline by route group | Pending | Browser capture and human review required |
 | R1.6.2 | Measure performance and inspect security headers | Pending | Repeatable runtime tests required |
@@ -66,3 +66,16 @@
 - Result:
 - Decisions/owner input:
 - Follow-up:
+
+
+## Source-level audit update — 8 December 2026
+
+Completed additional read-only inspection on `main` at `63bbeb08fcc871792b5e2794a6a5149ae5720b18`:
+- Exact 30 HTML route inventory extracted from repository directories.
+- Shared stylesheet, main JavaScript, chat widget, PHP inquiry endpoint, Netlify Function and build/preview scripts reviewed.
+- Work catalogue and project evidence rules reviewed.
+- Test suite route lists compared. The site smoke suite lists 30 routes; responsive and axe test files each list 25 and omit the five product-detail routes.
+- Current main-head workflow run #473 / #42479963155 was completed successfully with all three jobs passing. This is 8 November 2026 evidence, not a fresh run.
+- No local test, browser screenshot capture or production deployment mapping verification was performed in this session.
+
+Newly recorded findings are in `docs/REDESIGN_PHASE_1_MAINTENANCE_AUDIT.md`. R1 remains open.
