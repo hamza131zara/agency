@@ -112,3 +112,34 @@ The source `LICENSE` files for STRIDETO, RegexLab and JotJSON were inspected and
 - [ ] Exact screenshots/videos/logos approved for SDC publication and sensitive-data reviewed.
 
 Do not mark R2 complete based only on repository-source review. The acceptance checks above remain open where live behavior or owner permission is required.
+
+## Owner-confirmed 12-project inventory and release-track decision — 9 December 2026
+
+### Project ownership and intended release matrix
+
+| Project | Repository | Owner relationship | Intended release track | Current status caveat |
+|---|---|---|---|---|
+| STRIDETO | [Repo](https://github.com/Hafiz-Hamza-Liaqat/Strideto) | SDC-owned | Public free; AdSense approval intended | Live workflows and hosting to recheck |
+| RegexLab | [Repo](https://github.com/Hafiz-Hamza-Liaqat/RegexLab) | SDC-owned | Not yet selected | Verify current deployment and intended monetization |
+| JotJSON | [Repo](https://github.com/Hafiz-Hamza-Liaqat/JotJSON) | SDC-owned | Not yet selected | Verify current deployment and intended monetization |
+| SiteIntel Pulse | [Repo](https://github.com/Hafiz-Hamza-Liaqat/siteIntel-pulse) | SDC-owned | Public free; AdSense approval intended | Full scanner needs Node.js hosting; static showcase is not the scanner |
+| Free AI Mixer | [Repo](https://github.com/hamza131zara/Free-AI-Mixer) | SDC-owned | Public free; AdSense approval intended | Safe public API configuration and cost controls unverified |
+| RepoHealth | [Repo](https://github.com/Hafiz-Hamza-Liaqat/repo-health) | SDC-owned | Public free; AdSense approval intended | README declares GitHub Pages deployment; verify current production workflow |
+| Prompt Pilot | [Repo](https://github.com/Hafiz-Hamza-Liaqat/Prompt-Pilot) | SDC-owned | Public free; AdSense approval intended | Verify live deployment, AI-provider setup, quotas and cost controls |
+| Trade Intelligence Platform | [Repo](https://github.com/Hafiz-Hamza-Liaqat/trade-intelligence-platform) | SDC-owned | Not yet selected | Verify documented product scope and release model |
+| Decentralized Research Funding | [Repo](https://github.com/Hafiz-Hamza-Liaqat/Decentralized-Research-Funding) | SDC-owned | Not yet selected | Verify documented product scope and release model |
+| API QuickTest | [Repo](https://github.com/Hafiz-Hamza-Liaqat/api-quicktest) | SDC-owned | Not yet selected | Verify documented product scope and release model |
+| InterviewOS | [Repo](https://github.com/hamza131zara/interviewos) | SDC-owned; private | Private employer service | Interview voice is a proof of concept; assessment/reporting, billing and operational safeguards remain incomplete |
+| Auto-Trading-Agent | [Repo](https://github.com/hamza131zara/Auto-Trading-Agent) | SDC-owned; private | Paid licence-based sales | Release, licence, legal/payment and safety gates remain; no return guarantees |
+
+### Confirmed business intent
+
+Five products are selected for the free-public/AdSense-intended track: Prompt Pilot, RepoHealth, SiteIntel Pulse, Free AI Mixer and STRIDETO. AdSense approval is a future objective and must be tracked as Pending until explicitly granted. Advertising revenue is not to be forecast as guaranteed.
+
+InterviewOS is a private employer-focused AI interview service: companies connect career websites or vacancy/job-post workflows; candidates then undertake a job-specific AI-led interview. The final architecture, pricing and release readiness still require product validation. Candidate notice/consent, job-relevant rubrics, evidence-linked reporting, human oversight, tenant isolation, privacy/retention, accessibility and provider-cost controls are required.
+
+Auto-Trading-Agent is private and is intended to be sold with a licence. Create a versioned sales documentation package covering product overview, verified scope, strategy research notes, setup/deployment, customer responsibilities, security/risk disclosure, licence/support/update terms and change history. Strategy documents must explain hypotheses and limitations and must not promise profitability.
+
+### Public status language
+
+Use explicit labels: **Public Free**, **Private / Licensed**, **In Development**, **Research / Internal**, and **Release status unverified**. Ownership is a distinct field. Do not call a project live, deployed, approved for AdSense, revenue-generating or ready for sale without current evidence.
