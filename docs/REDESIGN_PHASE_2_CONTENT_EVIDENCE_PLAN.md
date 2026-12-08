@@ -143,3 +143,19 @@ Auto-Trading-Agent is private and is intended to be sold with a licence. Create 
 ### Public status language
 
 Use explicit labels: **Public Free**, **Private / Licensed**, **In Development**, **Research / Internal**, and **Release status unverified**. Ownership is a distinct field. Do not call a project live, deployed, approved for AdSense, revenue-generating or ready for sale without current evidence.
+
+## 10. Portfolio case studies and separate product destinations — owner direction, 9 December 2026
+
+The agency website is to be the showcase/case-study hub for SDC-owned projects. Each product operates independently on its own domain and hosting arrangement. A project case study may be published on the agency domain before the product is live; the external Visit action is added only after the product URL and public workflow are verified.
+
+Use the full specification in `docs/REDESIGN_PORTFOLIO_CASE_STUDY_SPEC.md`. The specification defines:
+- A consistent case-study schema with product purpose, problem, intended audience, actual capabilities, stack by layer, current status, constraints, images, evidence and external links.
+- Real approved screenshots, diagrams and walkthroughs, including captions, alt text, rights-holder and redaction records.
+- Technology claims supported by manifests, configuration, code or repository documentation and internally labelled as verified, documented or planned.
+- Separate agency Work / Projects case studies and optional Products directory cards, with one canonical long-form case study per project.
+- No public source links to private repositories and no external Visit link until exact-domain HTTPS checks and workflow smoke tests pass.
+- A private deployment register for each independent product domain, hosting/runtime, providers, secrets, quota, spend ceilings, privacy, backup, monitoring, version and release approval.
+
+The intended free-public/AdSense products remain Prompt Pilot, RepoHealth, SiteIntel Pulse, Free AI Mixer and STRIDETO. AdSense approval is not confirmed. Advertising decisions belong to the independent product sites, subject to each site's eligibility and approval.
+
+The agency site's purpose is not to embed or host those applications. Its role is to explain the work and route interested visitors to each verified product destination or the appropriate sales/inquiry path.
