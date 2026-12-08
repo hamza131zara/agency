@@ -1,0 +1,317 @@
+# SDC Portfolio Redesign — Master Roadmap v1.1
+
+**Status:** Approved design direction; redesign program planning baseline  
+**Owner:** SDC agency owner  
+**Repository:** `hamza131zara/agency`  
+**Program prefix:** R (Redesign); do not confuse with historical platform Phases 0–6  
+**Date:** 8 December 2026  
+**Production safety:** No production edits/deployment without explicit owner approval
+
+## 1. Approved design brief
+
+- Visual direction: Hybrid Immersive Digital Studio.
+- Hero: Large, purposeful 3D composition.
+- Theme: Hybrid dark/light, alternating based on content hierarchy.
+- Brand: Evolve existing SDC identity.
+- Audience: Business owners, startup founders, technical founders and engineering teams.
+- Motion: Balanced, smooth and deliberate; no scroll hijacking or excessive movement.
+- Typography: Arial Bold for headings/subheadings. Inter is the proposed body/button pairing pending final approval. The user-provided “font spacing 195” remains unresolved and must not be guessed.
+- Iconography: meaningful section/action-specific symbols; arrows only when directional meaning is intended.
+- Responsive: mobile-first phone/tablet/desktop.
+- Portfolio: visual project gallery plus evidence-led detailed case studies.
+- Interactions: animated navigation, service cards, preview panels, accessible popups, project quick-view and touch-friendly equivalents.
+- 3D must be progressive enhancement with static content fallback, reduced-motion handling and mobile performance checks.
+
+## 2. Product experience objectives
+
+The site must help a first-time visitor:
+1. Understand what SDC does within the first screen.
+2. Identify a relevant service or solution.
+3. See authentic examples of SDC-associated work and understand project status.
+4. Inspect a project without being forced into an external page immediately.
+5. Read a deeper case study when evidence supports one.
+6. Understand how the engagement works.
+7. Ask a question or prepare a project brief with minimal friction.
+8. Trust that claims, credentials, client names and demonstrations are genuine.
+
+The redesign should serve both non-technical decision-makers and technical buyers. Use plain-language summaries first and technical detail progressively.
+
+## 3. Experience-wide design principles
+
+- Clarity before decoration.
+- Evidence before claims.
+- Real product visuals before abstract stock imagery.
+- Purposeful motion only.
+- Consistent component behavior across the multi-page platform.
+- Accessible HTML controls and content; do not put essential content only inside canvas/3D.
+- Mobile interactions cannot depend on hover.
+- Respect `prefers-reduced-motion`.
+- Keep forms, project data and AI integrations bounded by existing privacy/security decisions.
+- No framework rewrite without a documented benefit and owner approval.
+- Preserve all existing public routes and working features unless an explicit approved migration plan says otherwise.
+
+## 4. Proposed enhanced experiences
+
+### 4.1 Homepage
+
+- High-impact 3D hero with clear value proposition and two primary paths: explore work and discuss a project.
+- Service ecosystem preview with semantic, discipline-specific icons.
+- Selected project gallery with real approved visuals.
+- Quick project preview panel/modal with summary, status, verified stack, demo/source actions.
+- Business-problem → SDC-solution section.
+- Delivery process and quality approach.
+- Technology/capability presentation.
+- Product/automation highlights with explicit release statuses.
+- Trust signals supported by permission/evidence.
+- Clear project inquiry CTA and accessible footer.
+
+Avoid fake numerical counters, fabricated testimonial carousels and decorative dashboards that imply analytics.
+
+### 4.2 Navigation and global shell
+
+- Shared responsive navigation and clear active states.
+- Semantic icons with consistent visual weight.
+- Animated underline/indicator and subtle hover/focus states.
+- Accessible mobile menu with touch targets and correct focus behavior.
+- Consistent breadcrumbs for deep detail pages.
+- Avoid menu labels that point only to generic homepage anchors when dedicated routes exist.
+
+### 4.3 Service experiences
+
+- Six service cards with recognizable semantic icons and clear labels.
+- Card hover/focus/tap treatment, not hover-only disclosure.
+- Each service page explains customer problems, likely deliverables, scope boundaries, relevant technology and related verified work.
+- Service Finder improves service discovery without inventing recommendations or collecting unnecessary data.
+- Cross-link to related projects and products only when there is a real relationship.
+
+### 4.4 Portfolio and project previews
+
+Preserve the current five-card catalogue, filters, result counts, empty state and project pages unless findings justify a change.
+
+Project card fields:
+- Name, category/type and true lifecycle status.
+- One approved preview image or a visibly labelled illustrative alternative.
+- Short problem/solution summary supported by evidence.
+- Preview action with accessible name.
+- Case-study/detail action.
+- Live demo/source links only when verified.
+
+Quick preview modal:
+- Project identity and status.
+- Approved desktop/mobile images.
+- Short overview, audience/problem and verified highlights.
+- Actual technology tags.
+- Live demo and source links where available.
+- View case study.
+- Close button, Escape behavior, focus trap/restore, background-scroll policy and mobile full-screen/sheet treatment.
+
+Detailed case study:
+- Overview and context.
+- Problem/opportunity.
+- Goals and scope.
+- Approach and implementation.
+- Verified architecture/stack.
+- Exact agency role/contribution, or explicit neutral wording where unknown.
+- Approved visuals and walkthrough.
+- Verified current status and constraints.
+- Outcomes only when measured and approved.
+- Next action.
+
+Do not claim paid client delivery, business results or agency authorship without evidence. A project note remains a project note when evidence is incomplete.
+
+### 4.5 Product showcase
+
+- Distinguish Products from Work.
+- Use truthful availability, installability and release status.
+- Product catalogue filters and search remain functional.
+- Dedicated product detail pages explain audience, actual features, requirements, availability, licence, support and updates only when verified.
+- Do not add checkout, subscriptions, downloads or licence activation without separate approval.
+
+### 4.6 Trust and credibility
+
+- Verified project evidence.
+- Owner-approved contribution statements.
+- Team profiles only with consent and substantiated credentials.
+- Genuine testimonials with publication permission.
+- Clear delivery process, QA, handover and maintenance support.
+- Security/privacy claims must reflect actual scope and independent evidence where applicable.
+- No fabricated client logo wall, rating, counter or trust badge.
+
+### 4.7 Inquiry and project discovery
+
+- Preserve Contact and Project Brief Builder behaviors.
+- Improve conditional, multi-step discovery only where it reduces friction.
+- Service-specific selection and contextual prompts.
+- Clear timeline/budget preference fields; avoid presenting estimates as commitments.
+- Optional reference attachments only after secure storage/retention rules are defined.
+- Explicit validation, loading, success and error states.
+- Clear distinction between browser-local draft and submitted inquiry.
+- No claim of email notification or human response until delivery is configured and tested.
+
+## 5. Roadmap phases
+
+| Redesign phase | Name | Key outputs |
+|---|---|---|
+| R0 | Preservation and baseline | Repository, deployment and content baseline |
+| R1 | Maintenance audit | Route, code, feature, QA, accessibility, performance and security findings |
+| R2 | Technical readiness & content/evidence | Approved issue list, content ownership, screenshots and asset-permission register |
+| R3 | Brand & design system | Typography, color, icons, motion, components and responsive tokens |
+| R4 | Information architecture & conversion journeys | Sitemap, navigation, page templates and user journeys |
+| R5 | Visual concepts & prototype | Three visual explorations and selected interactive prototype |
+| R6 | Design acceptance | Owner-approved desktop/tablet/mobile design and interaction specifications |
+| R7 | Shared shell & homepage implementation | Global components, nav, hero and homepage sections |
+| R8 | Services, portfolio and project-preview implementation | Service experiences, project gallery, quick preview and case-study system |
+| R9 | Products, automation and secondary pages | Product catalogue/detail, automation, About/Approach/Team |
+| R10 | Contact and discovery experience | Contact, Service Finder, Brief Builder enhancements |
+| R11 | QA, accessibility and performance | Regression, visual, responsive, security and SEO checks |
+| R12 | Staging and release approval | Staging validation, owner acceptance, rollback-ready release |
+| R13 | Post-launch maintenance | Monitoring, updates, content governance and periodic reviews |
+
+This redesign program supplements rather than overwrites the historical platform roadmap and acceptance records.
+
+## 6. Work sequencing and gates
+
+### Gate A — Baseline
+R0 and R1 findings accepted; route inventory, working features, deployment mapping and backup/rollback path recorded.
+
+### Gate B — Evidence/content
+All proposed project images, logos, testimonials, team claims and outcome statements have source, rights, scope, redaction and owner approval. Missing evidence is shown as a gap, never fabricated.
+
+### Gate C — Design
+Design system, information architecture, all major page templates, desktop/tablet/mobile visual concepts and interaction specs approved by owner.
+
+### Gate D — Implementation
+Work proceeds in reviewable feature branches/PRs. No direct unreviewed changes to production. Existing routes and functional behaviors are regression-tested.
+
+### Gate E — Release
+Exact-head CI passes; manual visual/accessibility review is recorded; forms and integrations are tested in their actual hosting environment; owner explicitly authorizes production deployment.
+
+## 7. Required quality standards
+
+### Responsive
+- Minimum test viewport: 320px.
+- Baseline viewports: 320, 390, 768 and 1440px; add representative wide desktop/tablet tests as useful.
+- No horizontal page overflow.
+- Tap targets, text sizing and modal behavior appropriate to touch devices.
+- No hover-only content.
+
+### Accessibility
+- Semantic HTML and accessible names.
+- Keyboard access and visible focus.
+- Modal focus trap, Escape close and focus restoration.
+- Reduced-motion alternatives.
+- Contrast checked for text and interactive states.
+- Screen-reader and manual accessibility review; automation alone is insufficient.
+
+### Motion
+- Smooth, deliberate duration; final timing tokens to be defined in R3 after motion prototypes.
+- Avoid scroll hijacking, perpetual motion and motion that delays access to information.
+- Pause/disable behavior for any continuous animation.
+- Use CSS/WAAPI first; add libraries only where justified.
+
+### Performance
+- Establish current baseline before setting budgets.
+- Defer non-critical 3D and media.
+- Static hero and image fallbacks.
+- Responsive images and modern formats where appropriate.
+- Avoid CLS by reserving media geometry.
+- Test on mid-range mobile devices.
+- Record measured LCP/INP/CLS, page weight and bundle/asset size; do not invent scores.
+
+### Security and privacy
+- Preserve CSP and security headers; document any required origin additions.
+- No secrets in browser code or repository.
+- Review third-party scripts/embeds.
+- Do not add analytics or new tracking without approval.
+- Keep local-first brief builder semantics unless a privacy-reviewed change is approved.
+- Any upload workflow requires a security/retention design first.
+
+## 8. Documentation standards for every phase and implementation step
+
+Every phase must maintain:
+1. Execution plan (scope, dependencies, packages and exclusions).
+2. Task log (step ID, branch, files/routes touched, decisions and status).
+3. Design/technical specification (where applicable).
+4. Test plan and acceptance criteria.
+5. Evidence record (screenshots, CI, links, test commit SHA).
+6. Risk/decision/owner register.
+7. Closeout report (what changed, what passed, what remains, rollback/release state).
+
+Every implementation increment/PR must document:
+- Objective and exact scope.
+- Why the change is required.
+- Existing behavior to preserve.
+- Changed routes/files/components.
+- Data/content/evidence sources.
+- Accessibility and responsive behavior.
+- Performance/security considerations.
+- Commands/tests run and exact results.
+- Screenshots before/after when UI changes.
+- Known limitations and owner decisions.
+- Deployment state; never imply production release from a merge alone.
+
+## 9. Program deliverables
+
+- `docs/REDESIGN_MASTER_ROADMAP.md`
+- `docs/REDESIGN_PHASE_1_MAINTENANCE_AUDIT.md`
+- `docs/REDESIGN_PHASE_1_TASK_LOG.md`
+- `docs/REDESIGN_PHASE_2_CONTENT_EVIDENCE_PLAN.md`
+- `docs/REDESIGN_DESIGN_SYSTEM_SPEC.md`
+- `docs/REDESIGN_INFORMATION_ARCHITECTURE.md`
+- `docs/REDESIGN_PROJECT_PREVIEW_SPEC.md`
+- `docs/REDESIGN_INTERACTION_MOTION_SPEC.md`
+- `docs/REDESIGN_RESPONSIVE_QA_SPEC.md`
+- `docs/REDESIGN_RELEASE_CHECKLIST.md`
+- Per-phase execution/acceptance/closeout records.
+
+Existing canonical documents such as `PLATFORM_MASTER_PLAN.md`, `INFORMATION_ARCHITECTURE.md`, `VISUAL_DESIGN_3D_STANDARD.md`, and Phase 1–6 execution records remain intact and are referenced, not overwritten.
+
+## 10. No-change / production safety
+
+Until a specific implementation phase is approved:
+- Do not edit application code or assets.
+- Do not add/remove dependencies.
+- Do not modify production config, domain, DNS, secrets, forms or mail settings.
+- Do not deploy.
+- Do not merge without owner review.
+- Keep audit and design work on dedicated review branches.
+- Use a preview environment for owner review after implementation is authorized.
+- Maintain an explicit rollback path before release.
+
+
+## 11. Initial repository connection and R1 progress — 8 December 2026
+
+### Repository baseline
+
+- Connected repository: `hamza131zara/agency`.
+- Default branch: `main`.
+- Current audit baseline: `63bbeb08fcc871792b5e2794a6a5149ae5720b18` (8 November 2026).
+- Isolated review branch: `docs/redesign-phase-1-maintenance-audit`.
+- Audit permissions reported by GitHub: admin, maintain, push and pull.
+- No application source, assets, dependencies, hosting configuration or production deployment were modified.
+
+### R1 source-review progress
+
+Read-only inspection has covered repository metadata, route tree, README, platform master plan, historic Phase 1–6 records, shared stylesheet, browser JavaScript entry points, homepage/work/product/contact pages, PHP inquiry endpoint, Netlify AI function, build/preview scripts, workflow definition, responsive and axe test route arrays, and portfolio evidence/visual-governance records.
+
+Confirmed:
+- 30 HTML routes: 14 root, six service detail, five work notes and five product details.
+- Existing Work catalogue/case-study/evidence system is already implemented; redesign should enhance it.
+- Project previews are currently illustrative; last portfolio evidence record did not approve authentic visual assets.
+- Current styles use Manrope/DM Mono and a warm light palette; approved Arial Bold + hybrid theme is a future design-system target.
+- Semantic iconography is not yet consistently applied; current homepage uses mixed glyphs/arrows.
+- Shared JS already supports navigation, service finder, portfolio/product/automation filters, local inquiry copy and Project Brief Builder.
+- Netlify static form handling, PHP inquiry and Netlify AI Function are distinct environment-specific pathways.
+- README says 30-page responsive/axe coverage, but the inspected responsive and axe tests enumerate 25 routes and omit five product detail pages.
+- The latest retrieved main CI run #473 / #42479963155 passed all three jobs on 8 November 2026. It is historical evidence, not a fresh December run.
+
+### R1 remains open
+
+No full local test run, fresh browser screenshot capture, repeatable performance measurement, manual keyboard/screen-reader review or current production deployment SHA mapping has been performed yet. Production provider/site mapping needs owner-visible evidence. Project asset permissions and current live project states need revalidation.
+
+See:
+- `docs/REDESIGN_PHASE_1_MAINTENANCE_AUDIT.md`
+- `docs/REDESIGN_PHASE_1_TASK_LOG.md`
+- `docs/REDESIGN_ROUTE_FEATURE_INVENTORY.md`
+
+The redesign documentation is being prepared on the isolated docs branch and is intended for review through a draft pull request. Do not mark R1 complete until R1.1–R1.6 evidence is complete and the maintenance findings are accepted.
