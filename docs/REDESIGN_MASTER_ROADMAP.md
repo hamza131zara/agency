@@ -315,3 +315,31 @@ See:
 - `docs/REDESIGN_ROUTE_FEATURE_INVENTORY.md`
 
 The redesign documentation is being prepared on the isolated docs branch and is intended for review through a draft pull request. Do not mark R1 complete until R1.1–R1.6 evidence is complete and the maintenance findings are accepted.
+
+
+## 12. R2 progress — public project source evidence recheck (8 December 2026)
+
+R2 source-repository review has started. The current five project repositories, README versions, latest observed commit dates, selected licence files and screenshot-directory listings are recorded in:
+- `docs/REDESIGN_PHASE_2_SOURCE_RECHECK.md`
+- `docs/REDESIGN_PHASE_2_CONTENT_EVIDENCE_PLAN.md`
+- `docs/REDESIGN_PHASE_2_TASK_LOG.md`
+
+Repository-source recheck completed for STRIDETO, RegexLab, JotJSON, SiteIntel Pulse and Free AI Mixer. The review confirms three candidate repositories declare MIT licences in their LICENSE files (STRIDETO, RegexLab and JotJSON) and three repositories contain project screenshot folders/lists (STRIDETO, RegexLab, JotJSON). SiteIntel's GitHub Pages static-showcase boundary and Free AI Mixer's configured API dependency have been documented.
+
+**R2 is not complete.** Live product workflows, owner-approved SDC contribution, screenshot/branding permissions, SiteIntel status wording, Free AI Mixer safe demo configuration, and full licence/third-party asset reviews remain open. The source-only review does not establish current uptime, production availability or permission to reuse visuals.
+
+R1 also remains open for its outstanding production deployment mapping, manual accessibility, performance and owner release evidence. These gates are separate from the R2 source inventory.
+
+
+## 13. Cross-phase R1 QA coverage correction — 8 December 2026
+
+R1 finding R1-F04 has been resolved in a separate test-only PR:
+- PR #59: https://github.com/hamza131zara/agency/pull/59
+- Merge commit: `d07e0c44b0ebb114e0603b2d841fb4a004003457`
+- Exact-head workflow [#48085112858](https://github.com/hamza131zara/agency/actions/runs/48085112858) passed `validate`, `browser-and-accessibility` and `automation-sandbox`.
+- Five product-detail routes were added to both `tests/e2e/responsive.spec.cjs` and `tests/e2e/accessibility.spec.cjs`. The responsive and axe route lists now each cover the 30 HTML routes.
+- Netlify PR Deploy Preview header rule passed; redirect/pages checks were neutral because the change was test/documentation-only.
+
+The post-merge main workflow [#48085892819](https://github.com/hamza131zara/agency/actions/runs/48085892819) was still running at the latest status check. Record its conclusion once all jobs complete.
+
+R1 is not complete. Remaining issues include R1-F10 assistant-widget overlap, R1-F11 mobile axe coverage, R1-F12 review/enforcement of moderate/minor accessibility findings, manual keyboard/screen-reader review, performance measurement and production deployment mapping. These remain before R1 acceptance.
