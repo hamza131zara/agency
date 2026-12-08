@@ -493,3 +493,36 @@ The documentation merge triggered main-branch run [#48082752593](https://github.
 | R1.6 Accessibility/performance/security | Partial | Automated tests exist; fresh screenshots, performance measurements, manual keyboard/screen-reader and effective deployed headers remain outstanding |
 
 **R1 remains open.** Current progress is suitable to move into the evidence-intake preparation work, but not to declare the maintenance audit accepted or the website production-ready.
+
+
+## 18. CI visual evidence inspection — 8 December 2026
+
+The successful PR #58 browser job uploaded artifact `phase-one-browser-review` (artifact ID `16177556862`, 15.7 MB) in workflow run [#48081795186](https://github.com/hamza131zara/agency/actions/runs/48081795186). It contains 52 PNG captures plus the Playwright HTML report:
+- 25 route full-page desktop captures at 1440px.
+- 25 route full-page mobile captures at 390px.
+- Home captures at 320px and 768px.
+
+Representative Home, Work, Products and Contact captures were inspected at desktop and mobile widths. The current page layouts are coherent in those reviewed samples; this is a baseline inspection of the existing design, not acceptance of the proposed redesign.
+
+### Additional visual/QA findings
+
+| ID | Priority | Observation | Follow-up |
+|---|---|---|---|
+| R1-F10 | P2 | The fixed “Ask SDC” assistant bubble overlaps content in representative screenshots: it sits over the service-atlas area on mobile, over the Work filter section at mobile width, and over right-side controls/form content near the bottom of desktop captures. | Review fixed-widget safe areas, scroll position and viewport-aware placement; preserve keyboard access and never obscure form/filter controls. |
+| R1-F11 | P2 | The axe test sets a single desktop viewport (1440×1000) before scanning each route. Mobile accessibility behavior is not separately axe-scanned. | Add a mobile viewport pass after triaging any baseline violations; preserve reasonable CI time. |
+| R1-F12 | P2 | The axe test currently fails only on critical/serious-impact violations; moderate/minor findings are not enforced as failures by this test. | Capture and review lower-impact findings, then define a documented severity policy instead of silently ignoring them. |
+
+The screenshot artifact does not cover every route at 320px/768px; those widths are used in the overflow check for the route list, while full-page screenshot captures at those widths are currently homepage-only. The accessibility scan is currently desktop-only.
+
+No fresh local browser capture was created. The screenshots came from GitHub-hosted Playwright CI. No application code or visual asset was changed during this evidence review.
+
+### Product route coverage correction
+
+PR #59 is open to add the five product detail routes to both responsive and axe route lists. The arrays now each contain 30 routes on its current branch. Await PR-head CI before merging and marking R1-F04 resolved.
+
+### R1.6 status refinement
+
+- Automated desktop browser/accessibility CI has passed for the previous 25-route test set.
+- Representative existing-page screenshots were inspected.
+- The five missing product routes are covered by the open PR #59 remediation but have not yet passed CI.
+- Mobile axe scans, lower-severity violation review, complete route-by-route screenshot review, performance metrics, manual keyboard/screen-reader validation and fixed assistant-widget overlap validation remain open.
