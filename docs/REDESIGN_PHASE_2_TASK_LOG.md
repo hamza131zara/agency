@@ -161,3 +161,15 @@ No repository README statement is treated as independent proof of current uptime
 - Trade Intelligence Platform has no root `package.json` at the checked path and has a very sparse README. Do not invent a stack.
 - Auto-Trading-Agent's root manifest only shows its TypeScript tooling and Node engine range. Its wider private architecture needs a restricted source review.
 - Optional dependencies such as payment, storage, email, AI, analytics or cache SDKs must not be shown as active production integrations without source and operational verification.
+
+## Visual asset inventory — R2.10, 9 December 2026
+
+| Step | Task | Status | Evidence / note |
+|---|---|---|---|
+| R2.10.1 | Record README-visible screenshot references for projects with listed captures | Complete | STRIDETO (25), RegexLab (7), JotJSON (6), RepoHealth (3 README references), API QuickTest (7 README references). Counts are repository listings/references, not asset approvals. |
+| R2.10.2 | Record projects without confirmed README/public-folder screenshot inventories | Partial | SiteIntel public folder previously contained only .gitkeep; Free AI Mixer, Trade Intelligence Platform, DRF, Prompt Pilot and InterviewOS need deeper asset-tree inspection or fresh captures. |
+| R2.10.3 | Record private Auto-Trading-Agent brand assets | Complete | README references logo SVG and 3D hero SVG under private repo `assets/brand/`; restricted until owner approves publication use. |
+| R2.10.4 | Reconcile image permissions, redaction, attribution and public credit | Pending | Asset-by-asset inspection and approval required. STRIDETO package metadata identifies an individual author; confirm credit wording. |
+| R2.10.5 | Prepare current product screenshots using safe demo data | Pending | Capture from verified product domains/staging; no real customer, candidate, credential or production-secret data. |
+
+Visual reference counts above are inventory cues only. They do not prove that the screenshots are up-to-date, complete, owned by SDC in every included element, or approved for public agency-site use.
