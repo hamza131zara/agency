@@ -343,3 +343,15 @@ R1 finding R1-F04 has been resolved in a separate test-only PR:
 The post-merge main workflow [#48085892819](https://github.com/hamza131zara/agency/actions/runs/48085892819) was still running at the latest status check. Record its conclusion once all jobs complete.
 
 R1 is not complete. Remaining issues include R1-F10 assistant-widget overlap, R1-F11 mobile axe coverage, R1-F12 review/enforcement of moderate/minor accessibility findings, manual keyboard/screen-reader review, performance measurement and production deployment mapping. These remain before R1 acceptance.
+
+
+## 14. Final R1 automated QA checkpoint — 8 December 2026
+
+R1-F04 (the mismatch between the documented 30-route responsive/axe coverage and the 25-route test arrays) has been corrected by PR #59 and verified after merge:
+- Merge commit `d07e0c44b0ebb114e0603b2d841fb4a004003457`.
+- Exact PR-head CI [#48085112858](https://github.com/hamza131zara/agency/actions/runs/48085112858) passed all three jobs.
+- Post-merge main CI [#48085892819](https://github.com/hamza131zara/agency/actions/runs/48085892819) passed all three jobs.
+
+R1 remains open for R1-F10 assistant-widget overlap, R1-F11 mobile axe scan, R1-F12 moderate/minor axe triage, manual keyboard/screen-reader review, performance measurement and current production mapping/release evidence.
+
+R2 source review has also been prepared in PR #60; it remains an evidence/documentation step and does not authorize use of screenshots or imply SDC delivery.
