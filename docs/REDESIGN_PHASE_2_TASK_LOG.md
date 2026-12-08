@@ -61,3 +61,13 @@
 ## Additional licence-path check — 8 December 2026
 
 Exact root paths `LICENSE`, `LICENSE.md` and `NOTICE.md` were checked for SiteIntel Pulse and Free AI Mixer. Each lookup returned 404. This records only the absence of those specific root files; licence terms or notices may exist in other paths, dependencies or asset directories and remain to be reviewed.
+
+
+## Cross-phase R1 QA correction — 8 December 2026
+
+R1 finding R1-F04 was resolved by merged test-only PR #59:
+- Merge commit `d07e0c44b0ebb114e0603b2d841fb4a004003457`.
+- Exact-head CI [#48085112858](https://github.com/hamza131zara/agency/actions/runs/48085112858) passed all three GitHub Actions jobs.
+- Responsive and accessibility Playwright route lists now each contain the five product detail pages, reaching the full 30 HTML routes.
+
+This does not close R1 as a whole: the remaining manual accessibility/performance, assistant overlap and production mapping checks remain recorded in the R1 audit.
