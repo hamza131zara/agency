@@ -355,3 +355,82 @@ R1-F04 (the mismatch between the documented 30-route responsive/axe coverage and
 R1 remains open for R1-F10 assistant-widget overlap, R1-F11 mobile axe scan, R1-F12 moderate/minor axe triage, manual keyboard/screen-reader review, performance measurement and current production mapping/release evidence.
 
 R2 source review has also been prepared in PR #60; it remains an evidence/documentation step and does not authorize use of screenshots or imply SDC delivery.
+
+## 14. Owner-confirmed SDC product portfolio and commercial tracks — 9 December 2026
+
+The owner confirms that the following projects are SDC-owned projects. This owner statement establishes the SDC portfolio relationship for planning and agency positioning; it does not by itself prove current deployment status, release readiness, product performance, third-party asset rights or permission to publish particular screenshots.
+
+### 14.1 SDC-owned project portfolio
+
+| Project | Repository | Owner-confirmed relationship | Current evidence boundary |
+|---|---|---|---|
+| STRIDETO | https://github.com/Hafiz-Hamza-Liaqat/Strideto | SDC-owned | Career and education platform; source README/stack and 25 screenshot entries are recorded in the source recheck. |
+| RegexLab | https://github.com/Hafiz-Hamza-Liaqat/RegexLab | SDC-owned | Browser regex and learning tool; 7 repository screenshot entries recorded. |
+| JotJSON | https://github.com/Hafiz-Hamza-Liaqat/JotJSON | SDC-owned | Local-first JSON toolkit; 6 repository screenshot entries recorded. |
+| SiteIntel Pulse | https://github.com/Hafiz-Hamza-Liaqat/siteIntel-pulse | SDC-owned | Public static showcase is distinct from the full scanner, which requires Node.js hosting. |
+| Free AI Mixer | https://github.com/hamza131zara/Free-AI-Mixer | SDC-owned | API-backed AI scene/image mixing product; a safe public generation endpoint was not verified in the source review. |
+| RepoHealth | https://github.com/Hafiz-Hamza-Liaqat/repo-health | SDC-owned | Public repository-health and engineering-evidence analyzer. |
+| Trade Intelligence Platform | https://github.com/Hafiz-Hamza-Liaqat/trade-intelligence-platform | SDC-owned | Product scope and release evidence must be filled from its repository and owner-approved operating plan before public claims. |
+| Decentralized Research Funding | https://github.com/Hafiz-Hamza-Liaqat/Decentralized-Research-Funding | SDC-owned | Product scope and release evidence must be filled from its repository and owner-approved operating plan before public claims. |
+| Prompt Pilot | https://github.com/Hafiz-Hamza-Liaqat/Prompt-Pilot | SDC-owned | Prompt productivity tool; verify hosted workflow, usage limits and provider configuration before release. |
+| API QuickTest | https://github.com/Hafiz-Hamza-Liaqat/api-quicktest | SDC-owned | API testing utility; verify hosted workflow, security and usage boundaries before release. |
+| Auto-Trading-Agent | https://github.com/hamza131zara/Auto-Trading-Agent | SDC-owned; private/commercial | Private, licence-based product. Owner's intended sales model is documented below. |
+| InterviewOS | https://github.com/hamza131zara/interviewos | SDC-owned; private product | AI interview service for employers, with website/job-post integrations. Current README records a voice-interview proof of concept and incomplete assessment, scorecards, billing metering, recording and proctoring. |
+
+The repository access review on 9 December 2026 observed the five additional Hafiz-Hamza-Liaqat repositories as public/read-only to the connected GitHub identity, and Auto-Trading-Agent and InterviewOS as private repositories with owner/admin access. Access status is metadata only; SDC ownership is based on the owner's explicit confirmation above.
+
+### 14.2 Public free tools with advertising as the intended revenue model
+
+The owner intends to make these tools publicly accessible for free and seek Google AdSense approval/monetization:
+
+- Prompt Pilot
+- RepoHealth
+- SiteIntel Pulse
+- Free AI Mixer
+- STRIDETO
+
+This is a target business model, not confirmation that AdSense has approved any site or that advertising is live. Each public launch requires its own hosting and operational readiness check, real content, privacy/cookie and advertising disclosures as applicable, clear ownership/contact information, policies, quality review, abuse controls, cost controls and provider/API terms review. AdSense approval is not guaranteed and must not be represented as granted until Google confirms it.
+
+The free public experience must have an explicit operating budget/usage policy. For API-backed tools, define quotas, rate limits, abuse prevention, provider spend ceilings, fallback/error states and a user-facing fair-use policy before opening access without charge. Do not expose provider keys in browser code.
+
+### 14.3 Private and licence-based products
+
+**Auto-Trading-Agent**
+- Keep repository and product materials private until the commercial release is approved.
+- Intended business model: paid licence sales.
+- Prepare a controlled sales package containing product overview, verified capabilities, requirements, installation/deployment approach, support/update terms, licence terms, security and risk disclosures, versioned documentation, approved strategy documentation and customer handover materials.
+- Strategies are research hypotheses and must not be marketed as guaranteed profitable. Preserve the product's documented safety gates, risk limitations, customer-isolated deployment model and explicit authorization requirements.
+- No public download, access token, source disclosure or live-trading authorization without a separate signed-off release decision.
+
+**InterviewOS**
+- Keep the product repository private while the employer service is built and validated.
+- Intended direction: companies connect their websites/career pages or job posts; candidates complete AI-led interviews for specific vacancies.
+- The service must provide employer/tenant onboarding, job-to-interview configuration, candidate consent/disclosure, job-related structured rubrics, evidence-linked reports and authorized human review. AI output must remain decision support rather than an automatic final hiring decision.
+- Required before commercial use with real candidates: tenant isolation, authentication/authorization, consent records, privacy notice, retention/deletion controls, accessibility, security review, reliability, provider cost controls and a validated assessment/reporting workflow.
+- The current repository README says the voice interview is a proof of concept and that assessment, recruiter scorecards, billing-grade metering, recording and proctoring remain unimplemented. Do not advertise these as available until implemented and accepted.
+
+### 14.4 Other SDC-owned repositories — release classification pending
+
+Trade Intelligence Platform, Decentralized Research Funding and API QuickTest are confirmed SDC-owned by the owner, but their specific public/private release track, monetization, deployment status and product claims are not yet confirmed in this decision record. Do not silently assign them to the AdSense/free tier or private sales tier.
+
+RegexLab, JotJSON and Trade Intelligence Platform, Decentralized Research Funding and API QuickTest require owner confirmation of their intended business/release track before publishing the catalogue taxonomy. The initial public-free list above is exactly the five products selected by the owner; it is not an exhaustive claim about every owned project.
+
+### 14.5 Portfolio website information architecture
+
+Separate the SDC website's:
+1. **Work / Projects** — a truthful record of SDC-owned projects and development work, with lifecycle stage and evidence.
+2. **Products / Tools** — customer-facing software with separate availability labels: Public Free, Private / Licensed, In Development, or Research / Internal.
+3. **Solutions / Services** — custom agency delivery and engagements, not automatically interchangeable with SDC-owned product records.
+
+Do not confuse "SDC-owned" with "publicly available", "production-ready", "customer-deployed", or "commercially licensed". Every card/detail page must display the correct status and approved call to action. A free tool under development must not show a working live-tool CTA; a private product must not expose its repository or download link.
+
+### 14.6 R2 evidence actions added by this owner decision
+
+- Reconcile existing five-product catalogue and portfolio evidence register with the confirmed 12-project SDC-owned inventory.
+- Read and summarize the README, stack, functionality, deployment instructions, current phase and release gaps for the seven new repositories, with special attention to the five public repositories and the two private products.
+- Create a project-level deployment/release matrix: public/private, intended model, domain/URL, hosting/runtime, API providers, recurring cost, quota, privacy/data, owner approval and current release state.
+- Validate live URLs and end-to-end user journeys before assigning a Public/Live status.
+- Create separate AdSense readiness checklists per intended free-public website; record application/submission and approval states separately.
+- Create Auto-Trading-Agent sales-package document inventory and approval gates.
+- Create InterviewOS employer integration and candidate interview readiness checklist with privacy, consent, fairness, human review and billing/cost gates.
+- Keep R2 open until source review, release classification, live validation, asset permissions and evidence-backed copy are complete.
