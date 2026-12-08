@@ -193,3 +193,23 @@ For each row, the owner must confirm the relationship category (agency delivery,
 An approved asset record must include source path and SHA-256, rights holder, approving person, permission scope, allowed edits/channels, sensitive-data/redaction review, alt text/caption and approval date. Until that record exists, the current SDC website should continue using its explicitly labelled illustrative visual or omit the image.
 
 Do not change public status labels, agency attribution, project case-study wording or visuals based on this table alone. It is a pending owner-decision register, not an approval.
+
+## 8. Owner-confirmed SDC ownership and business model — 9 December 2026
+
+The owner confirms all projects listed in the master roadmap's §14.1 as SDC-owned. This changes the project relationship field from "unconfirmed" to "owner-confirmed SDC-owned". It does not, by itself, verify uptime, deployment, customer use, product readiness, licence rights in third-party material or exact implementation status.
+
+### Owner-selected free-public / AdSense-intended tools
+Prompt Pilot, RepoHealth, SiteIntel Pulse, Free AI Mixer and STRIDETO are intended to be free for public use, with Google AdSense approval/monetization pursued. AdSense is **not confirmed approved**. Public availability must be gated separately by deployment, privacy/policy, quality, abuse, usage-quota and provider-cost checks.
+
+### Private product tracks
+- Auto-Trading-Agent: private, licence-based sales. Sales material should include verified product documentation, requirements, installation/deployment guidance, licence/support/update terms and approved strategy material. No strategy may promise returns; maintain all safety and release restrictions.
+- InterviewOS: private product for employers to connect websites/career pages or specific job posts and run AI-led candidate interviews. The README documents an active proof-of-concept direction, not a complete commercial product; assessment, recruiter scorecards, billing metering, recording and proctoring are incomplete. Privacy, consent, candidate notice, tenant isolation, job-related rubrics and human decision review are mandatory launch concerns.
+
+### Release track not yet selected
+Trade Intelligence Platform, Decentralized Research Funding and API QuickTest are SDC-owned, but their release tier and monetization have not been chosen in this owner decision. Do not infer that they are part of the free/AdSense group.
+
+### Other owned project records
+RegexLab and JotJSON are also confirmed SDC-owned. Their release track is not explicitly selected here; show their ownership accurately without assuming the AdSense or private-sales model.
+
+### R2 actions
+Expand the evidence inventory from five to twelve projects; keep ownership and release model as separate attributes; perform repository-source and deployment checks; and preserve exact statuses and open decisions.
