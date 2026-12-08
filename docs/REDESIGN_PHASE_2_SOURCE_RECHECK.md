@@ -279,3 +279,28 @@ The current case-study technology record is therefore:
 - **Planned:** only present in an approved roadmap or future-phase record.
 
 No current hosting domain or live deployment status is inferred from `package.json`.
+
+## 12. Visual-asset reference inventory and attribution notes — 9 December 2026
+
+This is an inventory of image references visible in reviewed README/source documentation, not approval to republish them. The screenshots and SVGs still require inspection for accuracy, third-party elements, personal/customer data, cropping rights and publication approval.
+
+| Project | Repository-visible visual references | Initial finding |
+|---|---|---|
+| STRIDETO | 25 PNG screenshots under `docs/screenshots/responsive/` | Responsive desktop/mobile/tablet and role/workflow screenshots are listed. Review each image for personal information and current UI accuracy. The nested client and server package manifests list an individual author; confirm public credit/attribution wording with the owner before publishing an SDC case study. |
+| RegexLab | 7 PNG assets under `docs/screenshots/` | README describes tool workflow and several visual assets; inspect each capture and confirm current UI before use. |
+| JotJSON | 6 PNG assets under `docs/screenshots/` | README lists feature/workflow screenshots; inspect current UI and sample JSON for sensitive or misleading fixture content. |
+| SiteIntel Pulse | Inspected root `public/` folder contained only `.gitkeep` in the earlier source review | No homepage screenshot inventory confirmed from that folder. Capture from the verified hosted application only after the full scanner is deployed and owner-approved. |
+| Free AI Mixer | No complete screenshot inventory recorded yet | Review `docs/` and product assets; any public capture must use synthetic prompts/assets and a configured, cost-controlled demo. |
+| RepoHealth | README references 3 screenshots: homepage, report overview, report findings | Visual references exist in `docs/screenshots/`; confirm the repository paths and inspect the images before reuse. |
+| Trade Intelligence Platform | No visual reference identified in the short README | Source tree/docs review required. |
+| Decentralized Research Funding | README includes an ASCII architecture diagram; no screenshot inventory established | Consider converting an accurate, reviewed architecture into a diagram after contract/deployment scope is verified. |
+| Prompt Pilot | No screenshot inventory identified in the reviewed README | Review the source `docs/` and capture the current workspace only after a non-production demo is prepared. |
+| API QuickTest | README references 7 screenshots under `docs/screenshots/` (dashboard, recipes, code snippets, assertions, environments, light theme and mobile view) | Inspect captures for credentials/endpoint names and validate the current interface before publication. |
+| Auto-Trading-Agent | Private README links a brand-logo SVG and a reusable 3D hero SVG under `assets/brand/` | Treat as restricted private-product brand assets; do not publish without explicit sales-site/agency-site asset approval. |
+| InterviewOS | No screenshot inventory identified in the reviewed README | Capture only synthetic employer/job/candidate data; no real candidate information. |
+
+### 12.1 Attribution and content governance
+
+The STRIDETO client and server package manifests list an individual author in their `author` field. This does not cancel the owner's SDC-ownership confirmation, but the final public credit and contribution statement must be reconciled rather than silently replacing that attribution. Other contributor notices and third-party asset licences also require review.
+
+Do not pull images into the agency website directly from GitHub raw URLs as a permanent content strategy. Select approved source assets, store optimized agency portfolio copies in the agency repository or authorized media store, and retain source path, source commit, credit, permission, redaction and alt-text metadata.
