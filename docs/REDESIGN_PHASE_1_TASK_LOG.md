@@ -155,3 +155,16 @@ PR #59 has a separate 30-route test-coverage change. At the latest check on 8 De
 ### Production deploy status caveat
 
 PR #58's documentation-only merge pushed commit `61d6bab337c3e1398d82695fb1ce0917eca27404` to `main`. No production promotion was explicitly invoked. However, a connected host can deploy automatically on a main-branch push; direct Netlify dashboard/domain access was unavailable, so whether an automatic production deploy ran remains unverified. Owner must check Netlify production deploy history before the audit records “no production deployment.” The commit changed README/docs only and did not alter website runtime files or Netlify build configuration.
+
+
+## Expanded product-route visual review and R1-F04 resolution — 8 December 2026
+
+PR #59 merged at `d07e0c44b0ebb114e0603b2d841fb4a004003457`; its exact-head CI #48085112858 passed all three jobs. Both responsive and axe route arrays now contain the full 30 HTML routes.
+
+Downloaded CI artifact `phase-one-browser-review` (artifact ID `16178103087`) from run #48085112858. It contains 62 route screenshots plus the Playwright report: all 30 routes at 1440px and 390px, plus homepage at 320px and 768px.
+
+All five product-detail pages were reviewed at desktop and mobile sizes. They rendered at the tested 390px viewport without visible page-level horizontal overflow and retained product availability/disclaimer boundaries. The fixed “Ask SDC” launcher overlaps part of the mobile summary content on STRIDETO and SiteIntel Pulse, extending R1-F10. This needs a separate responsive CSS/placement fix and rerun; no chatbot files were changed here.
+
+Main push CI run #48085892819 after PR #59 merge had `validate` and `automation-sandbox` passed, while `browser-and-accessibility` was still running at the latest check. Exact PR-head CI is green; post-merge overall status is not yet confirmed.
+
+R1-F04 resolved. R1 remains open for assistant-widget overlap, mobile axe review, lower-severity axe findings, performance, manual keyboard/screen-reader review and production mapping/approval.
