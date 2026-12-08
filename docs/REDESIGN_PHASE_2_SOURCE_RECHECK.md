@@ -248,3 +248,34 @@ This is the intended content and domain boundary:
 - No assumption that every product is already live; no Visit link until the exact external URL and user journey are verified.
 
 This clarification resolves the content-architecture question. It does not resolve the individual product deployment evidence, URLs, screenshots, rights, release status or test results.
+
+## 11. Package-manifest stack cross-check — 9 December 2026
+
+The following package manifests were inspected after the README review. This records dependency declarations from the checked manifest snapshots. A declared dependency does not, by itself, prove that a feature is used in production, that a service is deployed or that its security behavior has been audited.
+
+| Project | Manifest evidence | Technology signals supported by inspected package files | Qualification |
+|---|---|---|---|
+| STRIDETO | `client/package.json` blob `16fdf59170795b73fe8c6dd1acbcd5c858818a57`; `server/package.json` blob `8c391fcd1a4c96938473d056e5bd477fc92e9c7e`; root manifest blob `f7e121584447cae771be81ceb4a4a6262406ba43` | Client: React 18, React Router 6, Vite 5, Tailwind 3, TipTap, Axios, i18next. Server: Node.js/Express 4, Mongoose 8, Redis client, JWT, Multer, AWS S3 SDK, Cloudinary, Nodemailer, Sharp, Stripe. | The root package is an orchestration script package; the client/server manifests are the meaningful stack evidence. Confirm active runtime integrations before publishing optional services such as Redis, S3, Cloudinary or Stripe as live capabilities. |
+| RegexLab | root `package.json` blob `cedb2862ed2298c90d2faace1c6e1dd67c8a8112` | React 19, Vite 8, TypeScript 6, Tailwind 4, Lucide React, Vitest 5 and Playwright. | Manifest snapshot supports the frontend/tooling stack. No server-side backend should be implied from this manifest. |
+| JotJSON | root `package.json` blob `28d2f85f1afb6a4d7f6984cd98948e3ca06ed421` | React 19, Vite 8, TypeScript 6, Tailwind 4, CodeMirror React/JSON packages, jsonc-parser, Vitest 5 and Playwright. | Manifest supports a browser-first JSON toolkit stack; retain the README's local-first/no-backend description only after reviewing runtime source/config. |
+| SiteIntel Pulse | root `package.json` blob `effe653f3585d7fb90e40c056f5d4d7ce92c3191` | Next.js 15, React 19, TypeScript 5.7, Tailwind 3, Zod, React Hook Form, Playwright and Vitest 4. The manifest requires Node >=22.5. | README describes SQLite; the package manifest does not declare a separate SQLite client package. Inspect server source/runtime and host deployment before describing exact database operation. |
+| Free AI Mixer | root `package.json` blob `e85a45c5455bebdd3539fb9338283b30cdb1406d` | React 19, Vite 6, TypeScript 5.7, Express 4, Supabase JS, Remotion, Zod, Zustand, jose and Playwright. | This confirms package declarations, not the availability of a configured model provider, image generation endpoint, production quota or public hosting. |
+| RepoHealth | root `package.json` blob `0d35a74ea61bc623d5e380993f2805ab78e811f7` | React 18.3, Vite 6, TypeScript 5.7, Tailwind 3, YAML parser, Vitest 3, Playwright and ESLint. | README/package versions support the analyzer frontend stack; GitHub API behavior, actual hosted scan and current quota still require live verification. |
+| Trade Intelligence Platform | Root `package.json` lookup returned 404. | No stack verified from the root package manifest. | README remains a one-line product description; inspect repository tree/docs/source before writing stack or capability details. |
+| Decentralized Research Funding | root `package.json` blob `c07fe3505419c8218fc9078cfb30c91c0264a060`; frontend manifest blob `88a344227c61b0fff11feba005d1774132c21d63`; contracts manifest blob `79bfcc407d3a1b2767415010264f24d7b9d71b6d` | Frontend: React 18, Vite 5, React Router 6, Recharts, Ethers 6, IPFS HTTP client. Contracts: Hardhat 2.19, OpenZeppelin 5, dotenv. | The root package is a workspace/task runner. `packages/backend/package.json` was not found at that path; README's Node/Express backend description needs deeper source/service verification. |
+| Prompt Pilot | root `package.json` blob `291522f50caa06340ad7c8576297f8fb85e9a051` | Next.js 16.2, React 19.2, TypeScript 5.8, Supabase JS/SSR, Zod, Tailwind 4, Vitest 3. | Manifest aligns with README; provider dispatch/media rendering remain bounded by README limitations, not inferred from installed SDKs. |
+| API QuickTest | root `package.json` blob `ea2a382008ac3180e1c63c895d80bf5749a361a1` | React 19.2, Vite 8, TypeScript 6, Tailwind 4, Express 5, CORS, ipaddr.js, Vitest 5 and Playwright. | Manifest aligns with README architecture; SSRF protections and current hosted proxy must be tested independently before making assurance claims. |
+| Auto-Trading-Agent | root `package.json` blob `c69c13f349dfc8f2f03b59067adcfa2c36642e5b` | Root manifest declares TypeScript 7 as a development dependency and Node >=24. | This root manifest does not represent a complete public stack inventory. Keep the detailed architecture private; review approved package/service paths before preparing the sales-safe stack summary. |
+| InterviewOS | root `package.json` blob `3fc8c14e8f071559860f2516e3cd0e9b5eb450d5` | Next.js 16.4, React 19.3, TypeScript 5.9, Supabase JS/SSR, ESLint. Requires Node >=22.16. | Current package manifest is the stronger versioned evidence where README descriptions are less version-specific. POC and incomplete-feature boundaries in README remain in force. |
+
+### 11.1 Stack publication rule
+
+Use the manifest evidence above as a source pointer, not as a marketing claim by itself. Before a case study is published, check relevant source imports/configuration and classify each item as a core stack technology, optional integration, development/test tool or planned provider. Do not list optional package dependencies as proof of production usage.
+
+The current case-study technology record is therefore:
+- **Manifest-supported:** package is declared in the inspected manifest.
+- **Source-usage confirmed:** imported/configured in implementation for the stated role.
+- **Operationally verified:** live deployment and intended workflow demonstrate the integration.
+- **Planned:** only present in an approved roadmap or future-phase record.
+
+No current hosting domain or live deployment status is inferred from `package.json`.
