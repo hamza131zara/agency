@@ -406,7 +406,7 @@ A draft documentation PR was opened for owner review:
 - Head SHA: `60bfdb68004974d0cf37df1eb3537d61769114a5`
 - Base: `main` at `63bbeb08fcc871792b5e2794a6a5149ae5720b18`
 - Changed files: 11; additions: 1,482; deletions: 0.
-- PR remains draft/open/unmerged.
+- At the time this section was first written, PR #58 was draft/open/unmerged; it was later marked ready and squash-merged. See section 17.
 
 Opening the PR automatically triggered connected checks:
 - GitHub Actions `validate`: passed.
@@ -536,3 +536,10 @@ Main push run [#48082752593](https://github.com/hamza131zara/agency/actions/runs
 - `automation-sandbox`
 
 This confirms the documentation merge did not break the existing main-branch validation/browser/automation suites. The run still used the pre-remediation responsive/axe route arrays; PR #59 carries the five-product-route coverage correction.
+
+
+### Production deployment verification limitation
+
+PR #58 was merged to `main` as a documentation-only commit. No production deployment was explicitly requested or manually promoted by this workflow. The Netlify app created PR Deploy Preview checks while the PR was open; GitHub's latest check-run record for the main merge commit showed the three GitHub Actions jobs, but did not provide a definitive Netlify production deployment record.
+
+Because the live domain and Netlify dashboard could not be accessed directly from this session, the merge may still have been subject to an external automatic deploy-on-main-push rule. **Do not claim that production was untouched or that no automatic deployment ran until the owner checks Netlify's production deploy history.** The actual deployed production SHA/provider mapping remains unverified. The merged changes affect README/docs only; no site HTML, CSS, JavaScript, PHP, assets or Netlify build configuration changed.
