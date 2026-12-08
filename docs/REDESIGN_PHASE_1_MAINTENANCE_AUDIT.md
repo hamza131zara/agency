@@ -430,3 +430,66 @@ At the latest status check:
 - Netlify header and changed-page Deploy Preview checks: in progress.
 
 No test failures had been reported in the two still-running jobs at that checkpoint. Do not record the overall run as passed until all jobs and required preview checks finish.
+
+
+## 17. Post-approval R1 progress — 8 December 2026
+
+### Documentation PR acceptance and merge
+
+- Owner approved documentation review.
+- PR #58 was marked ready and squash-merged to `main`.
+- Merge commit: `61d6bab337c3e1398d82695fb1ce0917eca27404`.
+- PR-head workflow run [#48081795186](https://github.com/hamza131zara/agency/actions/runs/48081795186) passed all three required jobs: `validate`, `browser-and-accessibility` and `automation-sandbox`.
+- Netlify PR Deploy Preview: header rules passed; redirect and pages-changed checks completed neutral because the change was documentation-only.
+
+### Route and navigation source review
+
+All 30 current HTML routes were fetched from GitHub and their shared primary navigation was compared:
+- Root routes and legal/404 routes use the expected root-relative navigation structure.
+- Nested service pages use the same navigation destinations with `../` path prefixes and mark Services active.
+- Work details mark Work active.
+- Product details mark Products active.
+- Approach and Team are grouped under the About navigation state.
+- All inspected same-page hash links resolve to IDs within their respective page.
+- The 30-route GitHub Actions `validate` job passed `scripts/validate_site.py`, which checks page metadata, local links and local fragments.
+
+The source review did not execute every menu interaction in a live browser. Existing Playwright tests cover mobile menu opening, Escape close, focus restoration and navigation.
+
+### SEO and release-governance source review
+
+- Repository `sitemap.xml` contains 26 apex-host URLs, matching the 26 indexable route count documented in README.
+- `robots.txt` points to `https://softwaredamagecontrol.com/sitemap.xml`.
+- Privacy, Terms, Disclaimer and 404 remain excluded from the sitemap under their noindex policy.
+- `_headers` and `.htaccess` contain the same base CSP and security-header policy for their respective hosting paths.
+- `netlify.toml` identifies the static build command and `dist` publish directory; `.htaccess` documents the PHP-enabled alternative.
+- `docs/LAUNCH_APPROVALS.json` still records `blocked-pending-owner-inputs`, with provider/plan confirmation, document root, PHP version, SSL, redirect, backup, approved commit, deployment approval, mail delivery, legal review and manual release approvals outstanding.
+
+The public-domain and production deployment check is not closed. Direct access to the domain and DNS lookup were unavailable to this environment; a cached third-party snapshot is not accepted as current proof. The Netlify PR preview proves a preview integration exists, not that the canonical apex domain currently serves this exact commit or that production release is approved.
+
+### QA route-coverage remediation
+
+Finding R1-F04 is being remediated in a separate test-only branch:
+`fix/redesign-r1-product-route-qa-coverage`.
+
+The five product detail pages are being added to:
+- `tests/e2e/responsive.spec.cjs`
+- `tests/e2e/accessibility.spec.cjs`
+
+This brings both route arrays into line with the documented 30-route platform. The fix has not yet been merged; its exact-head CI result must be recorded before closing R1-F04.
+
+### Merge push CI checkpoint
+
+The documentation merge triggered main-branch run [#48082752593](https://github.com/hamza131zara/agency/actions/runs/48082752593) for merge SHA `61d6bab337c3e1398d82695fb1ce0917eca27404`. At the latest inspection, `validate` and `automation-sandbox` had passed while `browser-and-accessibility` was still running. Do not record the entire push run as passed until the browser job completes.
+
+### Updated R1 acceptance status
+
+| Work package | Status | Evidence / remaining work |
+|---|---|---|
+| R1.1 Repository/source map | Substantially complete | Key site, contact, chatbot, test, build and governance paths reviewed; automation-runtime internals remain outside this pass |
+| R1.2 Routes/navigation | Source review complete | All 30 routes and nav structures inspected; CI site validator passed |
+| R1.3 Feature/interaction map | Source review substantially complete | Key shared JS features identified; fresh browser validation still required |
+| R1.4 Portfolio evidence | Partial | Evidence rules reviewed; current project status and owner-approved real assets still pending |
+| R1.5 CI/deployment | Partial | Main workflow and PR workflow reviewed; exact production commit/DNS/hosting mapping remains unverified |
+| R1.6 Accessibility/performance/security | Partial | Automated tests exist; fresh screenshots, performance measurements, manual keyboard/screen-reader and effective deployed headers remain outstanding |
+
+**R1 remains open.** Current progress is suitable to move into the evidence-intake preparation work, but not to declare the maintenance audit accepted or the website production-ready.
