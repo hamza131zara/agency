@@ -526,3 +526,13 @@ PR #59 is open to add the five product detail routes to both responsive and axe 
 - Representative existing-page screenshots were inspected.
 - The five missing product routes are covered by the open PR #59 remediation but have not yet passed CI.
 - Mobile axe scans, lower-severity violation review, complete route-by-route screenshot review, performance metrics, manual keyboard/screen-reader validation and fixed assistant-widget overlap validation remain open.
+
+
+### Final main-branch CI result for documentation merge
+
+Main push run [#48082752593](https://github.com/hamza131zara/agency/actions/runs/48082752593) has now completed successfully on merge commit `61d6bab337c3e1398d82695fb1ce0917eca27404`. All three jobs passed:
+- `validate`
+- `browser-and-accessibility`
+- `automation-sandbox`
+
+This confirms the documentation merge did not break the existing main-branch validation/browser/automation suites. The run still used the pre-remediation responsive/axe route arrays; PR #59 carries the five-product-route coverage correction.
