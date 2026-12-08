@@ -396,3 +396,24 @@ This is the latest retrieved main-head run for the commit reviewed. It is dated 
 | R1.6 Accessibility/performance/security | Pending | Historical tests and source safeguards reviewed; fresh visual, metric and manual review pending |
 
 **R1 is still in progress and is not accepted.** The next required work is a complete current route/link crawl, fresh browser/visual checks, deployment mapping verification and owner project-asset evidence intake.
+
+
+## 16. Pull request and automatic preview status
+
+A draft documentation PR was opened for owner review:
+- PR #58: https://github.com/hamza131zara/agency/pull/58
+- Head branch: `docs/redesign-phase-1-maintenance-audit`
+- Head SHA: `60bfdb68004974d0cf37df1eb3537d61769114a5`
+- Base: `main` at `63bbeb08fcc871792b5e2794a6a5149ae5720b18`
+- Changed files: 11; additions: 1,482; deletions: 0.
+- PR remains draft/open/unmerged.
+
+Opening the PR automatically triggered connected checks:
+- GitHub Actions `validate`: passed.
+- `automation-sandbox`: in progress at last check.
+- `browser-and-accessibility`: in progress at last check.
+- Netlify deploy preview checks (redirect rules, header rules, pages changed): in progress at last check.
+
+The Netlify event is a **PR Deploy Preview**, not a production deployment. It was triggered automatically by the repository integration; no production deployment, domain change or manual staging promotion was requested or performed. The preview status must be checked before review. A preview result does not alter the production branch unless separately merged/deployed.
+
+No source-code, asset or application behavior change is included in this PR.
