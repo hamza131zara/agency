@@ -66,6 +66,23 @@ The current validated platform contains 30 HTML routes: 14 root pages, six servi
 - `docs/HOSTINGER_DEPLOYMENT.md` — PHP-enabled hosting runbook (owner approval required).
 - `docs/NETLIFY_DEPLOYMENT.md` — free static-hosting runbook, GitHub connection, form handling and custom-domain setup.
 
+## SDC portfolio redesign documentation
+
+The SDC portfolio redesign is a separate program using the **R0–R13** phase prefix. Do not confuse these redesign phases with the historical platform Phases 0–6 above; the original platform execution plans and acceptance records remain intact.
+
+- `docs/REDESIGN_MASTER_ROADMAP.md` — complete redesign scope, workstreams, phase gates and standards.
+- `docs/REDESIGN_PHASE_1_MAINTENANCE_AUDIT.md` — repository/source audit, findings register, test coverage discrepancy and outstanding verification.
+- `docs/REDESIGN_PHASE_1_TASK_LOG.md` — step-by-step execution log and update template.
+- `docs/REDESIGN_ROUTE_FEATURE_INVENTORY.md` — route and existing-feature inventory with redesign deltas.
+- `docs/REDESIGN_IMPLEMENTATION_PLAYBOOK.md` — required implementation-step, PR, test, evidence and closeout documentation standard.
+- `docs/REDESIGN_PHASE_2_CONTENT_EVIDENCE_PLAN.md` — project content, screenshots, demo and permission intake.
+- `docs/REDESIGN_PROJECT_PREVIEW_SPEC.md` — interactive project gallery, quick-preview and case-study requirements.
+- `docs/REDESIGN_INTERACTION_MOTION_SPEC.md` — semantic icons, navigation, animation, popup and accessibility rules.
+- `docs/REDESIGN_RESPONSIVE_QA_SPEC.md` — device matrix, responsive, functional, accessibility, performance and security checks.
+- `docs/REDESIGN_RELEASE_CHECKLIST.md` — PR, staging, production release and post-launch maintenance gates.
+
+The redesign is documentation-only until the relevant design and implementation gates are approved. Current R1 status is recorded in its task log; a historical green CI run does not replace a fresh visual/performance audit or owner approval.
+
 ## Local preview and checks
 
 For a local visual preview on Windows, macOS or Linux, install Node.js 22 or newer, clone/download this repository, open a terminal in the repository root, then run:
