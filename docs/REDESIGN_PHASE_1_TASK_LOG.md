@@ -103,3 +103,29 @@ The latest documentation head is `3a8ee3f37051b2d5408fe0d39d5b04a9858e573d`. Wor
 - Netlify Deploy Preview header/pages checks: in progress.
 
 The overall workflow and preview are not yet complete. No failure was reported at this checkpoint. No production deployment occurred.
+
+
+## Post-approval progress — 8 December 2026
+
+### Documentation baseline
+- Owner review approved.
+- PR #58 was marked ready and squash-merged to `main`.
+- Merge commit: `61d6bab337c3e1398d82695fb1ce0917eca27404`.
+- PR-head workflow #48081795186 passed `validate`, `browser-and-accessibility` and `automation-sandbox`.
+- Netlify preview header rule passed; redirect/pages checks were neutral for documentation-only changes.
+
+### Route/navigation audit
+- Compared primary navigation across all 30 HTML routes.
+- Nested service, Work and Product pages use the expected parent navigation links and active states.
+- About/Approach/Team are intentionally represented by the About navigation state.
+- No missing same-page hash targets were found in the inspected pages.
+- The merge push's `validate` job passed the repository's full local-link/fragment validator.
+
+### Release-governance finding
+`docs/LAUNCH_APPROVALS.json` remains `blocked-pending-owner-inputs`. Production provider/domain/commit mapping, DNS, SSL, backup, legal, monitored inbox, delivery test and manual approvals remain unverified/false. Direct public-domain fetch was unavailable; no production mapping is asserted.
+
+### Follow-up test-only remediation
+Created `fix/redesign-r1-product-route-qa-coverage` and added the five product detail routes to both responsive and accessibility Playwright route lists. Awaiting PR-head CI before marking R1-F04 resolved.
+
+### Current R1 boundary
+R1.2 source review is complete, R1.1/R1.3 are substantially complete, but visual, performance, manual accessibility, production mapping and project-asset approval work remains. R1 is not closed.
