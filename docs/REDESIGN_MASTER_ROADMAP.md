@@ -531,3 +531,16 @@ R5 has opened on branch `docs/redesign-r5-visual-concepts` with:
 The brief defines three distinct concepts: Editorial Engineering Studio, Spatial Digital Studio and Product & Portfolio Atlas. The owner must select/revise a visual result before any interactive prototype is built. The prototype will focus on the homepage and preserve the multi-page architecture, exact SDC artwork, accessible states and current product release boundaries.
 
 The actual visual image explorations and selected interactive prototype are not yet complete in this environment. The concept-selection step must run in Product Design Work mode so visual alternatives can be generated and selected before implementation. No app code, CSS, routes, assets or production configuration have been modified by opening R5.
+
+
+## 22. R6 — Homepage Integration & Content Controls opened — 9 December 2026
+
+R6 implementation is being prepared on the isolated branch `feat/homepage-r6-carousel-services-content`, based on main `66fae28fce46a3d991b8546123a1a425d9d50b67`.
+
+The branch integrates the selected R5 Editorial Systems direction into the real homepage with a more responsive two-column-to-stacked hero, a three-slide media carousel, top-of-page announcement strip, expanded service copy and an About Quick Answers section. It preserves the existing shared SDC AI Assistant loader, PHP inquiry form, multi-page route structure and current project-status evidence.
+
+The hero and portfolio content are sourced from `assets/data/home-content.json`. This gives the owner a single repository-managed content source editable by repository administrators through authenticated GitHub commits/pull requests. The supported image/video/embed URL rules and editorial evidence gates are documented in `docs/HOMEPAGE_CONTENT_ADMIN_WORKFLOW.md`.
+
+**Admin boundary:** this is not a visual in-site CMS. The existing lead operator API is explicitly sandbox-only and is not suitable for public content administration. A true in-site CMS remains a separately scoped feature requiring production authentication, role authorization, database/media storage, audit trail, backups and security/privacy review.
+
+R6 is **not accepted or deployed**. Required exact-head automated checks, preview screenshots, manual keyboard/screen-reader/touch review, real owner-approved hero media and owner sign-off remain open. Do not merge until those gates are reviewed.
