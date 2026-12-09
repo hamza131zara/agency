@@ -544,3 +544,30 @@ The hero and portfolio content are sourced from `assets/data/home-content.json`.
 **Admin boundary:** this is not a visual in-site CMS. The existing lead operator API is explicitly sandbox-only and is not suitable for public content administration. A true in-site CMS remains a separately scoped feature requiring production authentication, role authorization, database/media storage, audit trail, backups and security/privacy review.
 
 R6 is **not accepted or deployed**. Required exact-head automated checks, preview screenshots, manual keyboard/screen-reader/touch review, real owner-approved hero media and owner sign-off remain open. Do not merge until those gates are reviewed.
+
+
+## 23. R7 — Services Taxonomy & Case-Study Experience — 9 December 2026
+
+R7 implementation is being prepared on the existing review branch `feat/homepage-r6-carousel-services-content`, extending the R6 homepage integration.
+
+Scope:
+- responsive SDC Services mega-menu grouped around SDC's approved delivery capabilities;
+- 16 focused service detail routes, each using shared managed banner and content components;
+- category-filterable Services directory powered by a page registry;
+- configurable service and case-study hero image/video fields;
+- case-study responsive preview slots for real desktop/tablet/mobile captures;
+- two opposing technology marquee tracks for project-specific, verified stacks;
+- animated numeric portfolio/capability metrics immediately adjoining the full-screen homepage hero;
+- automated route, schema, responsive and interaction checks.
+
+Content source of truth:
+- `assets/data/home-content.json` for homepage campaigns and portfolio cards;
+- `assets/data/page-experience.json` for services and project detail presentation.
+
+Publication limits:
+- no project screenshot, outcome metric, client count, review, testimonial or unverified technology stack is invented;
+- responsive preview blocks remain hidden until real, approved images are provided;
+- service and project media accept only public HTTPS URLs;
+- repository editing remains the interim content-management method; a production-authenticated in-site media CMS is separate scope.
+
+R7 is not accepted or deployed. Exact-head CI, Netlify Deploy Preview review, manual responsive/keyboard/screen-reader checks and owner approval remain required. Production domain, DNS, backend credentials and hosting configuration remain untouched.
