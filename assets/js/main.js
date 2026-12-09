@@ -871,3 +871,15 @@ if (briefForm) {
     }
   });
 })();
+
+/* Keep the required legal links available on every static and generated page footer. */
+(() => {
+  const footerLinks = document.querySelector("footer .footer-links");
+  if (!footerLinks) return;
+  if (!footerLinks.querySelector('a[href$="/disclaimer.html"], a[href="disclaimer.html"], a[href="../disclaimer.html"]')) {
+    const link = document.createElement("a");
+    link.href = "/disclaimer.html";
+    link.textContent = "Disclaimer";
+    footerLinks.appendChild(link);
+  }
+})();
