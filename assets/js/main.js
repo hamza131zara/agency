@@ -892,8 +892,8 @@ if (briefForm) {
     if (!node) return;
     if (node.nodeType === Node.TEXT_NODE) {
       if (node.parentElement?.closest(excludedFaq)) return;
-      if (!/[↗↘]/u.test(node.nodeValue || "")) return;
-      node.nodeValue = node.nodeValue.replace(/[↗↘]/gu, "");
+      if (!/[↗↘↑→←↓]/u.test(node.nodeValue || "")) return;
+      node.nodeValue = node.nodeValue.replace(/[↗↘↑→←↓]/gu, "");
       const parent = node.parentElement;
       if (parent && parent.getAttribute("aria-hidden") === "true" && !parent.textContent.trim() && !parent.children.length) parent.remove();
       else if (parent?.matches(".contact-note-mark") && !parent.textContent.trim()) parent.remove();
