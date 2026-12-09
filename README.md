@@ -206,3 +206,5 @@ The current R6/R7 review branch adds a Naffeez-style full-viewport campaign hero
 The SDC chatbot and existing inquiry form remain enabled. The 16 service detail pages use factual service copy and their own category, deliverables, related services and FAQs. The five Work detail pages use the project registry for banner copy, optional responsive screenshot URLs and documented technology entries.
 
 The current content method remains authenticated GitHub repository editing and pull-request review. It is not an in-site visual CMS or direct file-upload dashboard. Real campaign images/videos and current desktop/tablet/mobile product captures still need owner-approved public HTTPS URLs. STRIDETO's technology stack is not asserted until verified.
+
+- `docs/REDESIGN_PHASE_7_TASK_LOG.md` — R7 services taxonomy, sub-pages, managed page banners and case-study technology carousels.
