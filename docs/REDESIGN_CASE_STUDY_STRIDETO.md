@@ -166,3 +166,21 @@ For each capture, record date/time, tested URL, viewport, product version/deploy
 The repository's `AUTHORS.md`, `NOTICE.md` and `LICENSE` identify Daniyal Abbas Shah as Co-Founder, Developer, UI/UX Designer and Web Specialist. However, the inspected nested `client/package.json` and `server/package.json` use the author string "Syed Daniyal Abbas". This is a source-metadata inconsistency.
 
 For the draft above, the named role credit follows the repository's dedicated AUTHORS/NOTICE and copyright attribution files. Before public publication, ask the owner to confirm the authoritative display name and whether the package author fields should be corrected in the STRIDETO repository. Do not silently normalize or change those source records from the agency repository.
+
+## 9. Current product brand asset candidates — 9 December 2026
+
+The repository's `client/public/branding/README.md` describes a current Strideto brand package:
+- Tagline: **Every Step Toward Success.**
+- Primary blue: `#2563EB`.
+- Accent orange: `#F97316`.
+- Light/dark lockup variants, symbol-only logo, favicons, social/feature and email image assets.
+
+The `og-image.png` (blob `8e3e30f05abaa6ceaf9d8b0960d2ba1b9ff52184`) is a current branded cover image with the logo/wordmark. It is a brand asset, not a screenshot of the live product UI. Candidate for the agency case-study hero once owner approves reuse. The existing UI screenshots remain rejected because they still show the earlier EduRozgaar interface or loading state; capture the current Strideto application separately.
+
+Current branding source files:
+- `client/public/branding/logo.svg` — blob `d07b2bcf6c357e79d0ae5d52808b517476119dc0`
+- `client/public/branding/logo-light.svg` — blob `3c31c3361640cb03cc435333802247a57caea154`
+- `client/public/branding/logo-dark.svg` — blob `440ea3491684723408bc4f7427ddc9dec1db2d74`
+- `client/public/branding/og-image.png` — blob `8e3e30f05abaa6ceaf9d8b0960d2ba1b9ff52184`
+
+No asset has been copied to the agency repo in this step.
