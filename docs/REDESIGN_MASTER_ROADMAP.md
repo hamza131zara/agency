@@ -482,3 +482,14 @@ STRIDETO is treated as owner-reported active/public-live and is the first candid
 RepoHealth is treated as owner-reported active/internal-use. No public product CTA is approved. Its README-linked screenshots are retained as internal review references; final publication needs currentness, owner and redaction approval. The supplied GitHub Pages URL must not be described as technically private without checking Pages visibility and published content. See the dedicated RepoHealth case-study draft.
 
 The two case-study documents are content drafts, not implemented agency routes. Implementation remains gated by R2 content acceptance and R6 design acceptance.
+
+## 18. Independent product deployment register — 9 December 2026
+
+The register `docs/REDESIGN_PRODUCT_DEPLOYMENT_REGISTER.md` now tracks the 12 products separately from the agency domain, including owner-reported release state, public/private audience, independent URL, hosting/runtime evidence, latest observed source/CI snapshot, case-study CTA decision and release gates.
+
+Key findings recorded:
+- STRIDETO: owner-reported public-live at `https://strideto.com/`; latest observed repository CI success is historical (17 September 2026). Current site smoke test remains open.
+- RepoHealth: owner-reported internal use at its GitHub Pages URL. Workflow run #6 deployed the Pages site successfully on 21 October 2026 after the quality job passed. The repository is public, README describes zero-auth browser-side public scans, and Pages is public by default unless private access control is configured on an eligible GitHub Enterprise Cloud organization site. This creates an important discrepancy between internal intended audience and public web exposure. Owner decision required; no Pages settings have been changed.
+- Current public destinations and deployment provider mappings remain unverified for the other products.
+
+The register is internal operational evidence. Do not publish hosting/provider/secrets details on agency case-study pages.
