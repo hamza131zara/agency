@@ -5,7 +5,6 @@
   const hero = document.querySelector("[data-campaign-hero]");
   const image = document.querySelector("#sdc-campaign-image");
   const video = document.querySelector("#sdc-campaign-video");
-  const canvas = document.querySelector("#sdc-mesh-canvas");
   const pagination = document.querySelector("#sdc-campaign-pagination");
   const eyebrow = document.querySelector("#sdc-campaign-eyebrow");
   const heading = document.querySelector("#sdc-campaign-heading");
@@ -23,11 +22,6 @@
   let campaignDelay = 8500;
   let videoReadyHandler = null;
   let videoErrorHandler = null;
-  let meshFrame = 0;
-  let meshVisible = true;
-  let meshSize = { width: 0, height: 0 };
-  let meshAngle = 0;
-  let meshPoints = [];
 
   function safeMediaUrl(value) {
     if (typeof value !== "string" || value.length > 2048) return "";
@@ -257,138 +251,13 @@
     }
   }
 
-  function fibonacciPoints(count) {
-    const points = [];
-    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-    for (let i = 0; i < count; i += 1) {
-      const y = 1 - (i / (count - 1)) * 2;
-      const radius = Math.sqrt(Math.max(0, 1 - y * y));
-      const angle = goldenAngle * i;
-      points.push({ x: Math.cos(angle) * radius, y, z: Math.sin(angle) * radius });
-    }
-    return points;
-  }
-
-  const meshLinks = [];
-  function prepareMeshLinks() {
-    meshLinks.length = 0;
-    for (let i = 0; i < meshPoints.length; i += 1) {
-      for (let j = i + 1; j < meshPoints.length; j += 1) {
-        const a = meshPoints[i], b = meshPoints[j];
-        const dot = a.x * b.x + a.y * b.y + a.z * b.z;
-        if (dot > 0.79) meshLinks.push([i, j, dot]);
-      }
-    }
-  }
-
-  function resizeMesh() {
-    if (!canvas) return;
-    const bounds = canvas.getBoundingClientRect();
-    if (!bounds.width || !bounds.height) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.7);
-    meshSize = { width: bounds.width, height: bounds.height, dpr };
-    canvas.width = Math.round(bounds.width * dpr);
-    canvas.height = Math.round(bounds.height * dpr);
-    const ctx = canvas.getContext("2d");
-    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    renderMesh(0, true);
-  }
-
-  function renderMesh(time, staticFrame = false) {
-    if (!canvas || !meshSize.width || !meshSize.height) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const { width, height } = meshSize;
-    ctx.clearRect(0, 0, width, height);
-    if (!staticFrame) meshAngle += 0.0016;
-    const centerX = width * 0.53;
-    const centerY = height * 0.51;
-    const radius = Math.min(width * 0.37, height * 0.44);
-    const tilt = -0.22;
-    const sinA = Math.sin(meshAngle), cosA = Math.cos(meshAngle);
-    const sinT = Math.sin(tilt), cosT = Math.cos(tilt);
-    const projected = meshPoints.map(point => {
-      const x = point.x * cosA - point.z * sinA;
-      const z0 = point.x * sinA + point.z * cosA;
-      const y = point.y * cosT - z0 * sinT;
-      const z = point.y * sinT + z0 * cosT;
-      const perspective = 1.45 / (1.45 - z * 0.38);
-      return {
-        x: centerX + x * radius * perspective,
-        y: centerY + y * radius * perspective,
-        z,
-        scale: perspective
-      };
-    });
-
-    ctx.lineWidth = 0.72;
-    for (const [a, b, strength] of meshLinks) {
-      const p = projected[a], q = projected[b];
-      const depth = (p.z + q.z + 2) / 4;
-      if (depth < 0.1) continue;
-      ctx.strokeStyle = "rgba(233,238,245," + (0.10 + depth * 0.22) + ")";
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-      ctx.lineTo(q.x, q.y);
-      ctx.stroke();
-    }
-
-    projected.forEach((point, index) => {
-      const depth = (point.z + 1) / 2;
-      const size = 1 + depth * 2.0;
-      ctx.beginPath();
-      ctx.fillStyle = index % 13 === 0 ? "rgba(251,188,4," + (0.35 + depth * 0.55) + ")" : "rgba(245,247,250," + (0.2 + depth * 0.65) + ")";
-      ctx.arc(point.x, point.y, size, 0, Math.PI * 2);
-      ctx.fill();
-    });
-
-    if (!staticFrame && meshVisible && !prefersReducedMotion) {
-      meshFrame = window.requestAnimationFrame(renderMesh);
-    }
-  }
-
-  function startMesh() {
-    if (!canvas || meshFrame || prefersReducedMotion || !meshVisible) return;
-    meshFrame = window.requestAnimationFrame(renderMesh);
-  }
-
-  function stopMesh() {
-    if (meshFrame) window.cancelAnimationFrame(meshFrame);
-    meshFrame = 0;
-  }
-
-  if (canvas) {
-    meshPoints = fibonacciPoints(112);
-    prepareMeshLinks();
-    if ("ResizeObserver" in window) {
-      const observer = new ResizeObserver(resizeMesh);
-      observer.observe(canvas);
-    } else {
-      window.addEventListener("resize", resizeMesh, { passive: true });
-    }
-    resizeMesh();
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(entries => {
-        meshVisible = Boolean(entries[0]?.isIntersecting);
-        if (meshVisible) startMesh();
-        else stopMesh();
-      }, { threshold: 0.01 });
-      observer.observe(canvas);
-    } else {
-      startMesh();
-    }
-    if (prefersReducedMotion) renderMesh(0, true);
-  }
-
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       stopCampaignTimer();
       clearCampaignVideo();
-      stopMesh();
     } else {
       if (campaigns.length) showCampaign(activeIndex, false);
       else startCampaignTimer();
-      if (meshVisible) startMesh();
     }
   });
 
@@ -399,5 +268,45 @@
     if (!hero.contains(event.relatedTarget)) startCampaignTimer();
   });
 
+
+  function initCounters() {
+    const counters = Array.from(document.querySelectorAll("[data-counter-target]"));
+    if (!counters.length) return;
+    const animate = node => {
+      if (node.dataset.counterDone === "true") return;
+      node.dataset.counterDone = "true";
+      const target = Number(node.dataset.counterTarget);
+      if (!Number.isFinite(target) || target < 0) return;
+      if (prefersReducedMotion) {
+        node.textContent = String(target);
+        return;
+      }
+      const duration = 1150;
+      const start = performance.now();
+      const tick = now => {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        node.textContent = String(Math.round(target * eased));
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      node.textContent = "0";
+      requestAnimationFrame(tick);
+    };
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animate(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.55 });
+      counters.forEach(node => observer.observe(node));
+    } else {
+      counters.forEach(animate);
+    }
+  }
+
   void loadContent();
+  initCounters();
 })();
