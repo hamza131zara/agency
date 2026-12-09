@@ -103,6 +103,36 @@ Use the existing SDC palette, but assign it semantic roles so individual pages d
 - Dark and light section text must pass contrast checks in default, hover, focus, disabled and active states.
 - Avoid low-contrast glass blur over complex images. Put text on a stable opaque or sufficiently solid surface.
 
+### 4.1 Initial color-contrast calculation
+
+The following ratios were calculated from the flat, opaque sRGB token values using the WCAG relative-luminance contrast formula. They are an initial token check only; rendered components still need testing for all font sizes, hover/focus states, opacity, borders and backgrounds.
+
+| Foreground / background | Contrast | Initial use guidance |
+|---|---:|---|
+| Charcoal `#171B22` on ivory `#FCFAF6` | 16.56:1 | Strong body-text pairing |
+| Charcoal `#171B22` on white `#FFFFFF` | 17.27:1 | Strong body-text pairing |
+| Muted `#626B78` on ivory | 5.17:1 | Suitable for normal-size secondary text |
+| White `#FFFFFF` on charcoal | 17.27:1 | Strong reversed body-text pairing |
+| Yellow `#FBBC04` on charcoal | 10.11:1 | Strong accent text on dark |
+| Brand blue `#4285F4` on charcoal | 4.85:1 | Meets normal-text threshold on this exact dark token |
+| Brand blue `#4285F4` on white | 3.56:1 | Not suitable for normal-size text; use a darker text-blue |
+| Brand blue `#4285F4` on raised dark `#202630` | 4.27:1 | Not suitable for normal-size text |
+| Bright red `#EA4335` on ivory | 3.76:1 | Use as a large accent, not normal-size text |
+| Accessible red `#B3261E` on ivory | 6.27:1 | Preferred red text on light backgrounds |
+| Green `#34A853` on white | 3.06:1 | Reserve for icons/large indicators; not normal-size text |
+| Dark blue `#1D4ED8` on white | 6.70:1 | Proposed accessible link/text blue |
+| Dark green `#166534` on white | 7.13:1 | Proposed accessible success text on light |
+| Charcoal on yellow | 10.11:1 | Strong primary-accent button pairing |
+
+Proposed semantic text-only tokens:
+- `--sdc-blue-text: #1D4ED8` for links/text on light surfaces.
+- `--sdc-green-text: #166534` for success text on light surfaces.
+- `--sdc-red-text: #B3261E` for warning/error text on light surfaces.
+
+Keep the original brighter blue/red/green in the owner-supplied logo and large graphic accents. Do not recolor the supplied shield to make its artwork conform to text contrast. On dark raised surfaces, recalculate every token pairing; the same brand color can pass on `#171B22` and fail on `#202630`.
+
+These calculations do not constitute full WCAG conformance or a manual visual review.
+
 ## 5. Typography system — proposed scale
 
 The following scale is a starting proposal for design mockups, not final CSS until the font decision is approved.
