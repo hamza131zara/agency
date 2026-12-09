@@ -189,3 +189,25 @@ The owner reports STRIDETO is active and publicly live at `https://strideto.com/
 | R2.11.7 | Keep RepoHealth out of public-launch CTA until owner approves public launch | Complete | Future free-public/AdSense intent remains separate from current internal-only use. |
 
 The web verifier's inability to fetch a URL is not evidence that the product is down. Owner-reported activity is recorded separately from independent verification.
+
+## First two case-study drafts — R2.12, 9 December 2026
+
+| Step | Task | Status | Evidence / note |
+|---|---|---|---|
+| R2.12.1 | Draft STRIDETO public case-study copy and source-backed feature sections | Complete | `REDESIGN_CASE_STUDY_STRIDETO.md` |
+| R2.12.2 | Record STRIDETO stack, ownership credits and historical limitation caveats | Complete | README, nested client/server manifests, AUTHORS, NOTICE, RC-2 and environment report reviewed |
+| R2.12.3 | Inspect current STRIDETO repository screenshots | Complete | Selected home/job/resume captures show old EduRozgaar branding, loading placeholder or layout/cropping issues; reject for current public use |
+| R2.12.4 | Define fresh STRIDETO screenshot capture plan | Complete | Desktop/mobile home, listings, job details, student workspace, resume builder and employer workflow |
+| R2.12.5 | Draft RepoHealth internal case-study copy and scoring/architecture sections | Complete | `REDESIGN_CASE_STUDY_REPOHEALTH.md` |
+| R2.12.6 | Inspect RepoHealth README-linked screenshots | Complete | Homepage, report overview and findings screenshots inspected; sample score is not a general product claim |
+| R2.12.7 | Record RepoHealth internal-use/public-access boundary | Complete | Owner reports internal use; GitHub Pages public-by-default caution and settings/content review recorded |
+| R2.12.8 | Verify current STRIDETO live URL and public journeys | Pending | Web verifier could not fetch URL; owner/browser smoke test still required |
+| R2.12.9 | Verify RepoHealth Pages visibility and current published scan workflow | Pending | Repository Settings → Pages and public content need owner review |
+| R2.12.10 | Approve fresh screenshots and public copy for both projects | Pending | Asset-specific approval and safe-data/redaction review required |
+
+### Case-study editorial decisions
+
+- STRIDETO is the first public-live case-study candidate, but the current old-brand screenshots are not suitable for publication.
+- RepoHealth remains an Internal SDC Tool; do not show Public Free or AdSense-intended as its current status and do not add a public Visit CTA.
+- RepoHealth's current public GitHub Pages destination may be reachable by anyone. Internal audience intent does not itself enforce access control; no hosting or Pages setting was changed.
+- No product page was added to the agency application's route tree in this step. The work remains content/documentation preparation.
