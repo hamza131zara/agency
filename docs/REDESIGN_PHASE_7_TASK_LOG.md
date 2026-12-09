@@ -68,3 +68,4 @@ R7 is not merged or production deployed. Production domain/DNS, backend credenti
 - Added a version query to the homepage stylesheet URL so clients request the repaired CSS rather than reusing a cached copy.
 - Extended the existing Playwright homepage suite to assert computed campaign background/display, metric-band background, desktop four-column counters, mobile two-column counters, viewport-height hero sizing and bounded fallback brand-art dimensions.
 - Production remains unchanged until the repair PR is reviewed, merged and the main deployment is verified.
+- The Playwright suite then exposed a pre-existing 320px service-map collision after the styles were restored. Increased the mobile map stage to 470px and spread its three card rows to 42%, 63% and 84% so the Graphic Design, E-commerce and Web3 cards clear the hub and neighboring cards.
