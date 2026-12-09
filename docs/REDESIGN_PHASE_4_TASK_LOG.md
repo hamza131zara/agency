@@ -51,3 +51,13 @@ R4 is a planning/design phase. It does not create or change application routes, 
 ## Constraints
 
 R2 remains open for current product smoke tests, current screenshots, asset approval, RepoHealth access-control decision and remaining domains/hosting. R4 may prepare the route plan, but implementation must not fabricate missing evidence or mark those products public.
+
+## Current Work / Products markup audit — R4.0.11, 9 December 2026
+
+| Step | Task | Status | Evidence / note |
+|---|---|---|---|
+| R4.0.11 | Inspect current `work.html` card IDs, data-status values and outbound CTAs | Complete | Five cards: STRIDETO/RegexLab/JotJSON marked live; SiteIntel/Free AI Mixer marked development; source links recorded in R4 spec |
+| R4.0.12 | Inspect current `products.html` card IDs, data-status values and detail routes | Complete | Six cards: STRIDETO/RegexLab/JotJSON public; SiteIntel/Free AI Mixer development; Auto-Trading-Agent unavailable; five product detail files |
+| R4.0.13 | Record current illustrative preview disclaimer | Complete | Work page states its mockups are illustrative, not production screenshots |
+| R4.0.14 | Identify owner/status language needing reconciliation | Complete | STRIDETO current Work detail still says owner relationship/contribution unverified despite later owner confirmation; RegexLab/JotJSON public demo labels need business-model confirmation |
+| R4.0.15 | Change any app markup, route, card status or CTA | Not started / out of scope | R4 is planning only; no application files changed |
