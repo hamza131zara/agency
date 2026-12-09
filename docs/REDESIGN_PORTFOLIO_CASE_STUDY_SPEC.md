@@ -202,3 +202,14 @@ The agency's case-study record may display the product URL and high-level stack.
 ## 10. Scope boundary
 
 This specification defines the content model, page behavior and evidence rules. It does not create product domains, hosting services, deployments, AdSense accounts, product integrations, cross-product authentication, analytics, API billing, customer workspaces or live product links. Those are separate product and operations workstreams with their own technical plans and approvals.
+
+## 11. Current deployment states supplied by owner — 9 December 2026
+
+| Product | Owner-reported status | Owner-supplied destination | Case-study rule |
+|---|---|---|---|
+| STRIDETO | Active and publicly live | https://strideto.com/ | Case study may show Public Live (owner-reported) pending an independent smoke check. Only then activate Visit STRIDETO. |
+| RepoHealth | Active; currently used internally by SDC | https://hafiz-hamza-liaqat.github.io/repo-health/ | Label Internal Use / Active, not Public Free / Live. Do not add a public Visit link until the owner changes the release audience and the site is checked. |
+
+The RepoHealth destination uses GitHub Pages. GitHub states that Pages sites are public by default; privately published Pages are available only with eligible GitHub Enterprise Cloud organization configuration. A team's internal-use intention does not automatically restrict access to the site. Verify the repository's Pages visibility setting and ensure there are no internal secrets, private reports or sensitive data in the published content. See GitHub's official [Pages visibility guidance](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site).
+
+The owner-supplied URLs could not be fetched by the current web verifier on 9 December 2026. This is not a finding of downtime. Record independent HTTPS/page-load/workflow smoke results before activating external Visit links. Keep owner-reported status, independently tested status and public release approval as separate fields.
