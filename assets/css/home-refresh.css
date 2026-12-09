@@ -83,7 +83,7 @@
 .sh-service-card p{margin:0 0 17px;color:#C0C6CF;font-size:11px;line-height:1.8}
 .sh-service-card .sh-service-detail{margin-top:auto;color:#FBBC04;font-size:10px;font-weight:800}
 .sh-selected-work{padding:clamp(76px,8vw,116px) 0;background:#FCFAF6}
-.sh-selected-work .sh-section-head h2{color:#171B22}
+.sh-selected-work .sh-section-eyebrow{color:#626B78}.sh-selected-work .sh-section-eyebrow span{color:#B3261E}.sh-selected-work .sh-section-head h2{color:#171B22}
 .sh-selected-work .sh-section-head h2 em{color:#B3261E}
 .sh-selected-work .sh-section-head>p{color:#626B78}
 .sh-portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#E7E4DE;border:1px solid #E7E4DE}
