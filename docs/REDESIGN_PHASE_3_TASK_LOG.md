@@ -27,6 +27,8 @@ R3 is a design/documentation phase. It does not authorize stylesheet, page, asse
 | R3.0.10 | Obtain owner approval for final tokens and component variants | Pending | Design review required |
 | R3.0.11 | Record R3 design-system acceptance and handoff to R4/R5 | Pending | Requires owner decision and prototype-ready evidence |
 
+| R3.0.12 | Calculate initial contrast ratios for proposed brand text/background pairs | Complete — initial calculation only | Added table to design-system spec; rendered-component and state testing remain pending |
+
 ## Decisions carried into R3
 
 - Visual direction: Hybrid Immersive Digital Studio.
