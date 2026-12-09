@@ -193,7 +193,7 @@ The owner selected Concept 02 — Editorial Systems, mapped to the canonical bri
 
 ## Homepage refresh and content editing
 
-The R6 homepage refresh branch updates the public homepage around the selected R5 Editorial Systems direction, adds a responsive hero media carousel, a rotating sitewide announcement strip, expanded six-division service coverage and the About quick-answer section. The original SDC AI Assistant loader and contact inquiry form remain part of the public site.
+The R6 homepage refresh branch integrates the selected R5 Editorial Systems direction with a full-viewport campaign hero, image-first video handling, a native animated SDC mesh, a separate text ticker above the navbar, expanded six-division service coverage and the About quick-answer section. The original SDC AI Assistant loader and contact inquiry form remain part of the public site.
 
 - `assets/data/home-content.json` — hero-slide and homepage portfolio content source.
 - `docs/HOMEPAGE_CONTENT_ADMIN_WORKFLOW.md` — owner editing process, safe public media URL types, evidence rules and the distinction between repository-managed content and a future in-site CMS.
