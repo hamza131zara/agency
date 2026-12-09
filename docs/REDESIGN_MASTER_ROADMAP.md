@@ -493,3 +493,15 @@ Key findings recorded:
 - Current public destinations and deployment provider mappings remain unverified for the other products.
 
 The register is internal operational evidence. Do not publish hosting/provider/secrets details on agency case-study pages.
+
+## 19. R3 — Brand & Design System opened — 9 December 2026
+
+R3 has started with a proposed design-system specification:
+- `docs/REDESIGN_DESIGN_SYSTEM_SPEC.md`
+- `docs/REDESIGN_PHASE_3_TASK_LOG.md`
+
+The specification builds on the exact owner-supplied SDC shield artwork, the existing SDC color palette, the current shared stylesheet and established motion/responsive constraints. It defines semantic color, typography, spacing, surface and component proposals for the hybrid immersive digital studio direction.
+
+Typography remains an owner decision: the current shared CSS and older visual standard use Manrope + DM Mono; the redesign roadmap records Arial Bold headings and proposed Inter body/UI. The "font spacing 195" note remains unresolved and must not be guessed. No typography migration or application CSS edits are included in this R3 documentation step.
+
+R3 is open. Owner approval of typography, tokens and component variants plus R5 visual concepts are still required before R6 design acceptance. R2 deployment/access/evidence blockers remain open and must continue to be tracked.
