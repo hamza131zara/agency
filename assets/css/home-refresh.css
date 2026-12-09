@@ -128,7 +128,7 @@
 .sdc-campaign-image[hidden]{display:none!important}
 .sdc-campaign-image,.sdc-campaign-video{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center center;pointer-events:none}
 .sdc-campaign-image{opacity:0;transition:opacity .7s ease}
-.sdc-campaign-image.is-ready{opacity:.58}
+.sdc-campaign-image.is-ready{opacity:.58}\n.sdc-campaign-image.is-video-replaced{opacity:0}
 .sdc-campaign-video{opacity:0;transition:opacity .85s ease}
 .sdc-campaign-video.is-ready{opacity:.62}
 .sdc-campaign-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(9,11,16,.82),rgba(9,11,16,.52) 48%,rgba(9,11,16,.63)),linear-gradient(0deg,rgba(8,10,15,.48),rgba(8,10,15,.06) 58%,rgba(8,10,15,.34)}
