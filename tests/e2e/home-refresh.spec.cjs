@@ -6,8 +6,8 @@ const TINY_PNG = Buffer.from(
   'base64'
 );
 
-test.describe('SDC R6 full-screen campaign hero', () => {
-  test('renders the six real service campaigns, animated mesh, portfolio and preserved chat', async ({ page }) => {
+test.describe('SDC full-screen campaign and page experience', () => {
+  test('renders the six owner-managed campaigns, branded fallback, metrics, portfolio and preserved chat', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.goto('/');
     await expect(page.locator('.sdc-topline')).toBeVisible();
@@ -18,7 +18,11 @@ test.describe('SDC R6 full-screen campaign hero', () => {
     const hero = page.locator('.sdc-campaign-hero');
     await expect(hero).toBeVisible();
     await expect(hero.locator('#sdc-campaign-heading')).toContainText('Technology that moves your business forward');
-    await expect(hero.locator('#sdc-mesh-canvas')).toBeVisible();
+    await expect(hero.locator('.sdc-campaign-fallback')).toBeVisible();
+    await expect(hero.locator('.sdc-mesh-wrap, #sdc-mesh-canvas')).toHaveCount(0);
+    await expect(page.locator('.sdc-metrics-band .sdc-metric')).toHaveCount(4);
+    await expect(page.locator('.sdc-metrics-band')).toContainText('12');
+    await expect(page.locator('.sdc-metrics-band')).toContainText('6 CONNECTED DISCIPLINES');
     await expect(hero.locator('.sdc-campaign-dot')).toHaveCount(6);
     await expect(hero.getByRole('button')).toHaveCount(6);
     await expect(hero.getByRole('button', { name: /next slide|previous slide|pause|play/i })).toHaveCount(0);
@@ -30,6 +34,11 @@ test.describe('SDC R6 full-screen campaign hero', () => {
 
     const size = await hero.evaluate(el => Math.round(el.getBoundingClientRect().height));
     expect(size).toBeGreaterThanOrEqual(990);
+    const heroMetricsGap = await hero.evaluate(el => {
+      const next = el.nextElementSibling;
+      return next ? Math.round(next.getBoundingClientRect().top - el.getBoundingClientRect().bottom) : 999;
+    });
+    expect(heroMetricsGap, 'metrics band should touch the hero without a gap').toBe(0);
     const pageText = await page.locator('body').innerText();
     expect(pageText).not.toContain('\\n\\n');
     expect(pageText).not.toMatch(/demo text|placeholder campaign|sample headline/i);
@@ -115,4 +124,43 @@ test.describe('SDC R6 full-screen campaign hero', () => {
     await expect(page.getByRole('heading', { name: /Before we get started/i })).toBeVisible();
     await expect(page.locator('#quick-answers .faq-list details')).toHaveCount(4);
   });
+  test('services mega-menu opens with SDC categories and links to real sub-pages', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    const item = page.locator('.nav-services-item');
+    await item.hover();
+    const menu = page.locator('#sdc-services-mega-menu');
+    await expect(menu).toBeVisible();
+    await expect(menu).toContainText('SOFTWARE & WEB PLATFORMS');
+    await expect(menu).toContainText('AI AGENT DEVELOPMENT');
+    await expect(menu.locator('a[href="/services/website-development.html"]')).toHaveCount(1);
+    await expect(menu.locator('a[href="/services/marketplace-virtual-assistant.html"]')).toHaveCount(1);
+  });
+
+  test('service directory filters real sub-pages and the detail page has a managed hero', async ({ page }) => {
+    await page.goto('/services.html');
+    const cards = page.locator('.sdc-service-directory-card');
+    await expect(cards).toHaveCount(16);
+    await page.getByRole('button', { name: 'AI & Data' }).click();
+    await expect(page.locator('.sdc-service-directory-card:visible')).toHaveCount(4);
+    await page.goto('/services/website-development.html');
+    await expect(page.locator('.sdc-managed-page-hero')).toBeVisible();
+    await expect(page.locator('.sdc-managed-page-hero h1')).toContainText('Websites built around your business');
+    await expect(page.locator('.sdc-managed-service-panel li')).toHaveCount(5);
+    await expect(page.locator('button', { name: /Ask SDC/i })).toBeVisible();
+  });
+
+  test('case-study detail pages render a banner and their verified technology carousel', async ({ page }) => {
+    await page.goto('/work/jotjson.html');
+    await expect(page.locator('.sdc-managed-page-hero')).toBeVisible();
+    await expect(page.locator('.sdc-managed-page-hero h1')).toContainText('A local-first JSON toolkit');
+    await expect(page.locator('.sdc-tech-carousel')).toBeVisible();
+    await expect(page.locator('.sdc-tech-carousel h2')).toHaveText('Technologies behind this project');
+    await expect(page.locator('.sdc-tech-track').first()).toContainText('React');
+    await expect(page.locator('.sdc-responsive-previews')).toHaveCount(0);
+    await page.goto('/work/strideto.html');
+    await expect(page.locator('.sdc-managed-page-hero')).toBeVisible();
+    await expect(page.locator('.sdc-tech-carousel')).toHaveCount(0);
+  });
+
 });
