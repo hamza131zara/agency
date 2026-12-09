@@ -316,7 +316,7 @@ test.describe('Phase I route and content checks', () => {
     await expect(services).toBeVisible();
     expect(Number.parseFloat(await services.evaluate(el => getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(14);
     await services.hover();
-    await expect.poll(() => services.evaluate(el => getComputedStyle(el, '::after').transform)).toMatch(/^matrix\\(1,/);
+    await expect.poll(() => services.evaluate(el => getComputedStyle(el, '::after').transform)).toMatch(/^matrix\(1,/);
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();
