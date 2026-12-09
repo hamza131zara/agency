@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Dependency-free page metadata and local-link validator."""
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 from urllib.parse import urlsplit
 import sys
@@ -104,6 +105,35 @@ if 'id="service-finder-form"' not in (ROOT/"services.html").read_text(encoding="
 if "serviceRecommendations" not in (ROOT/"assets/js/main.js").read_text(encoding="utf-8"): errors.append("service finder recommendation logic missing")
 if "requestedBriefService" not in (ROOT/"assets/js/main.js").read_text(encoding="utf-8"): errors.append("project brief service prefill is missing")
 if "URL.createObjectURL" not in (ROOT/"assets/js/main.js").read_text(encoding="utf-8"): errors.append("brief download behavior missing")
+# Validate the owner-managed homepage content source without requiring network access.
+home_data_path=ROOT/"assets/data/home-content.json"
+try:
+ home_data=json.loads(home_data_path.read_text(encoding="utf-8"))
+ if home_data.get("schemaVersion") != 1: errors.append("homepage content schemaVersion must be 1")
+ slides=home_data.get("heroSlides")
+ if not isinstance(slides,list) or not 1 <= len(slides) <= 6: errors.append("homepage heroSlides must contain 1–6 entries")
+ else:
+  slide_ids=[item.get("id") for item in slides if isinstance(item,dict)]
+  if len(slide_ids) != len(slides) or len(set(slide_ids)) != len(slide_ids): errors.append("homepage hero slide IDs must be unique")
+  for i,item in enumerate(slides):
+   media=item.get("media",{})
+   if not isinstance(media,dict): errors.append(f"homepage hero slide {i+1}: media must be an object"); continue
+   if media.get("type","art") not in {"art","image","video","embed"}: errors.append(f"homepage hero slide {i+1}: unsupported media type")
+   url=media.get("url","")
+   if url and (not isinstance(url,str) or not url.startswith("https://")): errors.append(f"homepage hero slide {i+1}: media URL must use HTTPS")
+ projects=home_data.get("portfolio")
+ if not isinstance(projects,list) or not 1 <= len(projects) <= 12: errors.append("homepage portfolio must contain 1–12 entries")
+ else:
+  project_ids=[item.get("id") for item in projects if isinstance(item,dict)]
+  if len(project_ids) != len(projects) or len(set(project_ids)) != len(project_ids): errors.append("homepage portfolio IDs must be unique")
+  for item in projects:
+   href=item.get("href","")
+   if not isinstance(href,str) or not (href.startswith("work/") or href.startswith("products/")) or not href.endswith(".html"):
+    errors.append(f"homepage portfolio item {item.get('id','unknown')}: href must be a local Work/Product detail route")
+   elif not (ROOT/href).is_file():
+    errors.append(f"homepage portfolio item {item.get('id','unknown')}: local detail route does not exist ({href})")
+except Exception as exc:
+ errors.append(f"homepage content JSON could not be validated: {exc}")
 if errors:
  print("Site validation FAILED:")
  for message in errors: print(" - "+message)
