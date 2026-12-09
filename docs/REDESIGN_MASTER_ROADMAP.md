@@ -505,3 +505,17 @@ The specification builds on the exact owner-supplied SDC shield artwork, the exi
 Typography remains an owner decision: the current shared CSS and older visual standard use Manrope + DM Mono; the redesign roadmap records Arial Bold headings and proposed Inter body/UI. The "font spacing 195" note remains unresolved and must not be guessed. No typography migration or application CSS edits are included in this R3 documentation step.
 
 R3 is open. Owner approval of typography, tokens and component variants plus R5 visual concepts are still required before R6 design acceptance. R2 deployment/access/evidence blockers remain open and must continue to be tracked.
+
+## 20. R4 — Information Architecture & Conversion Journeys opened — 9 December 2026
+
+R4 planning has begun with:
+- `docs/REDESIGN_INFORMATION_ARCHITECTURE_SPEC.md`
+- `docs/REDESIGN_PHASE_4_TASK_LOG.md`
+
+The proposed information architecture separates:
+- Work — canonical case studies for all 12 SDC-owned projects.
+- Products — customer-facing availability/release catalogue only.
+- Services — agency capabilities and custom engagements.
+- Automation — custom workflows, integrations and approved automation offerings.
+
+The specification maps the five existing Work and Product detail routes, proposes seven additional Work case-study routes and defines status-dependent CTAs. It does not create or change routes. Owner approval of route slugs and Product release taxonomy remains required before implementation. R2 live evidence and access-control tasks remain open; R3 typography/design-system acceptance is also pending.
