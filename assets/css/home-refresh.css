@@ -227,7 +227,7 @@
 .sdc-disciplines-copy>.text-link{display:inline-flex;margin-top:6px}
 .sdc-disciplines-inner #service-atlas{width:100%;height:480px;min-height:460px}
 @media(max-width:900px){.sdc-disciplines-inner{grid-template-columns:1fr;gap:32px}.sdc-disciplines-copy{max-width:680px}.sdc-disciplines-inner #service-atlas{height:460px}}
-@media(max-width:560px){.sdc-disciplines-inner{width:calc(100% - 32px)}.sdc-disciplines-inner #service-atlas{height:390px;min-height:380px}}
+@media(max-width:560px){.sdc-disciplines-inner{width:calc(100% - 32px)}.sdc-disciplines-inner #service-atlas{height:470px;min-height:470px}}
 
 
 /* R7: Naffeez-style full-bleed campaign stage with an always-visible branded fallback. */
