@@ -211,3 +211,7 @@ The web verifier's inability to fetch a URL is not evidence that the product is 
 - RepoHealth remains an Internal SDC Tool; do not show Public Free or AdSense-intended as its current status and do not add a public Visit CTA.
 - RepoHealth's current public GitHub Pages destination may be reachable by anyone. Internal audience intent does not itself enforce access control; no hosting or Pages setting was changed.
 - No product page was added to the agency application's route tree in this step. The work remains content/documentation preparation.
+
+### Additional STRIDETO attribution finding
+
+The dedicated `AUTHORS.md`, `NOTICE.md` and `LICENSE` name the co-founder as Daniyal Abbas Shah, while both inspected nested client/server package manifests set `author` to "Syed Daniyal Abbas". Record as a public-credit reconciliation item; do not rewrite the product repository or infer which string is legally/officially preferred. Owner confirmation is required before the final case study is published.
