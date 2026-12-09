@@ -2230,12 +2230,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .sdc-chat-panel {
     top: max(7px, env(safe-area-inset-top));
     right: max(7px, env(safe-area-inset-right));
-    bottom: auto;
+    bottom: max(7px, env(safe-area-inset-bottom));
     left: max(7px, env(safe-area-inset-left));
     width: auto;
-    height: calc(100dvh - max(14px, env(safe-area-inset-top) + env(safe-area-inset-bottom)));
+    height: auto;
     min-height: 0;
-    max-height: calc(100dvh - max(14px, env(safe-area-inset-top) + env(safe-area-inset-bottom)));
+    max-height: none;
     border-radius: 16px;
     transform-origin: bottom center;
   }
