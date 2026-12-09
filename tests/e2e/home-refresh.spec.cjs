@@ -147,7 +147,7 @@ test.describe('SDC full-screen campaign and page experience', () => {
     await expect(page.locator('.sdc-managed-page-hero')).toBeVisible();
     await expect(page.locator('.sdc-managed-page-hero h1')).toContainText('Websites built around your business');
     await expect(page.locator('.sdc-managed-service-panel li')).toHaveCount(8);
-    await expect(page.locator('button', { name: /Ask SDC/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Ask SDC/i })).toBeVisible();
   });
 
   test('case-study detail pages render a banner and their verified technology carousel', async ({ page }) => {
