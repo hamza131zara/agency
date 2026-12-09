@@ -62,7 +62,13 @@ test.describe('SDC R6 homepage refresh', () => {
       portfolio: []
     };
     await page.route(CONFIG_URL, route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(config) }));
-    await page.goto('/');
+    await page.route('https://www.youtube-nocookie.com/**', route => route.fulfill({
+      status: 200,
+      contentType: 'text/html',
+      body: '<!doctype html><title>Stubbed video player for test</title>'
+    }));
+    await page.route('https://cdn.example.com/**', route => route.abort());
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
     const firstSlide = page.locator('#sh-carousel-stage [data-home-slide]').nth(0);
     await expect(firstSlide.locator('iframe')).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/abcdefghijk?rel=0&playsinline=1');
     const secondSlide = page.locator('#sh-carousel-stage [data-home-slide]').nth(1);
