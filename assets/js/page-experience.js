@@ -96,7 +96,7 @@
     secondary.textContent = kind === "project" ? "Discuss a similar project" : "Build a project brief";
     actions.append(primary, secondary);
     const breadcrumb = document.createElement("nav");
-    breadcrumb.className = "sdc-page-breadcrumb";
+    breadcrumb.className = "breadcrumb sdc-page-breadcrumb";
     breadcrumb.setAttribute("aria-label", "Breadcrumb");
     const home = document.createElement("a");
     home.href = "../index.html";
