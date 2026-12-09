@@ -160,3 +160,9 @@ For each capture, record date/time, tested URL, viewport, product version/deploy
 - [ ] Agency-site Visit STRIDETO link enabled after external smoke test.
 
 **Current editorial decision:** Prepare the case-study page using this draft, but do not publish an old screenshot. The live product can be linked after the separate URL/workflow verification step.
+
+### Contributor-credit reconciliation
+
+The repository's `AUTHORS.md`, `NOTICE.md` and `LICENSE` identify Daniyal Abbas Shah as Co-Founder, Developer, UI/UX Designer and Web Specialist. However, the inspected nested `client/package.json` and `server/package.json` use the author string "Syed Daniyal Abbas". This is a source-metadata inconsistency.
+
+For the draft above, the named role credit follows the repository's dedicated AUTHORS/NOTICE and copyright attribution files. Before public publication, ask the owner to confirm the authoritative display name and whether the package author fields should be corrected in the STRIDETO repository. Do not silently normalize or change those source records from the agency repository.
