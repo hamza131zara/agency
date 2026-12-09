@@ -58,7 +58,7 @@
           <label class="sdc-chat-sr-only" for="sdc-chat-input">Message the SDC AI Assistant</label>
           <textarea id="sdc-chat-input" name="chat-message" rows="1" maxlength="1200" placeholder="Tell us what you're trying to achieve…" required></textarea>
           <button class="sdc-chat-send" type="submit" aria-label="Send message">
-            <span aria-hidden="true">↑</span>
+            Send
           </button>
         </form>
         <div class="sdc-chat-compose-meta">
@@ -66,7 +66,7 @@
           <span class="sdc-chat-shortcuts">
             <a href="/services.html">Explore services</a>
             <a href="/contact.html">Contact SDC</a>
-            <button type="button" data-action="handoff">Prepare a project brief ↗</button>
+            <button type="button" data-action="handoff">Prepare a project brief</button>
           </span>
         </div>
         <p class="sdc-chat-privacy-note">This chat stays in this browser tab and is sent to our AI provider to generate replies. Don't share passwords, API keys or confidential data.</p>
