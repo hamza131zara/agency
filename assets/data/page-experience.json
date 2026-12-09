@@ -812,10 +812,7 @@
       "projectType": "AI creative workflow platform",
       "status": "In development",
       "statusNote": "Reported stack areas include React and TypeScript with provider orchestration and client-side state management. A hosted generation endpoint and outcome metrics are not confirmed.",
-      "technologies": [
-        "React",
-        "TypeScript"
-      ],
+      "technologies": [],
       "responsivePreviews": {},
       "heroImageUrl": "",
       "heroVideoUrl": "",
