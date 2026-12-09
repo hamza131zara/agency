@@ -574,7 +574,8 @@
       "heroImageUrl": "",
       "heroVideoUrl": "",
       "heroAlt": "Software development service visual",
-      "visibleInDirectory": false
+      "visibleInDirectory": false,
+      "primaryHref": "../contact.html?service=Software%20%26%20website%20development"
     },
     {
       "slug": "ai-automation",
@@ -604,7 +605,8 @@
       "heroImageUrl": "",
       "heroVideoUrl": "",
       "heroAlt": "AI and automation service visual",
-      "visibleInDirectory": false
+      "visibleInDirectory": false,
+      "primaryHref": "../contact.html?service=AI%2C%20LLM%20%26%20intelligent%20automation"
     },
     {
       "slug": "blockchain-web3",
@@ -633,7 +635,8 @@
       "heroImageUrl": "",
       "heroVideoUrl": "",
       "heroAlt": "Blockchain and Web3 service visual",
-      "visibleInDirectory": false
+      "visibleInDirectory": false,
+      "primaryHref": "../contact.html?service=Blockchain%20%26%20Web3"
     },
     {
       "slug": "creative-design",
@@ -663,7 +666,8 @@
       "heroImageUrl": "",
       "heroVideoUrl": "",
       "heroAlt": "Creative design service visual",
-      "visibleInDirectory": false
+      "visibleInDirectory": false,
+      "primaryHref": "../contact.html?service=Graphic%20design%20%26%20creative%20services"
     },
     {
       "slug": "digital-growth",
@@ -693,7 +697,8 @@
       "heroImageUrl": "",
       "heroVideoUrl": "",
       "heroAlt": "Digital marketing service visual",
-      "visibleInDirectory": false
+      "visibleInDirectory": false,
+      "primaryHref": "../contact.html?service=Digital%20marketing%20%26%20growth"
     },
     {
       "slug": "ecommerce-operations",
@@ -723,7 +728,8 @@
       "heroImageUrl": "",
       "heroVideoUrl": "",
       "heroAlt": "E-commerce operations service visual",
-      "visibleInDirectory": false
+      "visibleInDirectory": false,
+      "primaryHref": "../contact.html?service=E-commerce%20%26%20marketplace%20operations"
     }
   ],
   "projects": [
