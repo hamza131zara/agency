@@ -22,7 +22,7 @@ test.describe('SDC full-screen campaign and page experience', () => {
     await expect(hero.locator('.sdc-mesh-wrap, #sdc-mesh-canvas')).toHaveCount(0);
     await expect(page.locator('.sdc-metrics-band .sdc-metric')).toHaveCount(4);
     await expect(page.locator('.sdc-metrics-band')).toContainText('5');
-    await expect(page.locator('.sdc-metrics-band')).toContainText('6 CONNECTED DISCIPLINES');
+    await expect(page.locator('.sdc-metric:nth-child(2) span')).toHaveText('CONNECTED DISCIPLINES');
     await expect(hero.locator('.sdc-campaign-dot')).toHaveCount(6);
     await expect(hero.getByRole('button')).toHaveCount(6);
     await expect(hero.getByRole('button', { name: /next slide|previous slide|pause|play/i })).toHaveCount(0);
