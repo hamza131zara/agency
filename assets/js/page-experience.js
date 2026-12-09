@@ -95,7 +95,7 @@
     actions.className = "sdc-page-hero-actions";
     const primary = document.createElement("a");
     primary.className = "sdc-page-hero-primary";
-    primary.href = kind === "project" ? "#project-details" : localHref(page.primaryHref || "../contact.html");
+    primary.href = kind === "project" ? "#project-details" : localHref(page.primaryHref || "../contact.html?service=" + encodeURIComponent(({ "Software & Web": "Software & website development", "AI & Data": "AI, LLM & intelligent automation", "Design & Content": "Graphic design & creative services", "Growth & Ads": "Digital marketing & growth", "E-commerce & VA": "E-commerce & marketplace operations", "Blockchain & Web3": "Blockchain & Web3" }[page.category] || page.title)));
     primary.textContent = kind === "project" ? "Explore project details ↘" : "Discuss this service ↗";
     const secondary = document.createElement("a");
     secondary.className = "sdc-page-hero-secondary";
