@@ -167,3 +167,10 @@ Both drafts distinguish repository-documented capabilities from independently ve
 ## Product deployment register
 
 - `docs/REDESIGN_PRODUCT_DEPLOYMENT_REGISTER.md` — per-product independent domain/hosting, source/CI/deployment evidence, release audience, external-link gates and owner follow-ups. It records STRIDETO as owner-reported public-live and RepoHealth as owner-reported internal use, while separating these claims from CI deployment and current access verification.
+
+## R3 brand and design system
+
+- `docs/REDESIGN_DESIGN_SYSTEM_SPEC.md` — proposed SDC colors, typography, spacing, surfaces, components, responsive behavior, iconography, motion, accessibility and case-study visual states.
+- `docs/REDESIGN_PHASE_3_TASK_LOG.md` — R3 execution steps, approval decisions and acceptance checklist.
+
+R3 is design/documentation only. The font decision (Arial Bold/Inter target vs current Manrope/DM Mono) requires owner confirmation, and the "font spacing 195" note remains unresolved. No CSS or application files were changed.
