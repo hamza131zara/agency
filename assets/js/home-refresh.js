@@ -140,7 +140,6 @@
       image.alt = alt || "SDC studio visual";
       image.loading = "lazy";
       image.decoding = "async";
-      if (media.poster && safePublicUrl(media.poster)) image.src = safePublicUrl(media.poster).href;
       image.addEventListener("error", () => image.replaceWith(makeArt(preset)), { once: true });
       return image;
     }
@@ -182,6 +181,8 @@
       dot.setAttribute("aria-current", String(i === activeSlide));
       dot.setAttribute("aria-label", "Show slide " + (i + 1));
     });
+    text(document.querySelector("#sh-carousel-count"),
+      String(activeSlide + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0"));
     if (announce) {
       const live = document.querySelector("#sh-carousel-status");
       text(live, "Showing slide " + (activeSlide + 1) + " of " + slides.length + ": " + (slides[activeSlide].querySelector("h2")?.textContent || ""));
