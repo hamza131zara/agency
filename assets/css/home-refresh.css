@@ -1,5 +1,5 @@
 /* SDC homepage refresh — Editorial Systems direction with responsive media carousel. */
-.sdc-home{background:#FCFAF6;color:#171B22;overflow-x:clip}
+.sdc-home{background:#FCFAF6;color:#171B22;overflow-x:clip;font-family:Inter,Manrope,Arial,sans-serif}
 .sdc-home .site-header{position:sticky;top:0;z-index:80;min-height:82px;height:auto;background:rgba(252,250,246,.96);backdrop-filter:blur(16px);border-bottom:1px solid #E7E4DE}
 .sdc-home .site-header .primary-nav{gap:clamp(12px,1.55vw,23px)}
 .sdc-home .site-header .primary-nav>a:not(.nav-cta){color:#303743}
