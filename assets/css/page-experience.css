@@ -53,7 +53,7 @@
 .sdc-service-directory-card{min-width:0;min-height:190px;padding:22px;display:flex;flex-direction:column;background:#FFFFFF;color:#171B22;text-decoration:none;transition:background .18s ease}
 .sdc-service-directory-card:hover{background:#F4F6FA}
 .sdc-service-directory-card[hidden]{display:none!important}
-.sdc-service-directory-card small{color:#7A8390;font:8px "DM Mono",monospace;letter-spacing:.08em}
+.sdc-service-directory-card small{color:#626B78;font:8px "DM Mono",monospace;letter-spacing:.08em}
 .sdc-service-directory-card h3{margin:17px 0 8px;font-size:18px;line-height:1.2;letter-spacing:-.04em}
 .sdc-service-directory-card p{margin:0;color:#626B78;font-size:10px;line-height:1.75}
 .sdc-service-directory-card span{margin-top:auto;padding-top:17px;color:#175EDB;font-size:10px;font-weight:800}
