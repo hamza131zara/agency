@@ -195,3 +195,21 @@ Draft: `docs/REDESIGN_CASE_STUDY_REPOHEALTH.md`
 - Access boundary: GitHub Pages sites are public by default; internal use is not equivalent to technically restricted access. Review Pages visibility and published repository content.
 
 These two drafts establish the initial page content and editorial status. They do not constitute a public release approval or create the agency website routes.
+
+## 13. Independent deployment register and current URL evidence — 9 December 2026
+
+Added `docs/REDESIGN_PRODUCT_DEPLOYMENT_REGISTER.md` as the internal source for each product's separate domain, hosting/runtime, audience, current version, source/CI history, privacy/usage controls and case-study link gate.
+
+### STRIDETO
+- Owner reports active and publicly live at `https://strideto.com/`.
+- Repository's latest observed main commit is 17 September 2026 and CI run #147 succeeded on that date (verify and docker jobs). This is source-pipeline evidence, not a 9 December live-site test.
+- Current Strideto branding exists in `client/public/branding/` including SVG logo variants and a 1200×630 OG/feature image with the tagline "Every Step Toward Success." This can serve as a branded cover candidate after approval, but it is not a product UI screenshot.
+- Existing responsive screenshot captures still show old EduRozgaar pages; fresh current product captures remain required.
+
+### RepoHealth
+- Owner reports active internal SDC use at `https://hafiz-hamza-liaqat.github.io/repo-health/`.
+- Main workflow run #6 (21 October 2026) passed the full quality job and a separate Deploy to GitHub Pages job.
+- The repository is public; workflow publishes static `dist` to GitHub Pages; the README says scans are zero-auth and browser-side for public GitHub repositories.
+- GitHub's documentation says Pages is public by default even when a repository is private/internal unless private site access is configured; private Pages access requires eligible GitHub Enterprise Cloud organization configuration. This means internal-only intent is not evidence of access restriction. Owner must decide whether anonymous public reachability is acceptable. No settings were changed.
+
+The web verifier could not fetch either supplied URL in this update. That is a tool accessibility limitation, not evidence that either site is down. Record a browser/owner-session smoke test for each site before enabling the relevant agency CTA.
