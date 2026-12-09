@@ -125,6 +125,7 @@
 .sdc-topline-mark:before{content:"";width:7px;height:7px;background:#34A853;border-radius:50%;box-shadow:0 0 0 4px rgba(52,168,83,.13)}
 .sdc-topline-message{flex:1;min-width:0;color:#E8E7E2;text-align:right;transition:opacity .25s ease}
 .sdc-campaign-hero{position:relative;isolation:isolate;width:100%;height:100vh;height:100svh;min-height:620px;max-height:none;margin:0;overflow:hidden;display:grid;place-items:center;background:#101116;color:#FFFFFF}
+.sdc-campaign-image[hidden]{display:none!important}
 .sdc-campaign-image,.sdc-campaign-video{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center center;pointer-events:none}
 .sdc-campaign-image{opacity:0;transition:opacity .7s ease}
 .sdc-campaign-image.is-ready{opacity:.58}
