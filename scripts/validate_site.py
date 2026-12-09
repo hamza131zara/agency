@@ -113,7 +113,7 @@ if 'class="sdc-campaign-hero"' not in home_markup: errors.append("homepage full-
 if 'class="sdc-campaign-fallback"' not in home_markup: errors.append("homepage branded campaign fallback is missing")
 if 'class="sdc-metrics-band"' not in home_markup or "initCounters" not in home_script: errors.append("homepage animated metrics band is missing")
 if "fibonacciPoints" in home_script or 'id="sdc-mesh-canvas"' in home_markup: errors.append("superseded homepage mesh animation remains in the campaign hero")
-if 'id="service-atlas"' not in home_markup: errors.append("homepage interactive six-discipline service map is missing")
+if 'id="service-atlas"' in home_markup or 'class="sdc-disciplines-section"' in home_markup: errors.append("retired six-discipline map section must not appear on the homepage")
 if "sdc-topline-control" in site_script or "sdc-topline-control" in home_markup: errors.append("top announcement ticker must not expose playback controls")
 if any(control in home_markup for control in ('id="sh-carousel-previous"','id="sh-carousel-next"','id="sh-carousel-pause"')):
  errors.append("hero must not expose previous/next or play/pause controls")
