@@ -229,3 +229,13 @@ The dedicated `AUTHORS.md`, `NOTICE.md` and `LICENSE` name the co-founder as Dan
 | R2.13.7 | Record host/provider, current deployed SHA/version and operational controls for remaining products | Pending | Owner-supplied domains/hosting details not yet recorded |
 | R2.13.8 | Obtain owner decision on RepoHealth public access vs technical internal restriction | Pending | Internal usage and anonymous access are separate; owner approval needed before any settings change |
 | R2.13.9 | Approve/reject Strideto brand-cover asset for agency case study | Pending | Brand source located; no asset copied or published |
+
+## R2 → R3 handoff checkpoint — 9 December 2026
+
+R2 has advanced with 12-project ownership, business model, case-study content, source/manifest review, visual asset inventory and an independent deployment register. R2 is **not closed** because current URL/workflow smoke tests, current product screenshots, asset approvals, RepoHealth Pages access decision and several product deployment details remain pending.
+
+R3 design-system documentation has started in parallel:
+- `docs/REDESIGN_DESIGN_SYSTEM_SPEC.md`
+- `docs/REDESIGN_PHASE_3_TASK_LOG.md`
+
+This parallel planning does not mark R2 complete or authorize application implementation. R2 evidence limitations must be visible in all prototypes and page content.
