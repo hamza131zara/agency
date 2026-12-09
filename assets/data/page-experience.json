@@ -31,7 +31,10 @@
         "wordpress-development",
         "mobile-app-development",
         "ui-ux-design"
-      ]
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Website Development campaign image"
     },
     {
       "slug": "mobile-app-development",
@@ -62,7 +65,10 @@
         "website-development",
         "ui-ux-design",
         "ai-integration"
-      ]
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Android & iOS Mobile App Development campaign image"
     },
     {
       "slug": "ai-integration",
@@ -93,7 +99,10 @@
         "ai-agent-development",
         "llm-mcp-development",
         "data-annotation"
-      ]
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "AI Integration Services campaign image"
     },
     {
       "slug": "ai-agent-development",
@@ -124,7 +133,10 @@
         "ai-integration",
         "llm-mcp-development",
         "data-annotation"
-      ]
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "AI Agent Development campaign image"
     },
     {
       "slug": "llm-mcp-development",
@@ -155,7 +167,10 @@
         "ai-integration",
         "ai-agent-development",
         "website-development"
-      ]
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "LLM & MCP Server Development campaign image"
     },
     {
       "slug": "ui-ux-design",
@@ -186,7 +201,10 @@
         "website-development",
         "mobile-app-development",
         "graphic-design"
-      ]
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "UI / UX Design campaign image"
     },
     {
       "slug": "wordpress-development",
@@ -217,7 +235,10 @@
         "website-development",
         "shopify-development",
         "woocommerce-development"
-      ]
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "WordPress Development campaign image"
     },
     {
       "slug": "shopify-development",
@@ -248,7 +269,10 @@
         "woocommerce-development",
         "marketplace-virtual-assistant",
         "ads-management"
-      ]
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Shopify Development campaign image"
     },
     {
       "slug": "woocommerce-development",
@@ -279,7 +303,10 @@
         "wordpress-development",
         "shopify-development",
         "marketplace-virtual-assistant"
-      ]
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "WooCommerce Development campaign image"
     },
     {
       "slug": "graphic-design",
@@ -310,7 +337,10 @@
         "ui-ux-design",
         "content-services",
         "digital-marketing"
-      ]
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Graphic Design campaign image"
     },
     {
       "slug": "data-annotation",
@@ -341,7 +371,10 @@
         "ai-integration",
         "ai-agent-development",
         "content-services"
-      ]
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Data Annotation & Evaluation campaign image"
     },
     {
       "slug": "content-services",
@@ -372,7 +405,10 @@
         "graphic-design",
         "digital-marketing",
         "wordpress-development"
-      ]
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Content Creation & Management campaign image"
     },
     {
       "slug": "digital-marketing",
@@ -403,7 +439,10 @@
         "ads-management",
         "content-services",
         "marketplace-virtual-assistant"
-      ]
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Digital Marketing, SEO, AEO & GEO campaign image"
     },
     {
       "slug": "ads-management",
@@ -434,7 +473,10 @@
         "digital-marketing",
         "content-services",
         "shopify-development"
-      ]
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Google & Meta Ads Management campaign image"
     },
     {
       "slug": "marketplace-virtual-assistant",
@@ -465,7 +507,10 @@
         "shopify-development",
         "ecommerce-operations",
         "personal-brand-operations"
-      ]
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Marketplace Virtual Assistant Services campaign image"
     },
     {
       "slug": "personal-brand-operations",
@@ -496,7 +541,10 @@
         "marketplace-virtual-assistant",
         "content-services",
         "ads-management"
-      ]
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Personal Brand & Platform Sales Management campaign image"
     }
   ],
   "projects": [
@@ -510,7 +558,10 @@
       "status": "Owner-reported public live",
       "statusNote": "Current public workflows and a fresh set of approved responsive interface captures require re-verification before this page is promoted as a quantified client case study.",
       "technologies": [],
-      "responsivePreviews": {}
+      "responsivePreviews": {},
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "STRIDETO project visual"
     },
     {
       "slug": "regexlab",
@@ -526,7 +577,10 @@
         "Playwright",
         "GitHub Pages"
       ],
-      "responsivePreviews": {}
+      "responsivePreviews": {},
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "RegexLab project visual"
     },
     {
       "slug": "jotjson",
@@ -546,7 +600,10 @@
         "Vitest",
         "Playwright"
       ],
-      "responsivePreviews": {}
+      "responsivePreviews": {},
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "JotJSON project visual"
     },
     {
       "slug": "siteintel-pulse",
@@ -562,7 +619,10 @@
         "TypeScript",
         "SQLite"
       ],
-      "responsivePreviews": {}
+      "responsivePreviews": {},
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "SiteIntel Pulse project visual"
     },
     {
       "slug": "free-ai-mixer",
@@ -577,7 +637,19 @@
         "React",
         "TypeScript"
       ],
-      "responsivePreviews": {}
+      "responsivePreviews": {},
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Free AI Mixer project visual"
     }
-  ]
+  ],
+  "serviceIndex": {
+    "title": "SDC services",
+    "eyebrow": "SOFTWARE / AI / CREATIVE / GROWTH / COMMERCE",
+    "heading": "A connected digital studio for the work ahead.",
+    "lead": "Explore software and mobile development, AI systems, design and content, search and paid growth, and e-commerce operations. Select a focused service to see what the work includes.",
+    "heroImageUrl": "",
+    "heroVideoUrl": "",
+    "heroAlt": ""
+  }
 }
