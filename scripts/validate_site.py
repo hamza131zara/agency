@@ -48,8 +48,14 @@ for file in html_files:
  if parser.missing_alt: errors.append(f"{file.name}: image alt is missing {parser.missing_alt}")
 for source,parser in pages.items():
  source_content=Path(source).read_text(encoding="utf-8")
- if "assets/js/main.js" not in source_content:
-  errors.append(f"{Path(source).name}: sitewide SDC chatbot loader (assets/js/main.js) is missing")
+ if Path(source).relative_to(ROOT).as_posix() == "r5-prototype.html":
+  if "assets/js/r5-prototype.js" not in source_content:
+   errors.append("r5-prototype.html: isolated prototype script is missing")
+  if "assets/js/main.js" in source_content:
+   errors.append("r5-prototype.html: isolated preview must not load production shared JavaScript")
+ else:
+  if "assets/js/main.js" not in source_content:
+   errors.append(f"{Path(source).name}: sitewide SDC chatbot loader (assets/js/main.js) is missing")
  if 'src="/assets/brand/sdc-logo.webp"' not in source_content:
   errors.append(f"{Path(source).name}: owner-supplied SDC shield image is missing from the page brand")
  if 'href="/assets/favicon.webp"' not in source_content:
@@ -81,6 +87,11 @@ sitemap_content=(ROOT/"sitemap.xml").read_text(encoding="utf-8")
 for non_indexable_page in ("privacy.html","terms.html","disclaimer.html","404.html"):
  if non_indexable_page in sitemap_content:
   errors.append(f"{non_indexable_page}: non-indexable page must remain outside the sitemap")
+prototype_content=(ROOT/"r5-prototype.html").read_text(encoding="utf-8")
+if '<meta name="robots" content="noindex, nofollow">' not in prototype_content:
+ errors.append("r5-prototype.html: review prototype must remain noindex")
+if "r5-prototype.html" in sitemap_content:
+ errors.append("r5-prototype.html: review prototype must remain outside the sitemap")
 if "hash_equals" not in (ROOT/"contact.php").read_text(encoding="utf-8"): errors.append("CSRF check missing")
 if "FUTURE AUTOMATION TOOLS" not in (ROOT/"index.html").read_text(encoding="utf-8"): errors.append("home must identify future automation tools as a roadmap, not a released phase")
 if "data-project-filter" not in (ROOT/"work.html").read_text(encoding="utf-8"): errors.append("portfolio category filters missing")
