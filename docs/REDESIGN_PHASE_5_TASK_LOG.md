@@ -56,3 +56,11 @@ Explore three distinct visual directions, obtain owner selection, then prepare o
 - [ ] R6 design acceptance pack prepared.
 
 The prototype is not a production homepage replacement, not deployed and not merged. Automated tests do not replace owner acceptance or manual accessibility review.
+
+
+## Post-selection implementation and handoff — 9 December 2026
+
+- PR #63 merged the isolated Concept 02 review page to main at `d6edec9ac7ae966a335c9e1466748f6b1825ead6`.
+- The post-merge browser suite reported a 2px mobile chatbot panel overflow. PR #64 corrected the fixed-panel viewport constraint and merged at `66fae28fce46a3d991b8546123a1a425d9d50b67`; its `validate`, `automation-sandbox` and `browser-and-accessibility` jobs passed.
+- The owner then reviewed the prototype and requested actual homepage integration, more useful responsive hero media, expanded service coverage, a sitewide announcement carousel, About Quick Answers and manageable portfolio content.
+- R6 carries those changes on a separate review branch. R5's isolated noindex prototype remains available for comparison; this R6 work does not turn the prototype route into the new production homepage without a separate merge and deployment decision.
