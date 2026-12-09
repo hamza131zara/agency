@@ -80,7 +80,7 @@
     scrim.setAttribute("aria-hidden", "true");
     const content = document.createElement("div");
     content.className = "sdc-page-hero-content";
-    const eyebrow = textNode("p", "sdc-page-hero-eyebrow", page.eyebrow || (kind === "project" ? "SDC / PROJECT RECORD" : "SDC / SERVICES"));
+    const eyebrow = textNode("p", "sdc-page-hero-eyebrow", kind === "project" ? ((page.title || "PROJECT") + " / " + (page.eyebrow || "PROJECT RECORD")) : (page.eyebrow || "SDC / SERVICES"));
     const title = textNode("h1", "", page.heading || page.title);
     title.id = "sdc-managed-page-title";
     const lead = textNode("p", "sdc-page-hero-lead", page.lead || page.description);
