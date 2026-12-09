@@ -455,3 +455,18 @@ The content schema, technology-evidence rules, screenshot approval fields, live-
 R2 now includes README-level review for all seven repositories added in the owner confirmation. That review level is not equivalent to full code/manifest verification: the Trade Intelligence Platform README is only a short one-line description and does not document a stack or release state; other projects require source cross-checking for exact stack and feature claims.
 
 The public website may publish an evidence-backed case study before a separate product site is live. In that case it must omit the Visit action and show the correct lifecycle state. The link can be added later without changing the case-study URL.
+
+## 16. Owner-reported current deployment status — 9 December 2026
+
+The owner supplied the following deployment/use update. These are owner-reported operational states, not independent uptime or workflow-verification results:
+
+| Product | Owner-reported current state | Owner-supplied destination | Portfolio treatment now |
+|---|---|---|---|
+| STRIDETO | Active and publicly live | https://strideto.com/ | Prepare a public case study. Add/activate the external Visit link after an independent HTTPS and key-workflow smoke check. |
+| RepoHealth | Active; currently used internally by SDC only | https://hafiz-hamza-liaqat.github.io/repo-health/ | Record as internally active, not a public product launch. Do not add a public Visit CTA or present it as publicly released yet. |
+
+RepoHealth's public GitHub Pages URL is an important access-control distinction: GitHub documents that Pages sites are publicly available by default, and private Pages visibility is an Enterprise Cloud capability for eligible organization-owned repositories. The URL being used internally does not prove that access is technically restricted. Confirm the Pages visibility setting and remove any sensitive/internal-only information from the published site/repository. See GitHub's [Pages visibility documentation](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site) and [site creation/access warning](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
+
+The current web verifier could not fetch either supplied destination during this check. That is a verification limitation, not evidence that either site is down. Treat the owner-reported states as the current planning input and complete an owner/browser-session smoke test before publishing external Visit links.
+
+Do not change the intended monetization classification of RepoHealth: its longer-term intended model remains free public use with AdSense approval/monetization pursued, but the current operating audience remains internal-only until the owner explicitly approves a public launch. AdSense approval remains unconfirmed.
