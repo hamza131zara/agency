@@ -32,6 +32,10 @@ Authorized repository administrators can edit campaign text, both CTA labels/des
 
 This remains a repository-managed content source, not a production visual CMS. The existing operator/lead console is sandbox-only and is not reused for portfolio editing. A true in-site CMS is a separate feature requiring production authentication, roles, database/media storage, audit history, backups and security/privacy review.
 
+## R7 continuation
+
+Service taxonomy, the responsive Services mega-menu, 16 focused service pages, managed case-study banners, responsive screenshot slots and project-specific technology marquees are tracked in `docs/REDESIGN_PHASE_7_TASK_LOG.md`.
+
 ## Remaining acceptance gates
 
 - [ ] Exact-head CI: `validate`, `browser-and-accessibility`, `automation-sandbox`.
