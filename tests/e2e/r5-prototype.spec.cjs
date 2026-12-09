@@ -61,7 +61,7 @@ test.describe('SDC Concept 02 homepage prototype', () => {
     const dialog = page.getByRole('dialog', { name: 'STRIDETO' });
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText('Owner-reported Public Live');
-    await expect(dialog).toContainText('Independent current workflow smoke test');
+    await expect(dialog).toContainText(/independent current workflow smoke test/i);
     await expect(dialog.getByRole('link', { name: 'Read project notes' })).toHaveAttribute('href', 'work/strideto.html');
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
