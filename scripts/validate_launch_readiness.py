@@ -23,7 +23,7 @@ LEGAL = {
     "terms.html": ("DRAFT TERMS", "noindex, nofollow"),
     "disclaimer.html": ("DRAFT DISCLAIMER", "noindex, nofollow"),
 }
-NO_INDEX = {"privacy.html", "terms.html", "disclaimer.html", "404.html"}
+NO_INDEX = {"privacy.html", "terms.html", "disclaimer.html", "404.html", "r5-prototype.html"}
 NAMESPACE = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
 
