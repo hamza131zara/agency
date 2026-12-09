@@ -1,31 +1,101 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lastUpdated": "2026-12-09",
-  "contentNotice": "Public homepage content. Only publish media URLs that are publicly accessible and approved for use.",
-  "heroSlides": [
+  "campaignSettings": {
+    "autoplayMs": 8500,
+    "showPagination": true,
+    "transition": "fade"
+  },
+  "campaigns": [
     {
-      "id": "digital-engineering",
-      "eyebrow": "01 / DIGITAL PRODUCT ENGINEERING",
-      "caption": "Software, websites & mobile apps",
-      "description": "Business websites, e-commerce stores, marketplaces, SaaS platforms, dashboards and Android or iOS applications.",
-      "artPreset": "systems",
-      "media": { "type": "art", "url": "", "alt": "Abstract illustration of connected software and product disciplines." }
+      "id": "software-mobile",
+      "enabled": true,
+      "eyebrow": "SOFTWARE & MOBILE DEVELOPMENT",
+      "heading": "Technology that moves your business forward.",
+      "subheading": "Websites. Digital platforms. Android & iOS applications.",
+      "description": "We design and build business websites, e-commerce stores, marketplaces, portals, SaaS products and custom applications around your users and operating needs.",
+      "primaryCta": { "label": "Explore software services", "href": "services/software-engineering.html" },
+      "secondaryCta": { "label": "Discuss a project", "href": "contact.html" },
+      "media": {
+        "imageUrl": "",
+        "videoUrl": "",
+        "alt": "Software and mobile product campaign media"
+      }
     },
     {
-      "id": "intelligent-systems",
-      "eyebrow": "02 / AI & INTELLIGENT SYSTEMS",
-      "caption": "AI that fits real workflows",
-      "description": "LLM and model development, AI chatbots, data annotation, agent workflows and practical automation with appropriate human oversight.",
-      "artPreset": "intelligence",
-      "media": { "type": "art", "url": "", "alt": "Abstract illustration of connected AI workflow nodes." }
+      "id": "ai-llm",
+      "enabled": true,
+      "eyebrow": "AI, LLMs & INTELLIGENT AUTOMATION",
+      "heading": "Make intelligent systems useful.",
+      "subheading": "AI models. Chatbots. Agents. Connected workflows.",
+      "description": "We develop and integrate AI and LLM capabilities, build chatbots and agents, support data annotation and evaluation, and automate well-defined business processes.",
+      "primaryCta": { "label": "Explore AI services", "href": "services/ai-automation.html" },
+      "secondaryCta": { "label": "Discuss an AI project", "href": "contact.html?service=AI%2C%20LLM%20%26%20intelligent%20automation" },
+      "media": {
+        "imageUrl": "",
+        "videoUrl": "",
+        "alt": "AI and intelligent automation campaign media"
+      }
     },
     {
-      "id": "commerce-and-growth",
-      "eyebrow": "03 / COMMERCE & DIGITAL GROWTH",
-      "caption": "Content, commerce & growth",
-      "description": "SEO, AEO, GEO, paid campaigns, e-commerce store operations, product research and ongoing virtual-assistant support.",
-      "artPreset": "commerce",
-      "media": { "type": "art", "url": "", "alt": "Abstract illustration of connected commerce and growth systems." }
+      "id": "creative-content",
+      "enabled": true,
+      "eyebrow": "GRAPHIC DESIGN & CONTENT",
+      "heading": "Give your ideas a clear identity.",
+      "subheading": "Visual design. Content writing. Content management.",
+      "description": "From brand identity and campaign graphics to website copy, product descriptions, editorial planning and content operations, we help keep your communication consistent.",
+      "primaryCta": { "label": "Explore creative services", "href": "services/creative-design.html" },
+      "secondaryCta": { "label": "Discuss a design project", "href": "contact.html?service=Graphic%20design%20%26%20creative%20services" },
+      "media": {
+        "imageUrl": "",
+        "videoUrl": "",
+        "alt": "Graphic design and content campaign media"
+      }
+    },
+    {
+      "id": "digital-growth",
+      "enabled": true,
+      "eyebrow": "DIGITAL MARKETING & GROWTH",
+      "heading": "Help the right audience find you.",
+      "subheading": "SEO. AEO. GEO. Google Ads. Meta Ads.",
+      "description": "We bring search optimization, useful content, paid campaign management, analytics and conversion improvements into a coordinated growth approach.",
+      "primaryCta": { "label": "Explore digital growth", "href": "services/digital-growth.html" },
+      "secondaryCta": { "label": "Discuss marketing", "href": "contact.html?service=Digital%20marketing%20%26%20growth" },
+      "media": {
+        "imageUrl": "",
+        "videoUrl": "",
+        "alt": "Digital marketing and search campaign media"
+      }
+    },
+    {
+      "id": "ecommerce-operations",
+      "enabled": true,
+      "eyebrow": "E-COMMERCE & MARKETPLACE OPERATIONS",
+      "heading": "Make every store operation count.",
+      "subheading": "Store management. Product research. Virtual assistance.",
+      "description": "We support e-commerce stores and marketplace teams with product hunting, catalogue management, listings, advertising coordination and day-to-day virtual assistant services.",
+      "primaryCta": { "label": "Explore commerce services", "href": "services/ecommerce-operations.html" },
+      "secondaryCta": { "label": "Discuss store operations", "href": "contact.html?service=E-commerce%20%26%20marketplace%20operations" },
+      "media": {
+        "imageUrl": "",
+        "videoUrl": "",
+        "alt": "E-commerce and marketplace operations campaign media"
+      }
+    },
+    {
+      "id": "blockchain-web3",
+      "enabled": true,
+      "eyebrow": "BLOCKCHAIN & WEB3",
+      "heading": "Build connected decentralized products.",
+      "subheading": "Smart contracts. DApps. On-chain integrations.",
+      "description": "We engineer blockchain applications, smart contracts, decentralized governance and wallet-connected product experiences with careful testing and clear delivery boundaries.",
+      "primaryCta": { "label": "Explore blockchain services", "href": "services/blockchain-web3.html" },
+      "secondaryCta": { "label": "Discuss a Web3 project", "href": "contact.html?service=Blockchain%20%26%20Web3" },
+      "media": {
+        "imageUrl": "",
+        "videoUrl": "",
+        "alt": "Blockchain and Web3 campaign media"
+      }
     }
   ],
   "portfolio": [
