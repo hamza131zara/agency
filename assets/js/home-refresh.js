@@ -1,317 +1,390 @@
 (() => {
   "use strict";
 
-  const CONFIG_URL = "/assets/data/home-content.json";
-  const carousel = document.querySelector("[data-home-carousel]");
-  const stage = document.querySelector("#sh-carousel-stage");
-  const dotList = document.querySelector("#sh-carousel-dots");
-  const pauseButton = document.querySelector("#sh-carousel-pause");
-  const previousButton = document.querySelector("#sh-carousel-previous");
-  const nextButton = document.querySelector("#sh-carousel-next");
+  const DATA_URL = "/assets/data/home-content.json";
+  const hero = document.querySelector("[data-campaign-hero]");
+  const image = document.querySelector("#sdc-campaign-image");
+  const video = document.querySelector("#sdc-campaign-video");
+  const canvas = document.querySelector("#sdc-mesh-canvas");
+  const pagination = document.querySelector("#sdc-campaign-pagination");
+  const eyebrow = document.querySelector("#sdc-campaign-eyebrow");
+  const heading = document.querySelector("#sdc-campaign-heading");
+  const subheading = document.querySelector("#sdc-campaign-subheading");
+  const description = document.querySelector("#sdc-campaign-description");
+  const primary = document.querySelector("#sdc-campaign-primary");
+  const secondary = document.querySelector("#sdc-campaign-secondary");
+  const status = document.querySelector("#sdc-campaign-status");
   const portfolioGrid = document.querySelector("#sh-portfolio-grid");
-  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-  let activeSlide = 0;
-  let slides = [];
+  const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+  let campaigns = [];
   let dots = [];
-  let timer = 0;
-  let userPaused = false;
-  let focusPaused = false;
+  let activeIndex = 0;
+  let campaignTimer = 0;
+  let campaignDelay = 8500;
+  let videoReadyHandler = null;
+  let videoErrorHandler = null;
+  let meshFrame = 0;
+  let meshVisible = true;
+  let meshSize = { width: 0, height: 0 };
+  let meshAngle = 0;
+  let meshPoints = [];
 
-  const text = (node, value, fallback = "") => {
-    if (node) node.textContent = typeof value === "string" ? value : fallback;
-  };
-
-  function safePublicUrl(value) {
-    if (typeof value !== "string" || value.length > 2048) return null;
+  function safeMediaUrl(value) {
+    if (typeof value !== "string" || value.length > 2048) return "";
     try {
       const url = new URL(value, window.location.origin);
-      if (url.protocol !== "https:" && url.origin !== window.location.origin) return null;
-      if (url.username || url.password) return null;
-      if (url.protocol === "http:" && url.origin !== window.location.origin) return null;
-      return url;
+      if (url.username || url.password) return "";
+      if (url.protocol === "https:" || url.origin === window.location.origin) return url.href;
+      return "";
     } catch {
-      return null;
+      return "";
     }
   }
 
-  function resolveEmbedUrl(raw) {
-    const url = safePublicUrl(raw);
-    if (!url) return null;
-    const host = url.hostname.toLowerCase().replace(/^www\./, "");
-    if (host === "youtu.be") {
-      const id = url.pathname.split("/").filter(Boolean)[0];
-      return id ? "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?rel=0&playsinline=1" : null;
+  function safeInternalHref(value) {
+    if (typeof value !== "string" || value.length > 240) return "#contact";
+    try {
+      const url = new URL(value, window.location.origin);
+      if (url.origin !== window.location.origin || !/^https?:$/.test(url.protocol)) return "#contact";
+      return url.pathname + url.search + url.hash;
+    } catch {
+      return "#contact";
     }
-    if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
-      const parts = url.pathname.split("/").filter(Boolean);
-      const id = url.searchParams.get("v") || (["embed", "shorts", "live"].includes(parts[0]) ? parts[1] : "");
-      return id ? "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?rel=0&playsinline=1" : null;
-    }
-    if (host === "vimeo.com" || host === "player.vimeo.com") {
-      const id = url.pathname.split("/").filter(Boolean).find(part => /^\d{5,15}$/.test(part));
-      return id ? "https://player.vimeo.com/video/" + id + "?dnt=1" : null;
-    }
-    if (host === "drive.google.com") {
-      const match = url.pathname.match(/\/file\/d\/([A-Za-z0-9_-]{10,})/);
-      return match ? "https://drive.google.com/file/d/" + match[1] + "/preview" : null;
-    }
-    return null;
   }
 
-  function makeArt(preset = "systems") {
-    const wrapper = document.createElement("div");
-    wrapper.className = "sh-media-placeholder sh-art-" + (["systems", "intelligence", "commerce"].includes(preset) ? preset : "systems");
-    wrapper.setAttribute("role", "img");
-    wrapper.setAttribute("aria-label", "Abstract studio illustration. This is not a product screenshot.");
-    const grid = document.createElement("span");
-    grid.className = "sh-media-grid";
-    const orbit = document.createElement("span");
-    orbit.className = "sh-media-orbit";
-    const core = document.createElement("div");
-    core.className = "sh-media-center";
-    const logo = document.createElement("img");
-    logo.src = "/assets/brand/sdc-logo.webp";
-    logo.alt = "";
-    logo.width = 512;
-    logo.height = 578;
-    const label = document.createElement("strong");
-    label.textContent = preset === "intelligence" ? "INTELLIGENT SYSTEMS" : preset === "commerce" ? "COMMERCE / GROWTH" : "SOFTWARE / DIGITAL";
-    core.append(logo, label);
-    const chips = [
-      ["sh-media-chip sh-media-chip-a", preset === "intelligence" ? "MODEL / KNOWLEDGE" : preset === "commerce" ? "PRODUCT / CATALOGUE" : "WEB / MOBILE"],
-      ["sh-media-chip sh-media-chip-b", preset === "intelligence" ? "AGENTS / CHATBOTS" : preset === "commerce" ? "SEARCH / CAMPAIGNS" : "DESIGN / CONTENT"],
-      ["sh-media-chip sh-media-chip-c", preset === "intelligence" ? "ANNOTATE / EVALUATE" : preset === "commerce" ? "STORE / OPERATIONS" : "PLATFORMS / APIs"]
-    ];
-    wrapper.append(grid, orbit, core);
-    chips.forEach(([className, value]) => {
-      const chip = document.createElement("span");
-      chip.className = className;
-      chip.textContent = value;
-      wrapper.appendChild(chip);
-    });
-    return wrapper;
+  function setText(node, value, fallback = "") {
+    if (node) node.textContent = typeof value === "string" ? value : fallback;
   }
 
-  function makeMedia(media, preset, fallbackAlt) {
-    const type = media && typeof media.type === "string" ? media.type : "art";
-    const rawUrl = media && typeof media.url === "string" ? media.url.trim() : "";
-    const alt = media && typeof media.alt === "string" ? media.alt.slice(0, 240) : fallbackAlt;
-    if (!rawUrl || type === "art") return makeArt(preset);
+  function setCampaignLink(node, config, fallbackLabel, fallbackHref) {
+    if (!node) return;
+    if (!config || typeof config !== "object") {
+      node.hidden = true;
+      return;
+    }
+    const label = typeof config.label === "string" ? config.label.trim().slice(0, 72) : "";
+    if (!label) {
+      node.hidden = true;
+      return;
+    }
+    node.hidden = false;
+    const existingArrow = node.querySelector("[aria-hidden='true']");
+    node.textContent = label;
+    if (existingArrow) node.appendChild(existingArrow);
+    node.href = safeInternalHref(config.href || fallbackHref);
+    node.setAttribute("aria-label", label);
+  }
 
-    const resolved = safePublicUrl(rawUrl);
-    if (!resolved) return makeArt(preset);
-    const url = resolved.href;
-    const isDirectVideo = /\.(mp4|webm|ogg)(?:$|[?#])/i.test(resolved.pathname + resolved.search);
-    const embed = resolveEmbedUrl(url);
+  function clearCampaignVideo() {
+    if (!video) return;
+    if (videoReadyHandler) video.removeEventListener("canplay", videoReadyHandler);
+    if (videoErrorHandler) video.removeEventListener("error", videoErrorHandler);
+    videoReadyHandler = null;
+    videoErrorHandler = null;
+    video.pause();
+    video.classList.remove("is-ready");
+    video.removeAttribute("src");
+    video.load();
+  }
 
-    if (type === "embed" || (!isDirectVideo && embed)) {
-      if (!embed) return makeArt(preset);
-      const frame = document.createElement("iframe");
-      frame.src = embed;
-      frame.title = alt || "Embedded media";
-      frame.loading = "lazy";
-      frame.referrerPolicy = "strict-origin-when-cross-origin";
-      frame.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
-      frame.allowFullscreen = true;
-      return frame;
+  function showCampaignMedia(media) {
+    if (!image || !video) return;
+    clearCampaignVideo();
+    const posterUrl = safeMediaUrl(media?.imageUrl || media?.posterUrl || "");
+    const videoUrl = safeMediaUrl(media?.videoUrl || "");
+    image.classList.remove("is-ready");
+    image.removeAttribute("src");
+    image.alt = "";
+    image.hidden = !posterUrl;
+    if (posterUrl) {
+      image.src = posterUrl;
+      image.alt = typeof media?.alt === "string" ? media.alt.slice(0, 240) : "";
+      image.fetchPriority = "high";
+      image.onload = () => image.classList.add("is-ready");
+      image.onerror = () => image.classList.remove("is-ready");
     }
 
-    if (type === "video") {
-      if (!isDirectVideo) return makeArt(preset);
-      const video = document.createElement("video");
-      video.src = url;
-      video.muted = true;
-      video.loop = true;
-      video.playsInline = true;
-      video.preload = "metadata";
-      video.controls = true;
-      video.setAttribute("aria-label", alt || "Hero video");
-      if (media.poster && safePublicUrl(media.poster)) video.poster = safePublicUrl(media.poster).href;
-      if (!reduceMotion) {
-        video.autoplay = true;
-        video.addEventListener("canplay", () => { video.play().catch(() => undefined); }, { once: true });
+    if (!videoUrl || !/^https:\/\//i.test(videoUrl)) return;
+    videoReadyHandler = () => {
+      video.classList.add("is-ready");
+      if (!prefersReducedMotion) {
+        const playback = video.play();
+        if (playback && typeof playback.catch === "function") playback.catch(() => video.classList.remove("is-ready"));
       }
-      return video;
-    }
-
-    if (type === "image") {
-      const image = document.createElement("img");
-      image.src = url;
-      image.alt = alt || "SDC studio visual";
-      image.loading = "lazy";
-      image.decoding = "async";
-      image.addEventListener("error", () => image.replaceWith(makeArt(preset)), { once: true });
-      return image;
-    }
-
-    return makeArt(preset);
+    };
+    videoErrorHandler = () => video.classList.remove("is-ready");
+    video.addEventListener("canplay", videoReadyHandler, { once: true });
+    video.addEventListener("error", videoErrorHandler, { once: true });
+    video.src = videoUrl;
+    video.preload = "auto";
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.load();
   }
 
-  function buildSlide(slide, index) {
-    const article = document.createElement("article");
-    article.className = "sh-home-slide" + (index === 0 ? " is-active" : "");
-    article.dataset.homeSlide = "";
-    article.setAttribute("aria-roledescription", "slide");
-    article.setAttribute("aria-label", (index + 1) + " of " + slides.length);
-    const media = document.createElement("div");
-    media.className = "sh-slide-media";
-    media.appendChild(makeMedia(slide.media, slide.artPreset, slide.caption || "SDC studio media"));
-    const caption = document.createElement("div");
-    caption.className = "sh-slide-caption";
-    const eyebrow = document.createElement("small");
-    eyebrow.textContent = slide.eyebrow || "SDC / STUDIO";
-    const heading = document.createElement("h2");
-    heading.textContent = slide.caption || "Digital studio";
-    const description = document.createElement("p");
-    description.textContent = slide.description || "";
-    caption.append(eyebrow, heading, description);
-    article.append(media, caption);
-    return article;
-  }
-
-  function setActiveSlide(index, announce = false) {
-    if (!slides.length) return;
-    activeSlide = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => {
-      const active = i === activeSlide;
-      slide.classList.toggle("is-active", active);
-      slide.setAttribute("aria-hidden", String(!active));
+  function buildPagination() {
+    if (!pagination) return;
+    pagination.replaceChildren();
+    dots = campaigns.map((campaign, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "sdc-campaign-dot";
+      button.setAttribute("aria-label", "Show " + (campaign.eyebrow || "campaign " + (index + 1)));
+      button.addEventListener("click", () => showCampaign(index, true));
+      pagination.appendChild(button);
+      return button;
     });
-    dots.forEach((dot, i) => {
-      dot.setAttribute("aria-current", String(i === activeSlide));
-      dot.setAttribute("aria-label", "Show slide " + (i + 1));
+  }
+
+  function updateDots() {
+    dots.forEach((dot, index) => {
+      const active = index === activeIndex;
+      dot.classList.toggle("is-active", active);
+      dot.setAttribute("aria-current", String(active));
     });
-    text(document.querySelector("#sh-carousel-count"),
-      String(activeSlide + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0"));
-    if (announce) {
-      const live = document.querySelector("#sh-carousel-status");
-      text(live, "Showing slide " + (activeSlide + 1) + " of " + slides.length + ": " + (slides[activeSlide].querySelector("h2")?.textContent || ""));
-    }
   }
 
-  function stopTimer() {
-    if (timer) window.clearInterval(timer);
-    timer = 0;
+  function stopCampaignTimer() {
+    if (campaignTimer) window.clearInterval(campaignTimer);
+    campaignTimer = 0;
   }
 
-  function updatePauseLabel() {
-    if (!pauseButton) return;
-    const paused = userPaused || focusPaused || reduceMotion;
-    pauseButton.textContent = paused ? "▶" : "Ⅱ";
-    pauseButton.setAttribute("aria-label", paused ? "Resume carousel autoplay" : "Pause carousel autoplay");
-    pauseButton.title = paused ? "Resume autoplay" : "Pause autoplay";
-    pauseButton.disabled = reduceMotion;
+  function startCampaignTimer() {
+    stopCampaignTimer();
+    if (prefersReducedMotion || document.hidden || campaigns.length < 2) return;
+    campaignTimer = window.setInterval(() => {
+      if (!hero?.matches(":hover") && !hero?.contains(document.activeElement)) {
+        showCampaign(activeIndex + 1, false);
+      }
+    }, campaignDelay);
   }
 
-  function startTimer() {
-    stopTimer();
-    updatePauseLabel();
-    if (reduceMotion || userPaused || focusPaused || slides.length < 2) return;
-    timer = window.setInterval(() => {
-      if (!document.hidden) setActiveSlide(activeSlide + 1);
-    }, 7000);
+  function showCampaign(index, announce) {
+    if (!campaigns.length) return;
+    activeIndex = (index + campaigns.length) % campaigns.length;
+    const campaign = campaigns[activeIndex];
+    setText(eyebrow, campaign.eyebrow);
+    setText(heading, campaign.heading);
+    setText(subheading, campaign.subheading);
+    setText(description, campaign.description);
+    setCampaignLink(primary, campaign.primaryCta, "Explore services", "services.html");
+    setCampaignLink(secondary, campaign.secondaryCta, "Discuss a project", "contact.html");
+    showCampaignMedia(campaign.media || {});
+    updateDots();
+    if (announce) setText(status, "Showing " + (activeIndex + 1) + " of " + campaigns.length + ": " + campaign.heading);
+    startCampaignTimer();
   }
 
-  function initControls() {
-    if (!carousel || !stage || !dotList) return;
-    dotList.replaceChildren();
-    dots = slides.map((_, index) => {
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.className = "sh-carousel-dot";
-      dot.addEventListener("click", () => {
-        setActiveSlide(index, true);
-        startTimer();
-      });
-      dotList.appendChild(dot);
-      return dot;
-    });
-    previousButton?.addEventListener("click", () => { setActiveSlide(activeSlide - 1, true); startTimer(); });
-    nextButton?.addEventListener("click", () => { setActiveSlide(activeSlide + 1, true); startTimer(); });
-    pauseButton?.addEventListener("click", () => {
-      userPaused = !userPaused;
-      startTimer();
-    });
-    carousel.addEventListener("pointerenter", () => { focusPaused = true; startTimer(); });
-    carousel.addEventListener("pointerleave", () => { focusPaused = false; startTimer(); });
-    carousel.addEventListener("focusin", () => { focusPaused = true; startTimer(); });
-    carousel.addEventListener("focusout", event => {
-      if (!carousel.contains(event.relatedTarget)) { focusPaused = false; startTimer(); }
-    });
-    document.addEventListener("visibilitychange", startTimer);
-    setActiveSlide(0);
-    startTimer();
-  }
-
-  function safeWorkHref(value) {
-    if (typeof value !== "string" || value.length > 160) return null;
-    return /^(?:work|products)\/[a-z0-9-]+\.html$/i.test(value) ? value : null;
+  function initCampaigns(config) {
+    const source = Array.isArray(config?.campaigns) ? config.campaigns : [];
+    campaigns = source.filter(item =>
+      item && item.enabled !== false &&
+      typeof item.heading === "string" && item.heading.trim() &&
+      typeof item.description === "string"
+    ).slice(0, 8);
+    const delay = Number(config?.campaignSettings?.autoplayMs);
+    if (Number.isSafeInteger(delay)) campaignDelay = Math.min(15000, Math.max(5000, delay));
+    if (!campaigns.length) return;
+    buildPagination();
+    showCampaign(0, false);
+    if (config?.campaignSettings?.showPagination === false && pagination) pagination.hidden = true;
   }
 
   function renderPortfolio(items) {
     if (!portfolioGrid || !Array.isArray(items) || !items.length) return;
     const valid = items.slice(0, 12).filter(item =>
-      item && typeof item.name === "string" && typeof item.summary === "string" && safeWorkHref(item.href)
+      item && typeof item.name === "string" &&
+      typeof item.summary === "string" &&
+      /^(?:work|products)\/[a-z0-9-]+\.html$/i.test(item.href || "")
     );
     if (!valid.length) return;
     portfolioGrid.replaceChildren();
-    valid.forEach((item, index) => {
+    valid.forEach(item => {
       const card = document.createElement("article");
       card.className = "sh-project-card";
+
       const top = document.createElement("div");
       top.className = "sh-project-top";
       const category = document.createElement("small");
-      category.textContent = String(item.category || "SELECTED WORK").slice(0, 90);
-      const status = document.createElement("span");
+      category.textContent = String(item.category || "Selected work").slice(0, 90);
+      const statusBadge = document.createElement("span");
       const tone = ["owner", "development", "pending"].includes(item.statusTone) ? item.statusTone : "pending";
-      status.className = "sh-project-status sh-project-status--" + tone;
-      status.textContent = String(item.status || "Status not supplied").slice(0, 80);
-      top.append(category, status);
-      const heading = document.createElement("h3");
-      heading.className = "sh-project-name";
-      heading.textContent = String(item.name).slice(0, 80);
+      statusBadge.className = "sh-project-status sh-project-status--" + tone;
+      statusBadge.textContent = String(item.status || "Status not supplied").slice(0, 80);
+      top.append(category, statusBadge);
+
+      const title = document.createElement("h3");
+      title.className = "sh-project-name";
+      title.textContent = String(item.name).slice(0, 80);
       const summary = document.createElement("p");
       summary.className = "sh-project-summary";
       summary.textContent = item.summary.slice(0, 420);
       const evidence = document.createElement("p");
       evidence.className = "sh-project-evidence";
       evidence.textContent = typeof item.evidence === "string" ? item.evidence.slice(0, 420) : "";
+
       const link = document.createElement("a");
       link.className = "sh-project-link";
-      link.href = safeWorkHref(item.href);
-      link.textContent = "Read project notes";
-      const arrow = document.createElement("span");
-      arrow.setAttribute("aria-hidden", "true");
-      arrow.textContent = "↗";
-      link.appendChild(arrow);
-      card.append(top, heading, summary, evidence, link);
+      link.href = item.href;
+      link.textContent = "Read project notes ↗";
+      card.append(top, title, summary, evidence, link);
       portfolioGrid.appendChild(card);
     });
   }
 
   async function loadContent() {
     try {
-      const response = await fetch(CONFIG_URL, { cache: "no-store", credentials: "same-origin" });
-      if (!response.ok) throw new Error("Homepage content is unavailable");
+      const response = await fetch(DATA_URL, { cache: "no-store", credentials: "same-origin" });
+      if (!response.ok) throw new Error("Homepage content could not be loaded.");
       const config = await response.json();
-      const incoming = Array.isArray(config.heroSlides) ? config.heroSlides.slice(0, 6) : [];
-      if (incoming.length && stage) {
-        stage.replaceChildren();
-        slides = incoming.map(buildSlide);
-        slides.forEach(slide => stage.appendChild(slide));
-        initControls();
-      }
+      initCampaigns(config);
       renderPortfolio(config.portfolio);
     } catch {
-      // The static HTML fallback remains fully usable if the content file cannot load.
+      // The useful in-markup campaign remains available if the JSON source is unavailable.
     }
   }
 
-  if (carousel && stage) {
-    slides = Array.from(stage.querySelectorAll("[data-home-slide]"));
-    initControls();
-    void loadContent();
-  } else {
-    void loadContent();
+  function fibonacciPoints(count) {
+    const points = [];
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < count; i += 1) {
+      const y = 1 - (i / (count - 1)) * 2;
+      const radius = Math.sqrt(Math.max(0, 1 - y * y));
+      const angle = goldenAngle * i;
+      points.push({ x: Math.cos(angle) * radius, y, z: Math.sin(angle) * radius });
+    }
+    return points;
   }
+
+  const meshLinks = [];
+  function prepareMeshLinks() {
+    meshLinks.length = 0;
+    for (let i = 0; i < meshPoints.length; i += 1) {
+      for (let j = i + 1; j < meshPoints.length; j += 1) {
+        const a = meshPoints[i], b = meshPoints[j];
+        const dot = a.x * b.x + a.y * b.y + a.z * b.z;
+        if (dot > 0.79) meshLinks.push([i, j, dot]);
+      }
+    }
+  }
+
+  function resizeMesh() {
+    if (!canvas) return;
+    const bounds = canvas.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.7);
+    meshSize = { width: bounds.width, height: bounds.height, dpr };
+    canvas.width = Math.round(bounds.width * dpr);
+    canvas.height = Math.round(bounds.height * dpr);
+    const ctx = canvas.getContext("2d");
+    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    renderMesh(0, true);
+  }
+
+  function renderMesh(time, staticFrame = false) {
+    if (!canvas || !meshSize.width || !meshSize.height) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const { width, height } = meshSize;
+    ctx.clearRect(0, 0, width, height);
+    if (!staticFrame) meshAngle += 0.0016;
+    const centerX = width * 0.53;
+    const centerY = height * 0.51;
+    const radius = Math.min(width * 0.37, height * 0.44);
+    const tilt = -0.22;
+    const sinA = Math.sin(meshAngle), cosA = Math.cos(meshAngle);
+    const sinT = Math.sin(tilt), cosT = Math.cos(tilt);
+    const projected = meshPoints.map(point => {
+      const x = point.x * cosA - point.z * sinA;
+      const z0 = point.x * sinA + point.z * cosA;
+      const y = point.y * cosT - z0 * sinT;
+      const z = point.y * sinT + z0 * cosT;
+      const perspective = 1.45 / (1.45 - z * 0.38);
+      return {
+        x: centerX + x * radius * perspective,
+        y: centerY + y * radius * perspective,
+        z,
+        scale: perspective
+      };
+    });
+
+    ctx.lineWidth = 0.72;
+    for (const [a, b, strength] of meshLinks) {
+      const p = projected[a], q = projected[b];
+      const depth = (p.z + q.z + 2) / 4;
+      if (depth < 0.1) continue;
+      ctx.strokeStyle = "rgba(233,238,245," + (0.10 + depth * 0.22) + ")";
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(q.x, q.y);
+      ctx.stroke();
+    }
+
+    projected.forEach((point, index) => {
+      const depth = (point.z + 1) / 2;
+      const size = 1 + depth * 2.0;
+      ctx.beginPath();
+      ctx.fillStyle = index % 13 === 0 ? "rgba(251,188,4," + (0.35 + depth * 0.55) + ")" : "rgba(245,247,250," + (0.2 + depth * 0.65) + ")";
+      ctx.arc(point.x, point.y, size, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    if (!staticFrame && meshVisible && !prefersReducedMotion) {
+      meshFrame = window.requestAnimationFrame(renderMesh);
+    }
+  }
+
+  function startMesh() {
+    if (!canvas || meshFrame || prefersReducedMotion || !meshVisible) return;
+    meshFrame = window.requestAnimationFrame(renderMesh);
+  }
+
+  function stopMesh() {
+    if (meshFrame) window.cancelAnimationFrame(meshFrame);
+    meshFrame = 0;
+  }
+
+  if (canvas) {
+    meshPoints = fibonacciPoints(112);
+    prepareMeshLinks();
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(resizeMesh);
+      observer.observe(canvas);
+    } else {
+      window.addEventListener("resize", resizeMesh, { passive: true });
+    }
+    resizeMesh();
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        meshVisible = Boolean(entries[0]?.isIntersecting);
+        if (meshVisible) startMesh();
+        else stopMesh();
+      }, { threshold: 0.01 });
+      observer.observe(canvas);
+    } else {
+      startMesh();
+    }
+    if (prefersReducedMotion) renderMesh(0, true);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopCampaignTimer();
+      clearCampaignVideo();
+      stopMesh();
+    } else {
+      startCampaignTimer();
+      if (meshVisible) startMesh();
+    }
+  });
+
+  hero?.addEventListener("pointerenter", stopCampaignTimer);
+  hero?.addEventListener("pointerleave", startCampaignTimer);
+  hero?.addEventListener("focusin", stopCampaignTimer);
+  hero?.addEventListener("focusout", event => {
+    if (!hero.contains(event.relatedTarget)) startCampaignTimer();
+  });
+
+  void loadContent();
 })();
