@@ -304,3 +304,18 @@ This is an inventory of image references visible in reviewed README/source docum
 The STRIDETO client and server package manifests list an individual author in their `author` field. This does not cancel the owner's SDC-ownership confirmation, but the final public credit and contribution statement must be reconciled rather than silently replacing that attribution. Other contributor notices and third-party asset licences also require review.
 
 Do not pull images into the agency website directly from GitHub raw URLs as a permanent content strategy. Select approved source assets, store optimized agency portfolio copies in the agency repository or authorized media store, and retain source path, source commit, credit, permission, redaction and alt-text metadata.
+
+## 13. Owner-reported active destinations and current release audience — 9 December 2026
+
+The owner supplied these current operational details:
+
+| Product | Owner-reported status | Owner-supplied URL | Release audience | Current verification |
+|---|---|---|---|---|
+| STRIDETO | Active and live | https://strideto.com/ | Public | External web verifier could not fetch the URL; owner/browser smoke test remains to record. |
+| RepoHealth | Active | https://hafiz-hamza-liaqat.github.io/repo-health/ | Internal SDC use only at present; not yet approved as a public launch | External web verifier could not fetch the URL; owner/browser smoke test and Pages visibility check remain to record. |
+
+**Important distinction for RepoHealth:** "used internally" describes the owner's current intended audience, not necessarily technical access control. GitHub's official documentation says GitHub Pages sites are publicly available by default; privately publishing a Pages site requires an eligible GitHub Enterprise Cloud organization setup. The RepoHealth repository was observed as public in this audit, so do not assume the supplied `github.io` URL is access-restricted. Confirm the Pages visibility setting and ensure no sensitive internal data is present. Official guidance: [Changing Pages visibility](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site) and [Creating a Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
+
+The two destinations could not be opened by the current web verifier. No uptime claim is independently confirmed by that failed fetch. The owner-reported state is retained as the planning source; record independent URL, HTTPS, page-load and key-workflow smoke results before publishing agency-site Visit links.
+
+RepoHealth remains in the longer-term intended free-public/AdSense group, but its current release audience is internal-only. Do not confuse future monetization intent with approval for public launch or AdSense approval.
