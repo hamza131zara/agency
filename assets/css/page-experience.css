@@ -78,3 +78,9 @@
 @media(max-width:900px){.sdc-responsive-preview-grid{grid-template-columns:1fr 1fr}.sdc-responsive-preview-desktop{grid-column:1/-1}.sdc-service-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sdc-managed-service-columns{grid-template-columns:1fr}.sdc-page-hero-content{width:calc(100% - 42px)}}
 @media(max-width:560px){.sdc-managed-page-hero{min-height:620px}.sdc-page-hero-content{width:calc(100% - 32px);padding:70px 0}.sdc-page-hero-content h1{font-size:clamp(38px,10vw,54px)}.sdc-page-hero-lead{font-size:13px;line-height:1.7}.sdc-page-hero-actions{width:100%;flex-direction:column}.sdc-page-hero-primary,.sdc-page-hero-secondary{width:min(100%,360px)}.sdc-responsive-previews,.sdc-service-directory,.sdc-managed-service-content,.sdc-managed-service-faq{width:calc(100% - 32px)}.sdc-responsive-preview-grid{grid-template-columns:1fr}.sdc-responsive-preview-desktop{grid-column:auto}.sdc-service-directory-heading{grid-template-columns:1fr;gap:13px}.sdc-service-directory-grid{grid-template-columns:1fr}.sdc-service-directory-card{min-height:160px;padding:19px}.sdc-service-cta-band{align-items:flex-start;flex-direction:column}.sdc-service-cta-band a{width:100%;text-align:center}.sdc-tech-carousel{padding-block:36px}.sdc-tech-card{width:120px;min-height:95px}}
 @media(prefers-reduced-motion:reduce){.sdc-page-hero-image,.sdc-page-hero-video,.sdc-tech-track{animation:none!important;transition:none!important}.sdc-tech-track{transform:none!important}}
+
+.sdc-page-breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:0 0 26px;color:rgba(255,255,255,.62);font:8px/1.4 "DM Mono",monospace;letter-spacing:.05em}
+.sdc-page-breadcrumb a{color:rgba(255,255,255,.8);text-decoration:none}
+.sdc-page-breadcrumb a:hover{color:#FBBC04;text-decoration:underline;text-underline-offset:3px}
+.sdc-page-breadcrumb [aria-current=page]{color:#FFFFFF}
+.sdc-managed-service-content[hidden],.sdc-managed-service-faq[hidden]{display:none!important}
