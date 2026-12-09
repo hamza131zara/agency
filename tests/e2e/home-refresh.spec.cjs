@@ -10,14 +10,14 @@ test.describe('SDC R6 homepage refresh', () => {
     await expect(page.locator('.sdc-topline-message')).not.toBeEmpty();
     await expect(page.locator('.sdc-home-hero h1')).toContainText('Build digital experiences');
     await expect(page.locator('#sh-carousel-stage [data-home-slide]')).toHaveCount(3);
+    await expect(page.locator('#sh-portfolio-grid .sh-project-card')).toHaveCount(5);
+    await expect(page.locator('#sh-portfolio-grid')).toContainText('STRIDETO');
+    await expect(page.locator('#sh-portfolio-grid')).toContainText('SiteIntel Pulse');
     await expect(page.locator('#sh-carousel-count')).toHaveText('01 / 03');
     await expect(page.getByRole('button', { name: 'Next slide' })).toBeVisible();
     await page.getByRole('button', { name: 'Next slide' }).click();
     await expect(page.locator('#sh-carousel-count')).toHaveText('02 / 03');
     await expect(page.locator('#sh-carousel-stage [data-home-slide].is-active h2')).toHaveText('AI that fits real workflows');
-    await expect(page.locator('#sh-portfolio-grid .sh-project-card')).toHaveCount(5);
-    await expect(page.locator('#sh-portfolio-grid')).toContainText('STRIDETO');
-    await expect(page.locator('#sh-portfolio-grid')).toContainText('SiteIntel Pulse');
     await expect(page.getByRole('button', { name: /Ask SDC/ })).toBeVisible();
   });
 
