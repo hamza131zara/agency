@@ -310,3 +310,10 @@
  .sdc-metric p{margin-top:3px;font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.sdc-campaign-fallback:before,.sdc-campaign-image,.sdc-campaign-video,.sdc-campaign-primary,.sdc-campaign-secondary,.sdc-campaign-dot{animation:none!important;transition:none!important}.sdc-campaign-fallback:before{transform:none}}
+
+
+/* Homepage navigation uses the same readable size and animated underline. */
+.sdc-home .site-header .primary-nav{gap:clamp(14px,1.45vw,24px);font-size:14px}
+.sdc-home .site-header .primary-nav>a:not(.nav-cta),.sdc-home .site-header .primary-nav .nav-services-overview-link{font-size:14px}
+@media(max-width:1120px){.sdc-home .site-header .primary-nav{gap:12px}.sdc-home .site-header .primary-nav>a:not(.nav-cta),.sdc-home .site-header .primary-nav .nav-services-overview-link{font-size:12px}}
+@media(max-width:760px){.sdc-home .site-header .primary-nav.is-open>a:not(.nav-cta),.sdc-home .site-header .primary-nav.is-open .nav-services-overview-link{font-size:14px}}
