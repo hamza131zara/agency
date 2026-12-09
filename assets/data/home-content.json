@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-12-09",
+  "contentNotice": "Public homepage content. Only publish media URLs that are publicly accessible and approved for use.",
+  "heroSlides": [
+    {
+      "id": "digital-engineering",
+      "eyebrow": "01 / DIGITAL PRODUCT ENGINEERING",
+      "caption": "Software, websites & mobile apps",
+      "description": "Business websites, e-commerce stores, marketplaces, SaaS platforms, dashboards and Android or iOS applications.",
+      "artPreset": "systems",
+      "media": { "type": "art", "url": "", "alt": "Abstract illustration of connected software and product disciplines." }
+    },
+    {
+      "id": "intelligent-systems",
+      "eyebrow": "02 / AI & INTELLIGENT SYSTEMS",
+      "caption": "AI that fits real workflows",
+      "description": "LLM and model development, AI chatbots, data annotation, agent workflows and practical automation with appropriate human oversight.",
+      "artPreset": "intelligence",
+      "media": { "type": "art", "url": "", "alt": "Abstract illustration of connected AI workflow nodes." }
+    },
+    {
+      "id": "commerce-and-growth",
+      "eyebrow": "03 / COMMERCE & DIGITAL GROWTH",
+      "caption": "Content, commerce & growth",
+      "description": "SEO, AEO, GEO, paid campaigns, e-commerce store operations, product research and ongoing virtual-assistant support.",
+      "artPreset": "commerce",
+      "media": { "type": "art", "url": "", "alt": "Abstract illustration of connected commerce and growth systems." }
+    }
+  ],
+  "portfolio": [
+    {
+      "id": "strideto",
+      "name": "STRIDETO",
+      "category": "Career & education platform",
+      "status": "Owner-reported public live",
+      "statusTone": "owner",
+      "summary": "A career and education opportunity platform connecting jobs, scholarships, admissions and career resources.",
+      "evidence": "Current workflow smoke testing and fresh current-brand interface captures remain pending.",
+      "href": "work/strideto.html"
+    },
+    {
+      "id": "regexlab",
+      "name": "RegexLab",
+      "category": "Developer tool",
+      "status": "Release track pending",
+      "statusTone": "pending",
+      "summary": "A browser-based regular-expression testing and learning tool for inspecting matches and iterating on patterns.",
+      "evidence": "A public browser-tool reference exists in the source records; the current release and monetization model remains an owner decision.",
+      "href": "work/regexlab.html"
+    },
+    {
+      "id": "jotjson",
+      "name": "JotJSON",
+      "category": "Developer tool",
+      "status": "Release track pending",
+      "statusTone": "pending",
+      "summary": "A local-first JSON toolkit and learning playground for working with structured data in the browser.",
+      "evidence": "A public browser-tool reference exists in the source records; the current release and monetization model remains an owner decision.",
+      "href": "work/jotjson.html"
+    },
+    {
+      "id": "siteintel-pulse",
+      "name": "SiteIntel Pulse",
+      "category": "Website intelligence",
+      "status": "In development",
+      "statusTone": "development",
+      "summary": "An evidence-driven website intelligence and growth-audit platform under development.",
+      "evidence": "The public static showcase is not the full interactive scanner. The complete scanner requires a separate Node.js host.",
+      "href": "work/siteintel-pulse.html"
+    },
+    {
+      "id": "free-ai-mixer",
+      "name": "Free AI Mixer",
+      "category": "AI creative workflow",
+      "status": "In development",
+      "statusTone": "development",
+      "summary": "A creative AI workflow concept for provider integrations, media-generation jobs and transparent workflow states.",
+      "evidence": "A hosted public application and working generation endpoint are not confirmed.",
+      "href": "work/free-ai-mixer.html"
+    }
+  ]
+}
