@@ -75,7 +75,7 @@ for source,parser in pages.items():
   target=target.resolve()
   if not target.exists(): errors.append(f"{Path(source).name}: broken local {kind} {raw}"); continue
   if url.fragment and target in pages and url.fragment not in pages[target].ids: errors.append(f"{Path(source).name}: missing fragment target {raw}")
-required=["index.html","services.html","work.html","about.html","approach.html","team.html","products.html","automation.html","contact.html","brief-builder.html","privacy.html","terms.html","disclaimer.html","404.html","services/software-engineering.html","services/ai-automation.html","services/blockchain-web3.html","services/creative-design.html","services/digital-growth.html","services/ecommerce-operations.html","products/strideto.html","products/regexlab.html","products/jotjson.html","products/siteintel-pulse.html","products/free-ai-mixer.html","contact.php","config.example.php",".htaccess","robots.txt","sitemap.xml","assets/css/styles.css","assets/css/r5-prototype.css","assets/css/home-refresh.css","assets/js/main.js","assets/js/r5-prototype.js","assets/js/home-refresh.js","assets/data/home-content.json","assets/js/sdc-chatbot.js","netlify/functions/sdc-chat.mjs","netlify/functions/knowledge.mjs","assets/favicon.webp","assets/brand/sdc-logo.webp",".github/workflows/quality.yml"]
+required=["index.html","services.html","work.html","about.html","approach.html","team.html","products.html","automation.html","contact.html","brief-builder.html","privacy.html","terms.html","disclaimer.html","404.html","services/software-engineering.html","services/ai-automation.html","services/blockchain-web3.html","services/creative-design.html","services/digital-growth.html","services/ecommerce-operations.html","services/website-development.html","services/mobile-app-development.html","services/ai-integration.html","services/ai-agent-development.html","services/llm-mcp-development.html","services/ui-ux-design.html","services/wordpress-development.html","services/shopify-development.html","services/woocommerce-development.html","services/graphic-design.html","services/data-annotation.html","services/content-services.html","services/digital-marketing.html","services/ads-management.html","services/marketplace-virtual-assistant.html","services/personal-brand-operations.html","products/strideto.html","products/regexlab.html","products/jotjson.html","products/siteintel-pulse.html","products/free-ai-mixer.html","contact.php","config.example.php",".htaccess","robots.txt","sitemap.xml","assets/css/styles.css","assets/css/r5-prototype.css","assets/css/home-refresh.css","assets/js/main.js","assets/js/r5-prototype.js","assets/js/home-refresh.js","assets/data/home-content.json","assets/data/page-experience.json","assets/css/page-experience.css","assets/js/page-experience.js","assets/js/sdc-chatbot.js","netlify/functions/sdc-chat.mjs","netlify/functions/knowledge.mjs","assets/favicon.webp","assets/brand/sdc-logo.webp",".github/workflows/quality.yml"]
 for rel in required:
  path=ROOT/rel
  if not path.is_file() or not path.stat().st_size: errors.append(f"required file missing or empty: {rel}")
@@ -158,6 +158,54 @@ try:
     errors.append(f"homepage portfolio item {item.get('id','unknown')}: local detail route does not exist ({href})")
 except Exception as exc:
  errors.append(f"homepage content JSON could not be validated: {exc}")
+# Validate the managed service and project page registry.
+page_content_path=ROOT/"assets/data/page-experience.json"
+try:
+ page_content=json.loads(page_content_path.read_text(encoding="utf-8"))
+ services=page_content.get("servicePages")
+ if not isinstance(services,list) or not services: errors.append("page-experience.json must contain servicePages")
+ else:
+  service_slugs=[item.get("slug") for item in services if isinstance(item,dict)]
+  if len(service_slugs) != len(services) or len(set(service_slugs)) != len(service_slugs):
+   errors.append("page-experience.json service slugs must be unique")
+  for item in services:
+   slug=item.get("slug","")
+   if not isinstance(slug,str) or not slug or not (ROOT/"services"/(slug+".html")).is_file():
+    errors.append(f"service page registry route is missing: services/{slug}.html")
+   for field in ("heroImageUrl","heroVideoUrl"):
+    url=item.get(field,"")
+    if url and (not isinstance(url,str) or not url.startswith("https://")):
+     errors.append(f"service page {slug}: {field} must use HTTPS")
+   if not isinstance(item.get("category"),str) or not item["category"].strip():
+    errors.append(f"service page {slug}: category is required for service filters")
+ projects=page_content.get("projects")
+ if not isinstance(projects,list) or not projects: errors.append("page-experience.json must contain projects")
+ else:
+  project_slugs=[item.get("slug") for item in projects if isinstance(item,dict)]
+  if len(project_slugs) != len(projects) or len(set(project_slugs)) != len(project_slugs):
+   errors.append("page-experience.json project slugs must be unique")
+  for item in projects:
+   slug=item.get("slug","")
+   if not isinstance(slug,str) or not (ROOT/"work"/(slug+".html")).is_file():
+    errors.append(f"project page registry route is missing: work/{slug}.html")
+   for field in ("heroImageUrl","heroVideoUrl"):
+    url=item.get(field,"")
+    if url and (not isinstance(url,str) or not url.startswith("https://")):
+     errors.append(f"project page {slug}: {field} must use HTTPS")
+   previews=item.get("responsivePreviews",{})
+   if not isinstance(previews,dict): errors.append(f"project page {slug}: responsivePreviews must be an object")
+   else:
+    for device,url in previews.items():
+     if device not in {"desktop","tablet","mobile"} or (url and (not isinstance(url,str) or not url.startswith("https://"))):
+      errors.append(f"project page {slug}: responsive preview {device} must use an approved HTTPS URL")
+   if not isinstance(item.get("technologies",[]),list):
+    errors.append(f"project page {slug}: technologies must be a list")
+ page_sitemap=(ROOT/"sitemap.xml").read_text(encoding="utf-8")
+ for slug in routes:
+  if f"/services/{slug}.html" not in page_sitemap:
+   errors.append(f"sitemap is missing service route services/{slug}.html")
+except Exception as exc:
+ errors.append(f"page-experience.json could not be validated: {exc}")
 if errors:
  print("Site validation FAILED:")
  for message in errors: print(" - "+message)
