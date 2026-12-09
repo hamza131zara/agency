@@ -96,7 +96,7 @@
     const primary = document.createElement("a");
     primary.className = "sdc-page-hero-primary";
     primary.href = kind === "project" ? "#project-details" : localHref(page.primaryHref || "../contact.html?service=" + encodeURIComponent(({ "Software & Web": "Software & website development", "AI & Data": "AI, LLM & intelligent automation", "Design & Content": "Graphic design & creative services", "Growth & Ads": "Digital marketing & growth", "E-commerce & VA": "E-commerce & marketplace operations", "Blockchain & Web3": "Blockchain & Web3" }[page.category] || page.title)));
-    primary.textContent = kind === "project" ? "Explore project details ↘" : "Discuss this service ↗";
+    primary.textContent = kind === "project" ? "Explore project details" : "Discuss this service";
     const secondary = document.createElement("a");
     secondary.className = "sdc-page-hero-secondary";
     secondary.href = kind === "project" ? "../contact.html" : "../brief-builder.html";
@@ -212,7 +212,7 @@
         const item = document.createElement("li");
         const link = document.createElement("a");
         link.href = target.slug + ".html";
-        link.textContent = target.title + " ↗";
+        link.textContent = target.title + "";
         item.appendChild(link);
         related.appendChild(item);
       });
@@ -265,7 +265,7 @@
       card.append(textNode("small", "", page.category.toUpperCase()));
       card.append(textNode("h3", "", page.title));
       card.append(textNode("p", "", page.lead || page.description));
-      card.append(textNode("span", "", "Explore service ↗"));
+      card.append(textNode("span", "", "Explore service"));
       grid.appendChild(card);
       return card;
     });
