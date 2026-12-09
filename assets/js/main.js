@@ -782,7 +782,7 @@ if (briefForm) {
     ]},
     { title: "E-COMMERCE & VIRTUAL ASSISTANCE", links: [
       ["Amazon, eBay, Walmart & Temu VA", "/services/marketplace-virtual-assistant.html"],
-      ["Shopify store operations", "/services/marketplace-virtual-assistant.html"],
+      ["Multi-channel store operations", "/services/ecommerce-operations.html"],
       ["Personal-brand sales management", "/services/personal-brand-operations.html"],
       ["All e-commerce operations", "/services/ecommerce-operations.html"]
     ]}
@@ -849,10 +849,10 @@ if (briefForm) {
     else open();
   });
   wrapper.addEventListener("mouseenter", () => {
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) open();
+    if (window.innerWidth > 850 && window.matchMedia("(hover: hover) and (pointer: fine)").matches) open();
   });
   wrapper.addEventListener("mouseleave", () => {
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !wrapper.contains(document.activeElement)) close();
+    if (window.innerWidth > 850 && window.matchMedia("(hover: hover) and (pointer: fine)").matches && !wrapper.contains(document.activeElement)) close();
   });
   wrapper.addEventListener("focusin", event => { if (event.target === toggle) open(); });
   wrapper.addEventListener("focusout", event => {
