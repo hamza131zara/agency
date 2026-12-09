@@ -95,7 +95,24 @@
     secondary.href = kind === "project" ? "../contact.html" : "../brief-builder.html";
     secondary.textContent = kind === "project" ? "Discuss a similar project" : "Build a project brief";
     actions.append(primary, secondary);
-    content.append(eyebrow, title, lead, actions);
+    const breadcrumb = document.createElement("nav");
+    breadcrumb.className = "sdc-page-breadcrumb";
+    breadcrumb.setAttribute("aria-label", "Breadcrumb");
+    const home = document.createElement("a");
+    home.href = "/";
+    home.textContent = "Home";
+    const dividerOne = document.createElement("span");
+    dividerOne.textContent = "/";
+    const parent = document.createElement("a");
+    parent.href = kind === "project" ? "/work.html" : "/services.html";
+    parent.textContent = kind === "project" ? "Work" : "Services";
+    const dividerTwo = document.createElement("span");
+    dividerTwo.textContent = "/";
+    const current = document.createElement("span");
+    current.setAttribute("aria-current", "page");
+    current.textContent = page.title || page.heading || "Overview";
+    breadcrumb.append(home, dividerOne, parent, dividerTwo, current);
+    content.append(breadcrumb, eyebrow, title, lead, actions);
     hero.append(scrim, content);
     return hero;
   };
@@ -163,7 +180,7 @@
   const renderServiceDirectory = data => {
     const host = document.querySelector("[data-service-directory]");
     if (!host || !Array.isArray(data.servicePages)) return;
-    const groups = ["All services", "Software & Web", "Software & Apps", "AI & Data", "Design & Content", "Growth & Ads", "E-commerce & VA"];
+    const visiblePages = data.servicePages.filter(page => page.visibleInDirectory !== false);\n    const groups = ["All services", "Software & Web", "Software & Apps", "AI & Data", "Design & Content", "Growth & Ads", "E-commerce & VA"];
     host.replaceChildren();
     const heading = document.createElement("div");
     heading.className = "sdc-service-directory-heading";
@@ -176,7 +193,7 @@
     filters.setAttribute("aria-label", "Filter services by category");
     const grid = document.createElement("div");
     grid.className = "sdc-service-directory-grid";
-    const cards = data.servicePages.map(page => {
+    const cards = visiblePages.map(page => {
       const card = document.createElement("a");
       card.className = "sdc-service-directory-card";
       card.href = "/services/" + page.slug + ".html";
@@ -197,7 +214,7 @@
       });
     };
     groups.forEach(group => {
-      const exists = group === "All services" || data.servicePages.some(page => page.category === group);
+      const exists = group === "All services" || visiblePages.some(page => page.category === group);
       if (!exists) return;
       const button = document.createElement("button");
       button.type = "button";
