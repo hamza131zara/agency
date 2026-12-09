@@ -39,7 +39,9 @@ jobs:
           python tests/test_launch_readiness.py
           python tests/test_discoverability.py
       - name: Check JavaScript syntax
-        run: node --check assets/js/main.js
+        run: |
+          node --check assets/js/main.js
+          node --check assets/js/home-refresh.js
       - name: Check chatbot JavaScript and Netlify function syntax
         run: |
           node --check assets/js/sdc-chatbot.js
