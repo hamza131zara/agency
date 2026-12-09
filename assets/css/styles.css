@@ -2230,7 +2230,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .sdc-chat-panel {
     top: max(7px, env(safe-area-inset-top));
     right: max(7px, env(safe-area-inset-right));
-    bottom: max(7px, env(safe-area-inset-bottom));
+    bottom: max(10px, env(safe-area-inset-bottom));
     left: max(7px, env(safe-area-inset-left));
     width: auto;
     height: auto;
