@@ -18,8 +18,9 @@ Integrate the selected R5 Editorial Systems direction into the public homepage w
 - [x] Keep the top announcement ticker independent from the hero campaign carousel. The ticker rotates service lines automatically and has no play/pause UI.
 - [x] Remove the literal backslash-n text accidentally inserted between the homepage stylesheet/script tags.
 - [x] Implement image-first campaign media. A supplied image/poster appears first; a muted inline video fades in only once it can play. The image remains visible if video loading/playback fails. Reduced-motion visitors do not receive autoplay.
-- [x] Add a local canvas connected-node sphere inspired by the owner's mesh-animation reference. Labels identify SDC capabilities only; no review logos, ratings, endorsements or invented trust signals are used.
+- [x] Add a local canvas connected-node sphere inspired by the supplied mesh-animation reference, using SDC service labels only.
 - [x] Respect reduced-motion settings and pause the mesh/timer while the tab is hidden.
+- [x] Preserve the existing interactive CSS 3D six-discipline service map below the campaign hero, including its links, keyboard/touch navigation and reduced-motion behavior.
 - [x] Preserve the sitewide SDC chatbot, contact form, multi-page navigation and the six service detail routes.
 - [x] Keep homepage campaign and portfolio content in `assets/data/home-content.json`, now schema version 2.
 - [x] Update the content guide, JSON validator, Content-Security-Policy media permission and Playwright regression tests.
