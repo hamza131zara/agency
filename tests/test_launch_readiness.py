@@ -63,9 +63,9 @@ def main():
     combined = report.stdout + report.stderr
     assert report.returncode == 0, combined
     assert "Launch readiness audit" in combined, combined
-    assert "Expected indexable routes: 26" in combined, combined
+    assert "Expected indexable routes: 42" in combined, combined
     assert "Production canonical origin: configured" in combined, combined
-    assert "Sitemap URLs: 26" in combined, combined
+    assert "Sitemap URLs: 42" in combined, combined
     assert "Approved canonical domain is missing" not in combined, combined
     assert "Canonical URL tags cannot be finalized" not in combined, combined
     assert "Privacy notice approval is outstanding" in combined, combined
