@@ -173,3 +173,19 @@ No repository README statement is treated as independent proof of current uptime
 | R2.10.5 | Prepare current product screenshots using safe demo data | Pending | Capture from verified product domains/staging; no real customer, candidate, credential or production-secret data. |
 
 Visual reference counts above are inventory cues only. They do not prove that the screenshots are up-to-date, complete, owned by SDC in every included element, or approved for public agency-site use.
+
+## Owner deployment status update — R2.11, 9 December 2026
+
+The owner reports STRIDETO is active and publicly live at `https://strideto.com/`. The owner reports RepoHealth is active at `https://hafiz-hamza-liaqat.github.io/repo-health/` but currently used only internally by SDC.
+
+| Step | Task | Status | Evidence / note |
+|---|---|---|---|
+| R2.11.1 | Record STRIDETO owner-reported public-live state and URL | Complete | Owner confirmation in chat, 9 Dec 2026; browser smoke still pending. |
+| R2.11.2 | Record RepoHealth owner-reported active/internal-use state and URL | Complete | Owner confirmation in chat, 9 Dec 2026; browser smoke and Pages visibility check still pending. |
+| R2.11.3 | Verify STRIDETO URL and representative public workflow | Pending | Web verifier could not fetch the supplied URL; use an owner/browser-session check. |
+| R2.11.4 | Verify RepoHealth URL, scan journey and deployment version | Pending | Web verifier could not fetch the supplied URL; use an owner/browser-session check. |
+| R2.11.5 | Confirm RepoHealth GitHub Pages visibility is consistent with intended internal-only use | Pending | GitHub Pages is public by default; privately published Pages requires eligible GitHub Enterprise Cloud configuration. Review Pages settings and published content. |
+| R2.11.6 | Add STRIDETO external Visit action to case study | Pending | Add only after HTTPS and key-workflow smoke result is recorded. |
+| R2.11.7 | Keep RepoHealth out of public-launch CTA until owner approves public launch | Complete | Future free-public/AdSense intent remains separate from current internal-only use. |
+
+The web verifier's inability to fetch a URL is not evidence that the product is down. Owner-reported activity is recorded separately from independent verification.
