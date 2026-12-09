@@ -214,7 +214,7 @@ test.describe('Phase I route and content checks', () => {
     await expect(page.locator('#service-finder-related a')).toHaveCount(2);
     await expect(page.locator('#service-finder-related a').nth(0)).toHaveAttribute('href','services/software-engineering.html');
     await expect(page.locator('#service-finder-related a').nth(1)).toHaveAttribute('href','services/ai-automation.html');
-    await page.getByRole('link',{name:/Build a project brief/i}).click();
+    await page.locator('#service-finder-brief').click();
     await expect(page).toHaveURL(/brief-builder\.html\?service=Blockchain%20%26%20Web3$/);
     await expect(page.locator('#brief-service')).toHaveValue('Blockchain & Web3');
   });
@@ -781,7 +781,7 @@ test.describe('Phase I route and content checks', () => {
     await mobilePage.locator('#service-atlas .atlas-software .atlas-node').tap();
     await mobilePage.waitForURL(url => url.pathname === '/services/software-engineering.html');
     expect(new URL(mobilePage.url()).pathname).toBe('/services/software-engineering.html');
-    await expect(mobilePage.locator('h1')).toContainText('Websites and platforms');
+    await expect(mobilePage.locator('h1')).toContainText('Build a digital product around how your business works.');
     await context.close();
   });
 
