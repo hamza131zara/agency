@@ -1,6 +1,6 @@
 # SDC Redesign R6 — Homepage Integration & Content Controls
 
-**Status:** Updated implementation on review branch; exact-head CI and owner visual review pending  
+**Status:** R6 homepage updates implemented; continued service and case-study work tracked in R7 on the same review branch  
 **Branch:** `feat/homepage-r6-carousel-services-content`  
 **Base:** `main` at `66fae28fce46a3d991b8546123a1a425d9d50b67`  
 **Opened:** 9 December 2026
