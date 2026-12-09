@@ -63,3 +63,13 @@ R3 may propose the shared visual system while these evidence tasks are pending, 
 - [ ] Project cards clearly separate ownership, release audience and public availability.
 - [ ] Case-study imagery and brand asset use has approval.
 - [ ] Owner signs off before moving the accepted design to R6 and implementation planning.
+
+## R3 / R4 planning checkpoint — 9 December 2026
+
+The R3 design-system draft is prepared. R4 information architecture planning has also started in parallel because the existing route tree and R2 case-study content model provide sufficient evidence to propose the page hierarchy. This does not mark R3 accepted, R2 complete or authorize implementation.
+
+R4 documents:
+- `docs/REDESIGN_INFORMATION_ARCHITECTURE_SPEC.md`
+- `docs/REDESIGN_PHASE_4_TASK_LOG.md`
+
+R3 typography and token approvals remain pending. R4 route and Product catalogue acceptance remains pending.
