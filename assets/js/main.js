@@ -831,7 +831,6 @@ if (briefForm) {
   });
   menu.append(menuTop, grid);
   serviceLink.classList.add("nav-services-overview-link");
-  serviceLink.setAttribute("aria-label", "Services overview");
   serviceLink.replaceWith(wrapper);
   wrapper.append(serviceLink, toggle, menu);
 
