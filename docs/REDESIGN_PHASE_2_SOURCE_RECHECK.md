@@ -319,3 +319,11 @@ The owner supplied these current operational details:
 The two destinations could not be opened by the current web verifier. No uptime claim is independently confirmed by that failed fetch. The owner-reported state is retained as the planning source; record independent URL, HTTPS, page-load and key-workflow smoke results before publishing agency-site Visit links.
 
 RepoHealth remains in the longer-term intended free-public/AdSense group, but its current release audience is internal-only. Do not confuse future monetization intent with approval for public launch or AdSense approval.
+
+## 14. Case-study asset inspection decisions — 9 December 2026
+
+### STRIDETO
+Three inspected responsive captures and two additional visible mobile captures still show the old EduRozgaar identity; the desktop home screenshot shows a loading placeholder. A resume-builder mobile capture also shows a horizontally overflowing tab row. These existing screenshots are rejected as current STRIDETO portfolio visuals. Capture fresh screenshots from the current live Strideto website using the current brand and synthetic data.
+
+### RepoHealth
+The README-linked assets `docs/screenshots/homepage.png`, `report-overview.png` and `report-findings.png` were retrieved and visually inspected. They provide clear views of the scanner entry, assessment overview and category findings. Retain them as internal case-study review references only pending confirmation of currentness, owner approval and redaction. The report screenshot contains a specific repository-analysis snapshot and score; do not market the numeric score as a universal or current result.
