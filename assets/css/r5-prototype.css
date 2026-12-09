@@ -145,7 +145,7 @@ body.r5-prototype .r5-dark-section :focus-visible,body.r5-prototype .r5-footer :
 .r5-contact .r5-eyebrow{color:#45402D}
 .r5-contact .r5-eyebrow>span:first-child:not(.r5-eyebrow-line){color:#4B432B}
 .r5-contact h2{max-width:700px;margin:0;font:800 clamp(41px,5vw,66px)/.99 var(--r5-heading);letter-spacing:-.06em}
-.r5-contact h2 em{color:var(--r5-red-text)}
+.r5-contact h2 em{color:var(--r5-ink)}
 .r5-contact-inner>div:first-child>p:last-child{max-width:470px;margin:21px 0 0;color:#514B39;font-size:13px;line-height:1.8}
 .r5-contact-actions{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .r5-footer{padding:52px 0 24px;color:var(--r5-paper);background:var(--r5-ink)}
