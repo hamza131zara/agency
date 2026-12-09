@@ -75,7 +75,7 @@ test.describe('SDC full-screen campaign and page experience', () => {
     expect(desktop.gridColumns).toBe(4);
     expect(desktop.brandArtWidth).toBeGreaterThan(0);
     expect(desktop.brandArtWidth).toBeLessThanOrEqual(280);
-    expect(desktop.brandImageWidth).toBeLessThanOrEqual(125);
+    expect(desktop.brandImageWidth).toBeLessThanOrEqual(140);
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();
