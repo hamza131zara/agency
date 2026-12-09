@@ -99,12 +99,12 @@
     breadcrumb.className = "sdc-page-breadcrumb";
     breadcrumb.setAttribute("aria-label", "Breadcrumb");
     const home = document.createElement("a");
-    home.href = "/";
+    home.href = "../index.html";
     home.textContent = "Home";
     const dividerOne = document.createElement("span");
     dividerOne.textContent = "/";
     const parent = document.createElement("a");
-    parent.href = kind === "project" ? "/work.html" : "/services.html";
+    parent.href = kind === "project" ? "../work.html" : "../services.html";
     parent.textContent = kind === "project" ? "Work" : "Services";
     const dividerTwo = document.createElement("span");
     dividerTwo.textContent = "/";
@@ -298,7 +298,7 @@
           const hero = buildPageHero("service", page);
           hero.classList.add("sdc-service-index-hero");
           main.prepend(hero);
-          main.querySelector(".subpage-hero")?.setAttribute("hidden", "");
+          main.querySelector(".subpage-hero")?.remove();
         }
         renderServiceDirectory(data);
         return;
@@ -311,7 +311,8 @@
       main.prepend(buildPageHero(kind, page));
       if (kind === "service") renderManagedServiceContent(main, page);
       const oldHero = main.querySelector(".service-detail-hero, .subpage-hero");
-      if (oldHero) oldHero.hidden = true;
+      if (oldHero) oldHero.remove();
+      main.querySelector("h1.sdc-page-static-title")?.remove();
 
       if (kind === "project") {
         const previews = buildResponsivePreviews(page);
