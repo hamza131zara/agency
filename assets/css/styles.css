@@ -2256,3 +2256,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .sdc-chat-typing>span { animation: none !important; transition: none !important; }
   .sdc-chat-trigger:hover, .sdc-chat-starter:hover, .sdc-chat-send:hover { transform: none !important; }
 }
+
+/* Sitewide announcement carousel; homepage-specific styles live in home-refresh.css. */
+.sdc-topline{position:relative;z-index:81;min-height:34px;padding:7px clamp(16px,4vw,58px);display:flex;align-items:center;background:#171B22;color:#FCFAF6;font:9px/1.4 "DM Mono",monospace;letter-spacing:.06em}
+.sdc-topline-inner{width:min(100%,1400px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.sdc-topline-mark{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;color:#FBBC04}
+.sdc-topline-mark:before{content:"";width:7px;height:7px;flex:0 0 7px;background:#34A853;border-radius:50%;box-shadow:0 0 0 4px #34A85320}
+.sdc-topline-message{min-width:0;flex:1;text-align:right;color:#E8E7E2}
+.sdc-topline-control{flex:0 0 auto;padding:2px 0 2px 10px;border:0;border-left:1px solid #48505B;background:transparent;color:#FBBC04;font:inherit;font-size:8px;cursor:pointer}
+.sdc-topline-control:focus-visible{outline:2px solid #FBBC04;outline-offset:3px}
+@media(max-width:520px){.sdc-topline{padding:7px 12px;font-size:7px}.sdc-topline-inner{gap:8px}.sdc-topline-mark{font-size:6px;letter-spacing:.02em}.sdc-topline-message{font-size:6px;line-height:1.35}.sdc-topline-control{font-size:6px;padding-left:7px}}
