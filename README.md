@@ -151,3 +151,7 @@ The public website must distinguish ownership, availability and release readines
 The agency website is the SDC portfolio and case-study hub. SDC-owned tools are deployed separately on their own product domains and hosting arrangements; the agency website does not host or proxy those applications by default. Each case study presents approved screenshots, project purpose, capabilities, technology stack, status and constraints. A **Visit live product** link is added only after the product's external domain and public workflow are verified.
 
 See `docs/REDESIGN_PORTFOLIO_CASE_STUDY_SPEC.md` for the case-study content model, screenshot and rights records, stack evidence rules, external-link gates and independent deployment register. Product operations, login, data, APIs, hosting and advertising remain on their individual product sites.
+
+## Current SDC product status — 9 December 2026
+
+The owner reports STRIDETO is active and publicly live at https://strideto.com/. RepoHealth is active at https://hafiz-hamza-liaqat.github.io/repo-health/ but is currently intended for internal SDC use only. RepoHealth's future free-public/AdSense direction is not a public-launch approval; GitHub Pages visibility must be checked separately because Pages sites are public by default unless eligible private publishing is configured. See the R2 source recheck and portfolio case-study specification for details.
