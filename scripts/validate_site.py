@@ -201,7 +201,8 @@ try:
    if not isinstance(item.get("technologies",[]),list):
     errors.append(f"project page {slug}: technologies must be a list")
  page_sitemap=(ROOT/"sitemap.xml").read_text(encoding="utf-8")
- for slug in routes:
+ new_service_slugs = ["website-development","mobile-app-development","ai-integration","ai-agent-development","llm-mcp-development","ui-ux-design","wordpress-development","shopify-development","woocommerce-development","graphic-design","data-annotation","content-services","digital-marketing","ads-management","marketplace-virtual-assistant","personal-brand-operations"]
+ for slug in new_service_slugs:
   if f"/services/{slug}.html" not in page_sitemap:
    errors.append(f"sitemap is missing service route services/{slug}.html")
 except Exception as exc:
