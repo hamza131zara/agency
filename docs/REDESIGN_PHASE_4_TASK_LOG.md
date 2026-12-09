@@ -61,3 +61,9 @@ R2 remains open for current product smoke tests, current screenshots, asset appr
 | R4.0.13 | Record current illustrative preview disclaimer | Complete | Work page states its mockups are illustrative, not production screenshots |
 | R4.0.14 | Identify owner/status language needing reconciliation | Complete | STRIDETO current Work detail still says owner relationship/contribution unverified despite later owner confirmation; RegexLab/JotJSON public demo labels need business-model confirmation |
 | R4.0.15 | Change any app markup, route, card status or CTA | Not started / out of scope | R4 is planning only; no application files changed |
+
+## R4 → R5 handoff — 9 December 2026
+
+PR #61 merged the approved R3/R4 specifications and the initial R2 evidence package. R5 opened on a dedicated branch with `REDESIGN_VISUAL_CONCEPT_BRIEF.md` and `REDESIGN_PHASE_5_TASK_LOG.md`.
+
+R4 remains a proposed information architecture pending owner acceptance of the route map/release taxonomy; the merge of its documentation records is not a claim that new routes or navigation have been implemented. The R5 visual concept brief uses the current Work/Products markup as a baseline and calls for concept selection before any prototype build.

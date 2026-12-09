@@ -181,3 +181,12 @@ R3 is design/documentation only. The font decision (Arial Bold/Inter target vs c
 - `docs/REDESIGN_PHASE_4_TASK_LOG.md` — R4 execution steps and owner acceptance checklist.
 
 R4 is a proposed IA only. Existing route and product pages remain unchanged until the route map and release taxonomy are accepted.
+
+## R5 visual concepts and prototype
+
+- `docs/REDESIGN_VISUAL_CONCEPT_BRIEF.md` — three distinct design explorations and the selected-prototype brief.
+- `docs/REDESIGN_PHASE_5_TASK_LOG.md` — R5 steps, gates, dependencies and acceptance criteria.
+- `docs/REDESIGN_R5_CONCEPT_02_PROTOTYPE_SPEC.md` — selected Concept 02 implementation, interaction, evidence and review specification.
+- `r5-prototype.html` — isolated, noindex Concept 02 homepage review page; open it from the local preview server at `/r5-prototype.html`.
+
+The owner selected Concept 02 — Editorial Systems, mapped to the canonical brief's Editorial Engineering Studio direction. The interactive review prototype is implemented on a dedicated feature branch. It remains outside the sitemap and production navigation; owner typography, visual, manual accessibility and R6 acceptance gates are still open.

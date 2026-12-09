@@ -519,3 +519,15 @@ The proposed information architecture separates:
 - Automation — custom workflows, integrations and approved automation offerings.
 
 The specification maps the five existing Work and Product detail routes, proposes seven additional Work case-study routes and defines status-dependent CTAs. It does not create or change routes. Owner approval of route slugs and Product release taxonomy remains required before implementation. R2 live evidence and access-control tasks remain open; R3 typography/design-system acceptance is also pending.
+
+## 21. R5 — Visual Concepts & Prototype opened — 9 December 2026
+
+PR #61 was merged to main as `84e882422808ca677f6800dba1f770849fc025a4`, after all three exact-head CI jobs passed. The merge is documentation-only; production deployment is not implied.
+
+R5 has opened on branch `docs/redesign-r5-visual-concepts` with:
+- `docs/REDESIGN_VISUAL_CONCEPT_BRIEF.md`
+- `docs/REDESIGN_PHASE_5_TASK_LOG.md`
+
+The brief defines three distinct concepts: Editorial Engineering Studio, Spatial Digital Studio and Product & Portfolio Atlas. The owner must select/revise a visual result before any interactive prototype is built. The prototype will focus on the homepage and preserve the multi-page architecture, exact SDC artwork, accessible states and current product release boundaries.
+
+The actual visual image explorations and selected interactive prototype are not yet complete in this environment. The concept-selection step must run in Product Design Work mode so visual alternatives can be generated and selected before implementation. No app code, CSS, routes, assets or production configuration have been modified by opening R5.

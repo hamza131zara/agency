@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 APPROVALS = ROOT / "docs" / "LAUNCH_APPROVALS.json"
-NO_INDEX = {"privacy.html", "terms.html", "disclaimer.html", "404.html"}
+NO_INDEX = {"privacy.html", "terms.html", "disclaimer.html", "404.html", "r5-prototype.html"}
 EXPECTED_INDEXABLE_ROUTES = 26
 
 
@@ -195,7 +195,7 @@ def main():
         parser = PageMetadataParser()
         parser.feed(path.read_text(encoding="utf-8"))
         if not any("noindex" in value for value in parser.robots_values):
-            failures.append(f"{relative}: legal draft/404 route must remain noindex.")
+            failures.append(f"{relative}: excluded review/legal route must remain noindex.")
 
     print("Agency discoverability audit")
     print(f"Indexable routes checked: {len(indexable)}")
