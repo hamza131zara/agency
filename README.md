@@ -191,13 +191,18 @@ R4 is a proposed IA only. Existing route and product pages remain unchanged unti
 
 The owner selected Concept 02 — Editorial Systems, mapped to the canonical brief's Editorial Engineering Studio direction. The interactive review prototype is implemented on a dedicated feature branch. It remains outside the sitemap and production navigation; owner typography, visual, manual accessibility and R6 acceptance gates are still open.
 
-## Homepage refresh and content editing
+## Homepage, services and case-study content
 
-The R6 homepage refresh branch integrates the selected R5 Editorial Systems direction with a full-viewport campaign hero, image-first video handling, a native animated SDC mesh, a separate text ticker above the navbar, expanded six-division service coverage and the About quick-answer section. The original SDC AI Assistant loader and contact inquiry form remain part of the public site.
+The current R6/R7 review branch adds a Naffeez-style full-viewport campaign hero, a gapless animated portfolio metrics band, a rotating announcement ticker, a responsive SDC Services mega-menu, a filterable service sub-category directory and managed service/case-study banners.
 
-- `assets/data/home-content.json` — campaign headings, subheadings, CTA labels/destinations, fallback images, optional video URLs and homepage portfolio content.
-- `docs/HOMEPAGE_CONTENT_ADMIN_WORKFLOW.md` — owner editing process, safe public media URL types, evidence rules and the distinction between repository-managed content and a future in-site CMS.
-- `docs/REDESIGN_PHASE_6_TASK_LOG.md` — R6 homepage integration scope, implementation and remaining acceptance gates.
-- `tests/e2e/home-refresh.spec.cjs` — full-screen campaign, dots, image-first video handoff, native mesh, independent announcement ticker, About FAQ, chatbot-presence and responsive regression checks.
+- `assets/data/home-content.json` — homepage campaign text, CTAs, campaign fallback images/video URLs and selected-work records.
+- `assets/data/page-experience.json` — 16 visible service sub-page records, six legacy service-page aliases, five project records, hero media fields, responsive preview slots and evidence-backed technology lists.
+- `assets/js/home-refresh.js` — homepage campaigns, image-first video handoff and count-up metrics.
+- `assets/js/page-experience.js` — service filtering, managed page banners, responsive project previews and technology marquees.
+- `assets/css/page-experience.css` — shared service/case-study layouts and technology marquees.
+- `docs/HOMEPAGE_CONTENT_ADMIN_WORKFLOW.md` — content fields, media rules, repo-admin workflow and CMS boundary.
+- `docs/REDESIGN_PHASE_7_TASK_LOG.md` — service architecture, menu, route and case-study page work.
 
-The current content-management method is authenticated GitHub repository editing and pull-request review. It is not an in-site admin dashboard. The existing lead operator console is sandbox-only and is not reused for public content editing.
+The SDC chatbot and existing inquiry form remain enabled. The 16 service detail pages use factual service copy and their own category, deliverables, related services and FAQs. The five Work detail pages use the project registry for banner copy, optional responsive screenshot URLs and documented technology entries.
+
+The current content method remains authenticated GitHub repository editing and pull-request review. It is not an in-site visual CMS or direct file-upload dashboard. Real campaign images/videos and current desktop/tablet/mobile product captures still need owner-approved public HTTPS URLs. STRIDETO's technology stack is not asserted until verified.
