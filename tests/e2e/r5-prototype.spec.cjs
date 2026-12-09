@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test');
+const AxeBuilder = require('@axe-core/playwright').default;
 
 test.describe('SDC Concept 02 homepage prototype', () => {
   test('renders the editorial homepage structure and approved brand assets', async ({ page }) => {
@@ -86,3 +87,35 @@ test.describe('SDC Concept 02 homepage prototype', () => {
     }
   });
 });
+
+  test('prototype and project quick view pass automated WCAG 2.1 AA checks', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto('/r5-prototype.html');
+    await page.evaluate(() => document.fonts.ready);
+    await page.addStyleTag({
+      content: '.r5-motion-ready [data-reveal] { opacity: 1 !important; transform: none !important; } *, *::before, *::after { animation: none !important; transition: none !important; }'
+    });
+
+    const inspectAccessibility = async label => {
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze();
+      const materialViolations = results.violations.filter(item =>
+        item.impact === 'critical' || item.impact === 'serious'
+      );
+      expect(
+        materialViolations.map(item => ({
+          id: item.id,
+          impact: item.impact,
+          description: item.help,
+          nodes: item.nodes.map(node => ({ target: node.target, summary: node.failureSummary }))
+        })),
+        'WCAG 2.1 AA violations in ' + label
+      ).toEqual([]);
+    };
+
+    await inspectAccessibility('homepage');
+    await page.getByRole('button', { name: 'Quick view: STRIDETO' }).click();
+    await expect(page.getByRole('dialog', { name: 'STRIDETO' })).toBeVisible();
+    await inspectAccessibility('project quick-view dialog');
+  });
