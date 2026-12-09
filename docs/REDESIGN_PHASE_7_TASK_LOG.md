@@ -54,3 +54,9 @@ Only direct public HTTPS media URLs are accepted. Each video requires an image f
 - [ ] Decide whether to scope a production in-site CMS/media uploader as a separate phase.
 
 R7 is not merged or production deployed. Production domain/DNS, backend credentials, payment settings and hosting configuration remain unchanged.
+
+## Follow-up corrections (9 December 2026)
+
+- The homepage portfolio counter now reflects the five project records actually rendered in the public Work grid; it no longer advertises an unsupported total of twelve.
+- The launch-readiness regression test now expects the 42 indexable routes and sitemap entries produced by the 16 service detail pages and existing public routes.
+- These are validation/content consistency fixes only. They do not change production deployment or imply that campaign media has been supplied.
