@@ -895,9 +895,8 @@ if (briefForm) {
       if (!/[↗↘↑→←↓]/u.test(node.nodeValue || "")) return;
       node.nodeValue = node.nodeValue.replace(/[↗↘↑→←↓]/gu, "");
       const parent = node.parentElement;
-      if (parent && parent.getAttribute("aria-hidden") === "true" && !parent.textContent.trim() && !parent.children.length) parent.remove();
+      if (parent && !parent.textContent.trim() && !parent.children.length && /^(SPAN|B|I|EM|STRONG)$/.test(parent.tagName)) parent.remove();
       else if (parent?.matches(".contact-note-mark") && !parent.textContent.trim()) parent.remove();
-      else if (parent?.matches(".approach-list article > b") && !parent.textContent.trim()) parent.remove();
       return;
     }
     if (node.nodeType !== Node.ELEMENT_NODE || node.closest?.(excludedFaq)) return;
