@@ -180,7 +180,8 @@
   const renderServiceDirectory = data => {
     const host = document.querySelector("[data-service-directory]");
     if (!host || !Array.isArray(data.servicePages)) return;
-    const visiblePages = data.servicePages.filter(page => page.visibleInDirectory !== false);\n    const groups = ["All services", "Software & Web", "Software & Apps", "AI & Data", "Design & Content", "Growth & Ads", "E-commerce & VA"];
+    const visiblePages = data.servicePages.filter(page => page.visibleInDirectory !== false);
+    const groups = ["All services", "Software & Web", "Software & Apps", "AI & Data", "Design & Content", "Growth & Ads", "E-commerce & VA"];
     host.replaceChildren();
     const heading = document.createElement("div");
     heading.className = "sdc-service-directory-heading";
