@@ -470,3 +470,15 @@ RepoHealth's public GitHub Pages URL is an important access-control distinction:
 The current web verifier could not fetch either supplied destination during this check. That is a verification limitation, not evidence that either site is down. Treat the owner-reported states as the current planning input and complete an owner/browser-session smoke test before publishing external Visit links.
 
 Do not change the intended monetization classification of RepoHealth: its longer-term intended model remains free public use with AdSense approval/monetization pursued, but the current operating audience remains internal-only until the owner explicitly approves a public launch. AdSense approval remains unconfirmed.
+
+## 17. First two product case-study drafts — 9 December 2026
+
+The first case-study content drafts have been created:
+- `docs/REDESIGN_CASE_STUDY_STRIDETO.md`
+- `docs/REDESIGN_CASE_STUDY_REPOHEALTH.md`
+
+STRIDETO is treated as owner-reported active/public-live and is the first candidate for an external product link after an HTTPS and workflow smoke test. Existing repository screenshots were rejected because the inspected captures use the previous EduRozgaar brand and/or show a loading placeholder. Fresh current-brand screenshots are required.
+
+RepoHealth is treated as owner-reported active/internal-use. No public product CTA is approved. Its README-linked screenshots are retained as internal review references; final publication needs currentness, owner and redaction approval. The supplied GitHub Pages URL must not be described as technically private without checking Pages visibility and published content. See the dedicated RepoHealth case-study draft.
+
+The two case-study documents are content drafts, not implemented agency routes. Implementation remains gated by R2 content acceptance and R6 design acceptance.
