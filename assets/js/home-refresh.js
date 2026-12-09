@@ -77,6 +77,7 @@
     videoErrorHandler = null;
     video.pause();
     video.classList.remove("is-ready");
+    image?.classList.remove("is-video-replaced");
     video.removeAttribute("src");
     video.load();
   }
@@ -86,7 +87,7 @@
     clearCampaignVideo();
     const posterUrl = safeMediaUrl(media?.imageUrl || media?.posterUrl || "");
     const videoUrl = safeMediaUrl(media?.videoUrl || "");
-    image.classList.remove("is-ready");
+    image.classList.remove("is-ready", "is-video-replaced");
     image.removeAttribute("src");
     image.alt = "";
     image.hidden = !posterUrl;
