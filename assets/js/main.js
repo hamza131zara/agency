@@ -809,7 +809,7 @@ if (briefForm) {
   label.textContent = "SDC / SERVICES";
   const allServices = document.createElement("a");
   allServices.href = "/services.html";
-  allServices.textContent = "View all services ↗";
+  allServices.textContent = "View all services";
   menuTop.append(label, allServices);
 
   const grid = document.createElement("div");
@@ -882,4 +882,33 @@ if (briefForm) {
     link.textContent = "Disclaimer";
     footerLinks.appendChild(link);
   }
+})();
+
+
+/* Remove decorative directional glyphs from visible site copy, without touching FAQs. */
+(() => {
+  const excludedFaq = ".faq-list, .faq-section, [data-faq-section]";
+  const strip = node => {
+    if (!node) return;
+    if (node.nodeType === Node.TEXT_NODE) {
+      if (node.parentElement?.closest(excludedFaq)) return;
+      if (!/[↗↘]/u.test(node.nodeValue || "")) return;
+      node.nodeValue = node.nodeValue.replace(/[↗↘]/gu, "");
+      const parent = node.parentElement;
+      if (parent && parent.getAttribute("aria-hidden") === "true" && !parent.textContent.trim() && !parent.children.length) parent.remove();
+      else if (parent?.matches(".contact-note-mark") && !parent.textContent.trim()) parent.remove();
+      else if (parent?.matches(".approach-list article > b") && !parent.textContent.trim()) parent.remove();
+      return;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE || node.closest?.(excludedFaq)) return;
+    for (const child of Array.from(node.childNodes)) strip(child);
+  };
+  strip(document.body);
+  const observer = new MutationObserver(records => {
+    for (const record of records) {
+      if (record.type === "characterData") strip(record.target);
+      for (const added of record.addedNodes) strip(added);
+    }
+  });
+  observer.observe(document.body, { childList: true, characterData: true, subtree: true });
 })();
