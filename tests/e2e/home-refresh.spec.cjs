@@ -161,6 +161,9 @@ test.describe('SDC full-screen campaign and page experience', () => {
     await page.goto('/work/strideto.html');
     await expect(page.locator('.sdc-managed-page-hero')).toBeVisible();
     await expect(page.locator('.sdc-tech-carousel')).toHaveCount(0);
+    await page.goto('/work/free-ai-mixer.html');
+    await expect(page.locator('.sdc-managed-page-hero')).toBeVisible();
+    await expect(page.locator('.sdc-tech-carousel')).toHaveCount(0);
   });
 
 });
