@@ -215,3 +215,17 @@ The web verifier's inability to fetch a URL is not evidence that the product is 
 ### Additional STRIDETO attribution finding
 
 The dedicated `AUTHORS.md`, `NOTICE.md` and `LICENSE` name the co-founder as Daniyal Abbas Shah, while both inspected nested client/server package manifests set `author` to "Syed Daniyal Abbas". Record as a public-credit reconciliation item; do not rewrite the product repository or infer which string is legally/officially preferred. Owner confirmation is required before the final case study is published.
+
+## Independent deployment register — R2.13, 9 December 2026
+
+| Step | Task | Status | Evidence / note |
+|---|---|---|---|
+| R2.13.1 | Create 12-product independent deployment/release register | Complete | `REDESIGN_PRODUCT_DEPLOYMENT_REGISTER.md` |
+| R2.13.2 | Record STRIDETO owner-reported public URL and last known CI evidence | Complete | Owner URL and CI run #147 success on 17 Sep 2026; current live smoke remains pending |
+| R2.13.3 | Record RepoHealth current use, URL and Pages CI deployment | Complete | Owner internal-use statement; run #6 passed Deploy to GitHub Pages on 21 Oct 2026 |
+| R2.13.4 | Compare RepoHealth internal-use intent with actual publication/access model | Complete — owner decision pending | Public repository, Pages auto-deploy and zero-auth app; GitHub documents public-by-default Pages; no Pages setting was changed |
+| R2.13.5 | Inventory current STRIDETO brand asset candidates | Complete | Branding README, logo variants and 1200×630 OG image inspected; image is a cover/brand asset, not a product UI screenshot |
+| R2.13.6 | Verify live URL/page/workflow in a real browser session | Pending | Web verifier could not fetch either URL; connected browser extension was unavailable |
+| R2.13.7 | Record host/provider, current deployed SHA/version and operational controls for remaining products | Pending | Owner-supplied domains/hosting details not yet recorded |
+| R2.13.8 | Obtain owner decision on RepoHealth public access vs technical internal restriction | Pending | Internal usage and anonymous access are separate; owner approval needed before any settings change |
+| R2.13.9 | Approve/reject Strideto brand-cover asset for agency case study | Pending | Brand source located; no asset copied or published |
