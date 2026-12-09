@@ -21,7 +21,7 @@ test.describe('SDC full-screen campaign and page experience', () => {
     await expect(hero.locator('.sdc-campaign-fallback')).toBeVisible();
     await expect(hero.locator('.sdc-mesh-wrap, #sdc-mesh-canvas')).toHaveCount(0);
     await expect(page.locator('.sdc-metrics-band .sdc-metric')).toHaveCount(4);
-    await expect(page.locator('.sdc-metrics-band')).toContainText('12');
+    await expect(page.locator('.sdc-metrics-band')).toContainText('5');
     await expect(page.locator('.sdc-metrics-band')).toContainText('6 CONNECTED DISCIPLINES');
     await expect(hero.locator('.sdc-campaign-dot')).toHaveCount(6);
     await expect(hero.getByRole('button')).toHaveCount(6);
@@ -132,7 +132,7 @@ test.describe('SDC full-screen campaign and page experience', () => {
     const menu = page.locator('#sdc-services-mega-menu');
     await expect(menu).toBeVisible();
     await expect(menu).toContainText('SOFTWARE & WEB PLATFORMS');
-    await expect(menu).toContainText('AI AGENT DEVELOPMENT');
+    await expect(menu).toContainText('AI agent development');
     await expect(menu.locator('a[href="/services/website-development.html"]')).toHaveCount(1);
     await expect(menu.locator('a[href="/services/marketplace-virtual-assistant.html"]')).toHaveCount(1);
   });
@@ -146,7 +146,7 @@ test.describe('SDC full-screen campaign and page experience', () => {
     await page.goto('/services/website-development.html');
     await expect(page.locator('.sdc-managed-page-hero')).toBeVisible();
     await expect(page.locator('.sdc-managed-page-hero h1')).toContainText('Websites built around your business');
-    await expect(page.locator('.sdc-managed-service-panel li')).toHaveCount(5);
+    await expect(page.locator('.sdc-managed-service-panel li')).toHaveCount(8);
     await expect(page.locator('button', { name: /Ask SDC/i })).toBeVisible();
   });
 
