@@ -181,3 +181,10 @@ R3 is design/documentation only. The font decision (Arial Bold/Inter target vs c
 - `docs/REDESIGN_PHASE_4_TASK_LOG.md` — R4 execution steps and owner acceptance checklist.
 
 R4 is a proposed IA only. Existing route and product pages remain unchanged until the route map and release taxonomy are accepted.
+
+## R5 visual concepts and prototype
+
+- `docs/REDESIGN_VISUAL_CONCEPT_BRIEF.md` — three distinct design explorations and the selected-prototype brief.
+- `docs/REDESIGN_PHASE_5_TASK_LOG.md` — R5 steps, gates, dependencies and acceptance criteria.
+
+R5 is open. The three visual explorations and one selected interactive prototype are not yet generated or implemented. No application code, route, stylesheet or asset has been changed by this planning increment.
