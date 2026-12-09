@@ -216,3 +216,11 @@ Before reclassifying RepoHealth as Public Free:
 - Owner-supplied Pages URL: https://hafiz-hamza-liaqat.github.io/repo-health/
 
 **Current editorial decision:** Keep RepoHealth classified as an active internal SDC tool. Use the case-study content internally for portfolio planning; no public product link or public-free launch label until the owner approves and the access/deployment checks are completed.
+
+## 9. Deployment and access-control evidence — 9 December 2026
+
+The repository's `.github/workflows/main.yml` configures a GitHub Pages deployment from `main` after the quality-check job succeeds. The latest observed main run #6 (21 October 2026, commit `0a7b473eb6d1c140d5826d71c5d19628f6724fee`) passed both the full quality job and the Deploy to GitHub Pages job.
+
+The owner reports the tool is currently used internally by SDC. That does not mean the current site is technically restricted: the source repository is public, the Pages workflow publishes the static build, and the README describes a zero-auth client-side scanner for public GitHub repositories. GitHub says Pages sites are public by default unless eligible private Pages access controls are configured; private publishing requires GitHub Enterprise Cloud for the applicable organization-owned site. Refer to the official [Pages creation/access documentation](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/creating-a-github-pages-site) and [Pages visibility guide](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site).
+
+**Owner decision required:** confirm that anonymous public availability is acceptable despite the current internal-use intent, or select an access-controlled hosting approach. Also review the built static `dist` and repository for internal endpoints, private reports, customer data, credentials and secrets. No GitHub repository, Pages or workflow settings were changed during this audit.
