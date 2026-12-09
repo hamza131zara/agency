@@ -197,6 +197,7 @@ The R6 homepage refresh branch updates the public homepage around the selected R
 
 - `assets/data/home-content.json` — hero-slide and homepage portfolio content source.
 - `docs/HOMEPAGE_CONTENT_ADMIN_WORKFLOW.md` — owner editing process, safe public media URL types, evidence rules and the distinction between repository-managed content and a future in-site CMS.
+- `docs/REDESIGN_PHASE_6_TASK_LOG.md` — R6 homepage integration scope, implementation and remaining acceptance gates.
 - `tests/e2e/home-refresh.spec.cjs` — carousel, content, media-host, announcement strip, About FAQ, chatbot-presence and responsive regression checks.
 
 The current content-management method is authenticated GitHub repository editing and pull-request review. It is not an in-site admin dashboard. The existing lead operator console is sandbox-only and is not reused for public content editing.
