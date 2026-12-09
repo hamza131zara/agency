@@ -163,3 +163,7 @@ The first two SDC-owned project case-study content drafts are now available:
 - `docs/REDESIGN_CASE_STUDY_REPOHEALTH.md` — internal SDC tool content draft; no public Visit CTA or public launch status until the owner changes the release audience and GitHub Pages exposure is reviewed.
 
 Both drafts distinguish repository-documented capabilities from independently verified behavior and include technology, screenshot and publication gates.
+
+## Product deployment register
+
+- `docs/REDESIGN_PRODUCT_DEPLOYMENT_REGISTER.md` — per-product independent domain/hosting, source/CI/deployment evidence, release audience, external-link gates and owner follow-ups. It records STRIDETO as owner-reported public-live and RepoHealth as owner-reported internal use, while separating these claims from CI deployment and current access verification.
