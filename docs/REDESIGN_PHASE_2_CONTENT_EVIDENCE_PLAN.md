@@ -159,3 +159,14 @@ Use the full specification in `docs/REDESIGN_PORTFOLIO_CASE_STUDY_SPEC.md`. The 
 The intended free-public/AdSense products remain Prompt Pilot, RepoHealth, SiteIntel Pulse, Free AI Mixer and STRIDETO. AdSense approval is not confirmed. Advertising decisions belong to the independent product sites, subject to each site's eligibility and approval.
 
 The agency site's purpose is not to embed or host those applications. Its role is to explain the work and route interested visitors to each verified product destination or the appropriate sales/inquiry path.
+
+## 11. Owner-reported product deployment and audience update — 9 December 2026
+
+| Product | Current owner-reported state | URL | Agency portfolio decision |
+|---|---|---|---|
+| STRIDETO | Active and publicly live | https://strideto.com/ | Case study may identify the product as owner-reported public-live. Add the external Visit link after the URL and main public journey pass a recorded smoke test. |
+| RepoHealth | Active; current use is internal to SDC | https://hafiz-hamza-liaqat.github.io/repo-health/ | Show as an internally active project if appropriate, but do not present it as publicly launched or add a public Visit CTA yet. |
+
+RepoHealth's GitHub Pages URL may remain reachable by anyone even when the owner currently uses it internally. GitHub documents that Pages sites are public by default and private Pages visibility requires an eligible GitHub Enterprise Cloud organization configuration. Confirm the site visibility in repository Settings → Pages and ensure no internal/sensitive information is published. The internal-use label is not an access-control mechanism.
+
+The web verifier could not fetch either destination during this update; do not classify that failure as downtime. The URLs and statuses above are owner-reported. Record the next browser/owner-session check with date, HTTP/HTTPS result, loaded page, tested workflow and deployed version.
