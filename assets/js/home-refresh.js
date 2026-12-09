@@ -46,7 +46,7 @@
     try {
       const url = new URL(value, window.location.origin);
       if (url.origin !== window.location.origin || !/^https?:$/.test(url.protocol)) return "#contact";
-      return url.pathname + url.search + url.hash;
+      return value.replace(/^\.\//, "");
     } catch {
       return "#contact";
     }
@@ -374,7 +374,8 @@
       clearCampaignVideo();
       stopMesh();
     } else {
-      startCampaignTimer();
+      if (campaigns.length) showCampaign(activeIndex, false);
+      else startCampaignTimer();
       if (meshVisible) startMesh();
     }
   });
