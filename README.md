@@ -195,9 +195,9 @@ The owner selected Concept 02 — Editorial Systems, mapped to the canonical bri
 
 The R6 homepage refresh branch integrates the selected R5 Editorial Systems direction with a full-viewport campaign hero, image-first video handling, a native animated SDC mesh, a separate text ticker above the navbar, expanded six-division service coverage and the About quick-answer section. The original SDC AI Assistant loader and contact inquiry form remain part of the public site.
 
-- `assets/data/home-content.json` — hero-slide and homepage portfolio content source.
+- `assets/data/home-content.json` — campaign headings, subheadings, CTA labels/destinations, fallback images, optional video URLs and homepage portfolio content.
 - `docs/HOMEPAGE_CONTENT_ADMIN_WORKFLOW.md` — owner editing process, safe public media URL types, evidence rules and the distinction between repository-managed content and a future in-site CMS.
 - `docs/REDESIGN_PHASE_6_TASK_LOG.md` — R6 homepage integration scope, implementation and remaining acceptance gates.
-- `tests/e2e/home-refresh.spec.cjs` — carousel, content, media-host, announcement strip, About FAQ, chatbot-presence and responsive regression checks.
+- `tests/e2e/home-refresh.spec.cjs` — full-screen campaign, dots, image-first video handoff, native mesh, independent announcement ticker, About FAQ, chatbot-presence and responsive regression checks.
 
 The current content-management method is authenticated GitHub repository editing and pull-request review. It is not an in-site admin dashboard. The existing lead operator console is sandbox-only and is not reused for public content editing.
