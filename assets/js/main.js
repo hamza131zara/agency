@@ -782,7 +782,7 @@ if (briefForm) {
     ]},
     { title: "E-COMMERCE & VIRTUAL ASSISTANCE", links: [
       ["Amazon, eBay, Walmart & Temu VA", "/services/marketplace-virtual-assistant.html"],
-      ["Shopify store operations", "/services/marketplace-virtual-assistant.html#shopify"],
+      ["Shopify store operations", "/services/marketplace-virtual-assistant.html"],
       ["Personal-brand sales management", "/services/personal-brand-operations.html"],
       ["All e-commerce operations", "/services/ecommerce-operations.html"]
     ]}
