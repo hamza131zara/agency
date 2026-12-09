@@ -234,7 +234,7 @@
       const link = document.createElement("a");
       link.className = "sh-project-link";
       link.href = item.href;
-      link.textContent = "Read project notes ↗";
+      link.textContent = "Read project notes";
       card.append(top, title, summary, evidence, link);
       portfolioGrid.appendChild(card);
     });
