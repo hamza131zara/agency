@@ -155,3 +155,11 @@ See `docs/REDESIGN_PORTFOLIO_CASE_STUDY_SPEC.md` for the case-study content mode
 ## Current SDC product status — 9 December 2026
 
 The owner reports STRIDETO is active and publicly live at https://strideto.com/. RepoHealth is active at https://hafiz-hamza-liaqat.github.io/repo-health/ but is currently intended for internal SDC use only. RepoHealth's future free-public/AdSense direction is not a public-launch approval; GitHub Pages visibility must be checked separately because Pages sites are public by default unless eligible private publishing is configured. See the R2 source recheck and portfolio case-study specification for details.
+
+## Initial portfolio case-study drafts
+
+The first two SDC-owned project case-study content drafts are now available:
+- `docs/REDESIGN_CASE_STUDY_STRIDETO.md` — public-live product content draft; fresh current-brand screenshots and an independent live workflow smoke test are still required.
+- `docs/REDESIGN_CASE_STUDY_REPOHEALTH.md` — internal SDC tool content draft; no public Visit CTA or public launch status until the owner changes the release audience and GitHub Pages exposure is reviewed.
+
+Both drafts distinguish repository-documented capabilities from independently verified behavior and include technology, screenshot and publication gates.
