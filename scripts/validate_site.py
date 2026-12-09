@@ -105,22 +105,30 @@ if 'id="service-finder-form"' not in (ROOT/"services.html").read_text(encoding="
 if "serviceRecommendations" not in (ROOT/"assets/js/main.js").read_text(encoding="utf-8"): errors.append("service finder recommendation logic missing")
 if "requestedBriefService" not in (ROOT/"assets/js/main.js").read_text(encoding="utf-8"): errors.append("project brief service prefill is missing")
 if "URL.createObjectURL" not in (ROOT/"assets/js/main.js").read_text(encoding="utf-8"): errors.append("brief download behavior missing")
-# Validate the owner-managed homepage content source without requiring network access.
+# Validate the owner-managed homepage campaign and portfolio configuration.
 home_data_path=ROOT/"assets/data/home-content.json"
 try:
  home_data=json.loads(home_data_path.read_text(encoding="utf-8"))
- if home_data.get("schemaVersion") != 1: errors.append("homepage content schemaVersion must be 1")
- slides=home_data.get("heroSlides")
- if not isinstance(slides,list) or not 1 <= len(slides) <= 6: errors.append("homepage heroSlides must contain 1–6 entries")
+ if home_data.get("schemaVersion") != 2: errors.append("homepage content schemaVersion must be 2")
+ campaigns=home_data.get("campaigns")
+ if not isinstance(campaigns,list) or not 1 <= len(campaigns) <= 8: errors.append("homepage campaigns must contain 1–8 entries")
  else:
-  slide_ids=[item.get("id") for item in slides if isinstance(item,dict)]
-  if len(slide_ids) != len(slides) or len(set(slide_ids)) != len(slide_ids): errors.append("homepage hero slide IDs must be unique")
-  for i,item in enumerate(slides):
+  campaign_ids=[item.get("id") for item in campaigns if isinstance(item,dict)]
+  if len(campaign_ids) != len(campaigns) or len(set(campaign_ids)) != len(campaign_ids): errors.append("homepage campaign IDs must be unique")
+  for index,item in enumerate(campaigns):
+   for field in ("eyebrow","heading","subheading","description"):
+    if not isinstance(item.get(field),str) or not item[field].strip(): errors.append(f"homepage campaign {index+1}: {field} is required")
    media=item.get("media",{})
-   if not isinstance(media,dict): errors.append(f"homepage hero slide {i+1}: media must be an object"); continue
-   if media.get("type","art") not in {"art","image","video","embed"}: errors.append(f"homepage hero slide {i+1}: unsupported media type")
-   url=media.get("url","")
-   if url and (not isinstance(url,str) or not url.startswith("https://")): errors.append(f"homepage hero slide {i+1}: media URL must use HTTPS")
+   if not isinstance(media,dict): errors.append(f"homepage campaign {index+1}: media must be an object"); continue
+   for field in ("imageUrl","videoUrl"):
+    url=media.get(field,"")
+    if url and (not isinstance(url,str) or not url.startswith("https://")): errors.append(f"homepage campaign {index+1}: {field} must use HTTPS")
+   if media.get("videoUrl") and not media.get("imageUrl") and not media.get("posterUrl"):
+    errors.append(f"homepage campaign {index+1}: a video must have an imageUrl or posterUrl fallback")
+   for field in ("primaryCta","secondaryCta"):
+    cta=item.get(field,{})
+    if cta and (not isinstance(cta,dict) or not isinstance(cta.get("label"),str) or not isinstance(cta.get("href"),str)):
+     errors.append(f"homepage campaign {index+1}: {field} must contain label and href")
  projects=home_data.get("portfolio")
  if not isinstance(projects,list) or not 1 <= len(projects) <= 12: errors.append("homepage portfolio must contain 1–12 entries")
  else:
