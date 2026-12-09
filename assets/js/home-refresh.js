@@ -106,13 +106,25 @@
 
     if (!videoUrl || !/^https:\/\//i.test(videoUrl)) return;
     videoReadyHandler = () => {
-      video.classList.add("is-ready");
-      if (!prefersReducedMotion) {
-        const playback = video.play();
-        if (playback && typeof playback.catch === "function") playback.catch(() => video.classList.remove("is-ready"));
+      if (prefersReducedMotion) return;
+      const playback = video.play();
+      if (playback && typeof playback.then === "function") {
+        playback.then(() => {
+          video.classList.add("is-ready");
+          image.classList.add("is-video-replaced");
+        }).catch(() => {
+          video.classList.remove("is-ready");
+          image.classList.remove("is-video-replaced");
+        });
+      } else {
+        video.classList.add("is-ready");
+        image.classList.add("is-video-replaced");
       }
     };
-    videoErrorHandler = () => video.classList.remove("is-ready");
+    videoErrorHandler = () => {
+      video.classList.remove("is-ready");
+      image.classList.remove("is-video-replaced");
+    };
     video.addEventListener("canplay", videoReadyHandler, { once: true });
     video.addEventListener("error", videoErrorHandler, { once: true });
     video.src = videoUrl;
