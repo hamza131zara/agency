@@ -170,3 +170,28 @@ The agency site's purpose is not to embed or host those applications. Its role i
 RepoHealth's GitHub Pages URL may remain reachable by anyone even when the owner currently uses it internally. GitHub documents that Pages sites are public by default and private Pages visibility requires an eligible GitHub Enterprise Cloud organization configuration. Confirm the site visibility in repository Settings → Pages and ensure no internal/sensitive information is published. The internal-use label is not an access-control mechanism.
 
 The web verifier could not fetch either destination during this update; do not classify that failure as downtime. The URLs and statuses above are owner-reported. Record the next browser/owner-session check with date, HTTP/HTTPS result, loaded page, tested workflow and deployed version.
+
+## 12. First case-study content drafts — 9 December 2026
+
+### STRIDETO
+
+Draft: `docs/REDESIGN_CASE_STUDY_STRIDETO.md`
+
+- Owner relationship: SDC-owned.
+- Owner-reported status: active and public-live at `https://strideto.com/`.
+- Source-backed content: opportunity discovery, student Career Intelligence, employer workflows, admin/CMS, React/Vite/Tailwind client, Node/Express API, MongoDB/Mongoose and JWT auth.
+- Visual status: inspected screenshots in the source repository show previous EduRozgaar branding and/or loading/cropping issues. They are rejected as current public case-study images. Capture the current STRIDETO interface afresh.
+- External product CTA: pending independently recorded HTTPS and key-workflow smoke test.
+
+### RepoHealth
+
+Draft: `docs/REDESIGN_CASE_STUDY_REPOHEALTH.md`
+
+- Owner relationship: SDC-owned.
+- Owner-reported status: active, currently internal SDC use only.
+- Source-backed content: evidence-based public GitHub repository assessment, six scoring categories, three weighting perspectives, separate security/supply-chain diagnostics and JSON/Markdown/print exports.
+- Visual status: three README-linked product screenshots were inspected and recorded as internal review references; check currentness and redaction before publication.
+- External product CTA: not approved while the intended audience remains internal-only.
+- Access boundary: GitHub Pages sites are public by default; internal use is not equivalent to technically restricted access. Review Pages visibility and published repository content.
+
+These two drafts establish the initial page content and editorial status. They do not constitute a public release approval or create the agency website routes.
