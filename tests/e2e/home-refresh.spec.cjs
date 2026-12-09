@@ -17,6 +17,7 @@ test.describe('SDC full-screen campaign and page experience', () => {
 
     const hero = page.locator('.sdc-campaign-hero');
     await expect(hero).toBeVisible();
+    await expect(page.locator('.sdc-disciplines-section, #service-atlas')).toHaveCount(0);
     await expect(hero.locator('#sdc-campaign-heading')).toContainText('Technology that moves your business forward');
     await expect(hero.locator('.sdc-campaign-fallback')).toBeVisible();
     await expect(hero.locator('.sdc-mesh-wrap, #sdc-mesh-canvas')).toHaveCount(0);
@@ -34,6 +35,8 @@ test.describe('SDC full-screen campaign and page experience', () => {
 
     const size = await hero.evaluate(el => Math.round(el.getBoundingClientRect().height));
     expect(size).toBeGreaterThanOrEqual(990);
+    const countersFollowHero = await hero.evaluate(el => el.nextElementSibling?.matches('.sdc-metrics-band') === true);
+    expect(countersFollowHero, 'the counter strip must be the first section after the hero').toBe(true);
     const heroMetricsGap = await hero.evaluate(el => {
       const next = el.nextElementSibling;
       return next ? Math.round(next.getBoundingClientRect().top - el.getBoundingClientRect().bottom) : 999;
@@ -98,6 +101,18 @@ test.describe('SDC full-screen campaign and page experience', () => {
     expect(mobile.brandArtWidth).toBeGreaterThan(0);
     expect(mobile.brandArtWidth).toBeLessThanOrEqual(146);
     expect(mobile.brandImageWidth).toBeLessThanOrEqual(62);
+  });
+
+  test('directional decoration is removed from public copy while FAQ content stays untouched', async ({ page }) => {
+    for (const route of ['/', '/services/website-development.html', '/work/strideto.html', '/products/strideto.html', '/automation.html', '/contact.html']) {
+      await page.goto(route);
+      const outsideFaq = await page.evaluate(() => {
+        const copy = document.body.cloneNode(true);
+        copy.querySelectorAll('.faq-list, .faq-section, [data-faq-section]').forEach(node => node.remove());
+        return copy.textContent || '';
+      });
+      expect(outsideFaq, 'decorative arrows should not appear outside FAQs on ' + route).not.toMatch(/[↗↘↑→←↓]/u);
+    }
   });
 
   test('campaign dots switch content and CTA destinations without arrow or playback controls', async ({ page }) => {
