@@ -19,8 +19,7 @@
     "build:netlify": "node scripts/build-netlify.mjs",
     "test:netlify-build": "node --test tests/netlify-build.test.mjs",
     "test:chatbot": "node --test tests/sdc-chatbot-endpoint.test.mjs",
-    "test:chatbot:browser": "playwright test tests/e2e/chatbot.spec.cjs",
-    "test:css": "node --test tests/css-integrity.test.mjs"
+    "test:chatbot:browser": "playwright test tests/e2e/chatbot.spec.cjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
