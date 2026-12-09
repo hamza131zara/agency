@@ -1,90 +1,109 @@
-# SDC Homepage Content Administration
+# SDC Website Content Administration
 
-**Content source:** `assets/data/home-content.json`  
-**Schema:** `2`  
-**Status:** Repository-managed campaign and portfolio content
+**Content files**
+- `assets/data/home-content.json` — homepage campaign slides and selected-work portfolio cards.
+- `assets/data/page-experience.json` — service sub-pages, service page banners, case-study banners, responsive project previews and technology lists.
 
-## 1. Where homepage content lives
+**Current method:** repository-admin-managed content through authenticated GitHub edits and pull-request review. This is not yet an in-site visual CMS or direct file-upload dashboard.
 
-The static homepage reads one JSON file: `assets/data/home-content.json`.
+## 1. Homepage campaign content
 
-The file controls the six homepage campaign slides and selected-work portfolio records. Campaigns define the visible eyebrow, heading, subheading, description, button labels/destinations and campaign media URLs. Portfolio records define the project title, category, owner-approved release state, factual summary, evidence note and local detail route.
+The homepage campaign carousel is configured by the `campaigns` array in `assets/data/home-content.json` (schema version 2).
 
-If the JSON file cannot load, the homepage retains its in-markup first campaign and the SDC mesh animation; the shared chatbot and contact inquiry flow are independent.
+Each campaign has:
+- `id` and `enabled`;
+- `eyebrow`, `heading`, `subheading`, and `description`;
+- `primaryCta` and `secondaryCta` with button labels and same-site destinations;
+- `media.imageUrl` — public fallback image or poster;
+- `media.videoUrl` — optional direct video file URL;
+- `media.alt` — accessible description for the fallback image.
 
-## 2. Owner editing workflow
+The campaign stage is full-width and viewport-height. Only small pagination dots are shown. The separate announcement ticker above the navbar rotates service statements and has no manual playback controls.
 
-For the current static-site architecture, an authorized repository administrator manages this content through GitHub:
+## 2. Image-first video behavior
 
-1. Open `assets/data/home-content.json`.
-2. Edit a campaign or portfolio record. Set `enabled: false` to temporarily hide a campaign.
-3. Keep each campaign ID unique and preserve `schemaVersion: 2`.
-4. Validate JSON and create a content pull request.
-5. Review the Netlify Deploy Preview at desktop, tablet and mobile sizes.
-6. Merge only after content, CTA destinations, media permissions and preview behavior are checked.
+A campaign with a video should provide an image URL as well. The image is loaded and displayed first. A muted, inline video is loaded over the image and fades in only after the browser reports it can play and playback successfully starts. If the video fails or autoplay is unavailable, the image remains visible. Visitors do not see video play/pause buttons. Reduced-motion settings disable autoplay.
 
-The JSON file is public site content. Never place credentials, API keys, private customer information, unreleased data or access tokens in it.
+Use direct HTTPS asset URLs for background media. Direct MP4, WebM and OGG files are supported where the visitor's browser can decode the format. A public web page that displays a video is not itself a video-file URL. YouTube, Vimeo, Google Drive preview pages and social post URLs are not background-video file URLs.
 
-## 3. Campaign fields
+Verify every URL in a signed-out browser and check its licensing, attribution, publication rights, dimensions, encoding, file size and playback behavior before publishing it.
 
-Each campaign supports:
-- `id`: unique lowercase campaign identifier;
-- `enabled`: set to false to exclude the campaign from the visitor carousel;
-- `eyebrow`: service/category label above the heading;
-- `heading`: main hero heading;
-- `subheading`: short supporting line;
-- `description`: campaign body copy;
-- `primaryCta` and `secondaryCta`: button labels and same-site destinations;
-- `media.imageUrl`: public fallback image/poster;
-- `media.videoUrl`: optional public video file;
-- `media.alt`: accessible description for the fallback image.
+## 3. Service page registry
 
-CTA destinations must be same-site routes, for example `services/software-engineering.html`, `services/ai-automation.html` or `contact.html`.
+The service directory and service banners are managed through `servicePages` in `assets/data/page-experience.json`.
 
-## 4. Campaign media and image-first video behavior
+Each service record can define:
+- `slug` — must match an existing `services/{slug}.html` page;
+- `title`, `category`, `eyebrow`, `heading`, `lead`, and `description`;
+- `deliverables` — the capability list shown in the detail page;
+- `questions` — question/answer pairs for the page FAQ;
+- `related` — other service slugs from the same registry;
+- `heroImageUrl`, `heroVideoUrl`, and `heroAlt`;
+- `visibleInDirectory` — set to false for legacy or compatibility pages that should not create a second card in the filterable service directory.
 
-Only direct HTTPS image and video file URLs are supported for background campaign media. A public web page that displays a video is not itself a video file.
+The service filter categories are derived from the registry's visible records. Adding a new category creates a corresponding filter automatically.
 
-Supported video formats are MP4, WebM and OGG where supported by the visitor's browser. A video campaign must include a public fallback image in `imageUrl` or `posterUrl`.
+Current visible category families include:
+- Software & Web;
+- Software & Apps;
+- AI & Data;
+- Design & Content;
+- Growth & Ads;
+- E-commerce & VA.
 
-The homepage loads and displays the image first. It then loads the muted, inline video. Only after the video can play and playback starts does it fade in over the image. If video loading or autoplay fails, the image remains visible. Visitors are not shown video play/pause controls. For reduced-motion visitors, the fallback image remains visible instead of autoplaying the video.
+The existing six high-level service pages remain available for compatibility and existing inbound links. They are not duplicated in the new filterable sub-service directory.
 
-Public direct image/video asset URLs from approved providers or a CDN can be used, provided the exact file URL is accessible without login in a signed-out browser. Check licensing, attribution and SDC publication permission before use. Do not embed private Drive share pages, social post pages, YouTube/Vimeo share pages or URLs that require cookies/account authentication as hero background media.
+## 4. Case-study page registry
 
-## 5. Native SDC mesh animation
+The `projects` array in `assets/data/page-experience.json` controls the managed hero for the existing five Work detail pages.
 
-The hero includes a locally rendered canvas network/sphere animation inspired by the supplied mesh reference. The visual connects SDC service disciplines using SDC labels. It does not display third-party review logos, star ratings, endorsements or testimonials. It does not depend on a third-party animation plugin. The animation pauses when the page is hidden and respects the visitor's reduced-motion preference.
+Project records can define:
+- `slug`, `title`, `eyebrow`, `heading`, `lead`, `projectType`, `status`, and `statusNote`;
+- `heroImageUrl`, `heroVideoUrl`, and `heroAlt`;
+- `responsivePreviews.desktop`, `responsivePreviews.tablet`, and `responsivePreviews.mobile`;
+- `previewAlt` descriptions;
+- `technologies` — the evidence-backed technology names displayed in the two opposing marquee rows.
 
-## 6. Portfolio entries
+Responsive preview images are only rendered when the corresponding direct HTTPS URLs are supplied. Do not use illustrative screenshots as though they were real product captures. Use only approved current screenshots from the actual product, and label the device view accurately.
 
-Each portfolio item should contain:
-- `id`: unique slug;
-- `name`: visitor-facing project name;
-- `category`: short category label;
-- `status`: owner-approved public status wording;
-- `statusTone`: `owner`, `development` or `pending`;
-- `summary`: concise factual project description;
-- `evidence`: honest verification boundary or supporting note;
-- `href`: an existing local `work/{slug}.html` or `products/{slug}.html` route.
+Technology marquees are rendered only when the project record has verified technology entries. STRIDETO currently has no technology marquee because its technology stack is still awaiting verification. Do not add a stack merely to fill the visual space.
 
-Do not publish invented outcomes, metrics, testimonials, client names, awards, availability claims or screenshots. Distinguish owner-reported state from independently verified release state.
+## 5. Safe editing workflow
 
-## 7. What “admin-managed” means today
+1. Open the relevant JSON file on the feature/content branch.
+2. Edit copy, category, slug, CTA destinations or media URLs without changing the schema keys.
+3. Keep service and project slugs unique and ensure each points to an existing page route.
+4. Use HTTPS for all external images and video files. Do not add secrets, access tokens, customer details or private content.
+5. Create a pull request and inspect the Netlify Deploy Preview at desktop, tablet and mobile widths.
+6. Confirm all content, media rights, CTA destinations, project status and visual screenshots before merging.
 
-This is a version-controlled, repository-admin-managed content workflow. It is **not an in-site visual CMS**.
+The site validator checks the registry's required fields, unique slugs, local routes, supported media URL scheme, responsive-preview fields and service sitemap entries. Browser tests check the campaign hero, counters, menu, service filters, case-study technology display, chatbot and responsive overflow.
 
-The existing `/operator` console and lead API are for operational lead management and are connected to a sandbox-only runtime. They are not repurposed as a public content editor.
+## 6. What is not included yet
 
-A true in-site CMS requires a separately approved production backend, authentication and role-based permissions, persistent content/media storage, audit history, media validation, backup/restore and a security/privacy review. Until that is separately built and accepted, repository administrators manage campaign and portfolio content through the GitHub review workflow.
+This workflow is not an in-site CMS. It does not provide a website login where an owner can upload video/image files, edit pages visually, reorder campaigns or publish without a GitHub review.
 
-## 8. Review checklist
+The existing `/operator` console is for a separate sandbox-only lead workflow and is not reused for public content management.
 
-- [ ] JSON parses; schema is version 2; campaign and portfolio IDs are unique.
-- [ ] Each enabled campaign has accurate heading, subheading, description and CTA destinations.
-- [ ] Image/video URLs use HTTPS and open in a signed-out browser.
-- [ ] Each video has a fallback image/poster.
-- [ ] Image is visible before video playback begins; failed video leaves fallback visible.
-- [ ] Media has publication permission and required attribution.
-- [ ] Portfolio status and evidence note are owner-approved.
+A real in-site CMS/uploader would require a separately approved production backend with:
+- authenticated owner/admin roles and authorization;
+- persistent database and media storage;
+- file-type, size and content validation;
+- audit history, preview/revision workflow and rollback;
+- backups and access revocation;
+- privacy, security and production deployment review.
+
+Until that is separately implemented, repository administrators manage the content files through GitHub. Do not enter credentials or private data into either public JSON file.
+
+## 7. Publication checklist
+
+- [ ] JSON parses and the schema version remains correct.
+- [ ] Campaign headings, copy, buttons and destinations are approved.
+- [ ] Images load from a signed-out browser and have useful alt text.
+- [ ] Every video campaign has a fallback image; playback is muted and tested.
+- [ ] All service categories, routes and related links are valid.
+- [ ] Case-study banners and preview captures show the real current product.
+- [ ] Technology entries are verified against the current project source.
+- [ ] Project relationship, release state and evidence are owner-approved.
 - [ ] Preview is checked at 320, 390, 768, 1024, 1440 and 1920px.
-- [ ] Chat support, inquiry form, navbar and keyboard operation continue to work.
+- [ ] Chat support, contact inquiry form, navigation and keyboard operation remain intact.
