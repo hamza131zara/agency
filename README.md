@@ -174,3 +174,10 @@ Both drafts distinguish repository-documented capabilities from independently ve
 - `docs/REDESIGN_PHASE_3_TASK_LOG.md` — R3 execution steps, approval decisions and acceptance checklist.
 
 R3 is design/documentation only. The font decision (Arial Bold/Inter target vs current Manrope/DM Mono) requires owner confirmation, and the "font spacing 195" note remains unresolved. No CSS or application files were changed.
+
+## R4 information architecture
+
+- `docs/REDESIGN_INFORMATION_ARCHITECTURE_SPEC.md` — proposed route map, Work vs Products vs Services vs Automation boundaries, 12 project case-study slugs, product availability/CTA state model and visitor journeys.
+- `docs/REDESIGN_PHASE_4_TASK_LOG.md` — R4 execution steps and owner acceptance checklist.
+
+R4 is a proposed IA only. Existing route and product pages remain unchanged until the route map and release taxonomy are accepted.
