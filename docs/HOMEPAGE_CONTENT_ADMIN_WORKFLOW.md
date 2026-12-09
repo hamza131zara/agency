@@ -12,8 +12,8 @@ The homepage reads one public JSON file:
 `assets/data/home-content.json`
 
 This file controls:
-- the hero carousel slides, slide labels and descriptions;
-- each slide's artwork preset or approved public media URL;
+- campaign headings, subheadings, copy, CTA labels and destinations;
+- each campaign's approved image fallback and optional background video URL;
 - the homepage selected-work/portfolio cards;
 - portfolio status, category, summary, evidence note and project-notes route.
 
@@ -34,7 +34,7 @@ The JSON is public website content, not a secret store. Anyone who can read the 
 
 ## 3. Hero media options
 
-Each slide has a `media` object:
+Each campaign has a `media` object:
 
 - `type: "art"`: use the built-in SDC abstract art preset. Keep `url` empty.
 - `type: "image"`: use a direct HTTPS image URL (for example, an approved direct image asset URL from Pixabay or Pexels, or a public image CDN).
@@ -76,6 +76,28 @@ All media must be approved for SDC website publication, publicly reachable over 
   "alt": "SDC studio introduction video"
 }
 ```
+
+
+## 3A. Full-screen campaign carousel
+
+The homepage hero uses the owner-managed `campaigns` array in `assets/data/home-content.json` (schema version 2). Each enabled campaign controls:
+- `eyebrow`, `heading`, `subheading` and `description`;
+- primary and secondary CTA labels and local destinations;
+- `media.imageUrl` as the visible fallback/poster;
+- optional `media.videoUrl` for a muted background video;
+- `media.alt` for the campaign image.
+
+The campaign hero is full-bleed and viewport-height. Its only manual campaign navigation is the small pagination dots; it has no previous/next arrows or play/pause controls. A separate compact announcement ticker above the navbar rotates the agency service lines and has no manual controls.
+
+### Image-first video behavior
+
+When an image URL is supplied, it is loaded and shown first. The video URL is loaded over that image. Only after the video fires `canplay` does the video fade in and attempt muted inline playback. If it fails to load or autoplay, the image remains visible. For reliable fallback behavior, a campaign that includes a video must also supply a publicly accessible image URL or poster URL. When neither is supplied, the native SDC mesh animation remains as the visual background.
+
+### Native mesh animation
+
+The campaign background includes a lightweight, canvas-based connected-node sphere inspired by the supplied network-animation reference. It uses SDC service labels—not third-party review logos, ratings or testimonials. It is drawn locally without a third-party animation plugin or external runtime dependency. It respects reduced-motion preferences and pauses while the page is hidden.
+
+Only direct HTTPS image/video file URLs are accepted for background campaign media. YouTube/Vimeo/Google Drive share pages are not direct campaign background files; convert a source to a direct, publicly accessible media URL or provide a static image fallback. Verify every URL in a signed-out browser.
 
 ## 4. Portfolio entries
 
