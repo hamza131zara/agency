@@ -105,7 +105,17 @@ if 'id="service-finder-form"' not in (ROOT/"services.html").read_text(encoding="
 if "serviceRecommendations" not in (ROOT/"assets/js/main.js").read_text(encoding="utf-8"): errors.append("service finder recommendation logic missing")
 if "requestedBriefService" not in (ROOT/"assets/js/main.js").read_text(encoding="utf-8"): errors.append("project brief service prefill is missing")
 if "URL.createObjectURL" not in (ROOT/"assets/js/main.js").read_text(encoding="utf-8"): errors.append("brief download behavior missing")
-# Validate the owner-managed homepage campaign and portfolio configuration.
+# Validate the owner-managed homepage campaign, retained service map and portfolio configuration.
+home_markup=(ROOT/"index.html").read_text(encoding="utf-8")
+home_script=(ROOT/"assets/js/home-refresh.js").read_text(encoding="utf-8")
+site_script=(ROOT/"assets/js/main.js").read_text(encoding="utf-8")
+if 'class="sdc-campaign-hero"' not in home_markup: errors.append("homepage full-screen campaign hero is missing")
+if 'id="sdc-mesh-canvas"' not in home_markup or "fibonacciPoints" not in home_script: errors.append("homepage native mesh animation is missing")
+if 'id="service-atlas"' not in home_markup: errors.append("homepage interactive six-discipline service map is missing")
+if "sdc-topline-control" in site_script or "sdc-topline-control" in home_markup: errors.append("top announcement ticker must not expose playback controls")
+if any(control in home_markup for control in ('id="sh-carousel-previous"','id="sh-carousel-next"','id="sh-carousel-pause"')):
+ errors.append("hero must not expose previous/next or play/pause controls")
+if "\\n" in home_markup: errors.append("homepage markup contains a literal backslash-n text artifact")
 home_data_path=ROOT/"assets/data/home-content.json"
 try:
  home_data=json.loads(home_data_path.read_text(encoding="utf-8"))
@@ -129,6 +139,12 @@ try:
     cta=item.get(field,{})
     if cta and (not isinstance(cta,dict) or not isinstance(cta.get("label"),str) or not isinstance(cta.get("href"),str)):
      errors.append(f"homepage campaign {index+1}: {field} must contain label and href")
+    elif cta:
+     destination=urlsplit(cta["href"])
+     if destination.scheme or destination.netloc or not destination.path:
+      errors.append(f"homepage campaign {index+1}: {field} must use a same-site destination")
+     elif not (ROOT/destination.path).is_file():
+      errors.append(f"homepage campaign {index+1}: {field} destination does not exist ({destination.path})")
  projects=home_data.get("portfolio")
  if not isinstance(projects,list) or not 1 <= len(projects) <= 12: errors.append("homepage portfolio must contain 1–12 entries")
  else:
