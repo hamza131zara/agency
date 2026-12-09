@@ -1,43 +1,44 @@
 # SDC Redesign R6 — Homepage Integration & Content Controls
 
-**Status:** Implementation prepared on review branch; exact-head CI and owner review pending  
+**Status:** Updated implementation on review branch; exact-head CI and owner visual review pending  
 **Branch:** `feat/homepage-r6-carousel-services-content`  
 **Base:** `main` at `66fae28fce46a3d991b8546123a1a425d9d50b67`  
 **Opened:** 9 December 2026
 
 ## Objective
 
-Integrate the selected R5 Editorial Systems direction into the actual homepage while retaining the existing multi-page site, contact journey, SDC AI Assistant and current release/evidence boundaries. Improve the hero's responsiveness and visual value through a controllable media carousel, add a rotating sitewide announcement strip, expand service explanations, and add Quick Answers to About.
+Integrate the selected R5 Editorial Systems direction into the public homepage while retaining the multi-page site, contact inquiry journey, SDC AI Assistant, existing project status boundaries and existing route map.
 
-## Implemented on the review branch
+## Implemented
 
-- [x] Replace the old homepage hero with an editorial split layout, prominent proposition, service cues and a media carousel that stacks on narrow viewports.
-- [x] Keep approved logo shield, SDC palette and R5 typography direction (Arial display, Inter body/UI, DM Mono labels).
-- [x] Provide next/previous controls, dots, autoplay pause/resume, hover/focus pause, a reduced-motion fallback and visible slide counter.
-- [x] Support approved public HTTPS image URLs, direct MP4/WebM/OGG video files and recognized YouTube, Vimeo and Google Drive preview embeds; unknown embed hosts fall back to the abstract SDC art rather than being framed.
-- [x] Add a rotating announcement strip above the navbar; it includes a pause control and pauses on hover/focus, hidden tabs and reduced-motion preference.
-- [x] Expand the six service divisions while preserving the existing service routes, including mobile apps; content writing/management; AI model/chatbot/annotation; SEO/AEO/GEO and paid advertising; store management, virtual-assistant and product research/catalogue services. Retain Blockchain/Web3.
-- [x] Update the corresponding Services overview and relevant detail pages.
-- [x] Add About's “05 / QUICK ANSWERS — Before we get started” section.
-- [x] Move the selected-work cards to an owner-editable JSON data source with the current five approved records and evidence boundaries.
-- [x] Preserve the homepage's PHP inquiry form and the shared `assets/js/main.js` chatbot loader. No chatbot API, knowledge base, or form endpoint is removed.
-- [x] Extend site validation to parse the homepage JSON, check unique IDs, supported media kinds, HTTPS media URLs and local portfolio detail routes.
-- [x] Add Playwright regression tests for hero controls, media embeds, service copy, About FAQ, announcement controls, chatbot presence and mobile overflow.
+- [x] Replace the split-layout prototype-style hero with a full-width, full-viewport-height campaign hero.
+- [x] Center the main campaign title, subheading, description and CTA buttons in a Naffeez-style full-bleed composition.
+- [x] Add six owner-editable service campaigns for Software/Mobile, AI/LLM, Creative/Content, Digital Growth, E-commerce Operations and Blockchain/Web3.
+- [x] Remove hero previous/next arrows, pause/play controls and the redundant campaign counter. Small pagination dots remain as the only manual campaign selector.
+- [x] Keep the top announcement ticker independent from the hero campaign carousel. The ticker rotates service lines automatically and has no play/pause UI.
+- [x] Remove the literal backslash-n text accidentally inserted between the homepage stylesheet/script tags.
+- [x] Implement image-first campaign media. A supplied image/poster appears first; a muted inline video fades in only once it can play. The image remains visible if video loading/playback fails. Reduced-motion visitors do not receive autoplay.
+- [x] Add a local canvas connected-node sphere inspired by the owner's mesh-animation reference. Labels identify SDC capabilities only; no review logos, ratings, endorsements or invented trust signals are used.
+- [x] Respect reduced-motion settings and pause the mesh/timer while the tab is hidden.
+- [x] Preserve the sitewide SDC chatbot, contact form, multi-page navigation and the six service detail routes.
+- [x] Keep homepage campaign and portfolio content in `assets/data/home-content.json`, now schema version 2.
+- [x] Update the content guide, JSON validator, Content-Security-Policy media permission and Playwright regression tests.
+- [x] Keep the repository-managed editing boundary explicit; no fake or unauthenticated in-site admin dashboard has been added.
 
-## Content-control decision
+## Content management
 
-The website remains a static multi-page site. For this release, the owner-managed source is `assets/data/home-content.json`. Repository administrators update it through the authenticated GitHub editor and review/deploy workflow. The workflow and supported schema are documented in `docs/HOMEPAGE_CONTENT_ADMIN_WORKFLOW.md`.
+Authorized repository administrators can edit campaign text, both CTA labels/destinations, fallback image URLs, optional video URLs and portfolio records in `assets/data/home-content.json`. The owner review flow uses a pull request and Netlify Deploy Preview.
 
-This is a controlled repository content workflow, **not an in-site visual CMS**. The existing lead operator console is connected to a sandbox-only runtime and is not reused as a production portfolio editor. A true in-site CMS requires a separately approved production backend, database, authenticated roles, audit history, storage, backups and a security/privacy release review. No insecure or unauthenticated admin editor was added.
+This remains a repository-managed content source, not a production visual CMS. The existing operator/lead console is sandbox-only and is not reused for portfolio editing. A true in-site CMS is a separate feature requiring production authentication, roles, database/media storage, audit history, backups and security/privacy review.
 
-## Release and evidence gates
+## Remaining acceptance gates
 
 - [ ] Exact-head CI: `validate`, `browser-and-accessibility`, `automation-sandbox`.
-- [ ] Review PR Deploy Preview at 320, 390, 768, 1024, 1440 and 1920px.
-- [ ] Confirm approved hero photos/videos and public URL accessibility; current default content intentionally uses abstract placeholder artwork until real approved media is supplied.
-- [ ] Review each of the five portfolio records and any future addition for owner-approved status, supporting evidence, exact publication rights and an existing detail route.
+- [ ] Review latest Netlify Deploy Preview at mobile, tablet and desktop sizes.
+- [ ] Owner supplies approved real campaign images/posters and optional direct video URLs; until then the native SDC mesh visual remains the background.
+- [ ] Verify each live media URL and publication rights in a signed-out browser.
 - [ ] Manual keyboard, screen-reader, touch and mid-range mobile review.
-- [ ] Owner reviews and accepts homepage hierarchy, final hero copy/media, service language and About FAQ.
-- [ ] Decide whether a dedicated in-site CMS should be a separate subsequent phase.
+- [ ] Owner accepts final copy, visual hierarchy, animation intensity and campaign order.
+- [ ] Decide later whether a separate in-site CMS is required.
 
-No changes to production hosting, domain/DNS, secrets, live campaign settings or backend credentials are part of this review branch. A passing CI run or merged pull request is not production deployment or final owner acceptance.
+No production domain, DNS, secrets, API keys, deployment target, real campaign content or live hosting configuration has been changed. PR #65 remains unmerged until owner review.
