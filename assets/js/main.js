@@ -703,48 +703,48 @@ if (briefForm) {
 })();
 
 
-/* Sitewide rotating announcement strip above the primary navigation. */
+/* Independent top announcement ticker. The hero campaign carousel is managed separately. */
 (() => {
   const messages = [
-    "SOFTWARE & MOBILE DEVELOPMENT  ·  AI & LLM SYSTEMS  ·  CREATIVE & CONTENT",
-    "SEO  ·  AEO  ·  GEO  ·  GOOGLE & META ADS  ·  E-COMMERCE OPERATIONS",
-    "FROM PRODUCT IDEAS TO PRACTICAL DIGITAL SYSTEMS — BUILT WITH INTENT"
+    "SOFTWARE & MOBILE APPLICATION DEVELOPMENT",
+    "AI, LLM INTEGRATION & INTELLIGENT AUTOMATION",
+    "GRAPHIC DESIGN, CONTENT WRITING & MANAGEMENT",
+    "SEO, AEO, GEO, GOOGLE ADS & META ADS",
+    "E-COMMERCE, PRODUCT & MARKETPLACE OPERATIONS",
+    "BLOCKCHAIN & WEB3 ENGINEERING"
   ];
-  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
   document.querySelectorAll(".site-header").forEach(header => {
     if (header.previousElementSibling?.classList.contains("sdc-topline")) return;
     const strip = document.createElement("div");
     strip.className = "sdc-topline";
-    strip.innerHTML = '<div class="sdc-topline-inner"><span class="sdc-topline-mark">SDC / DIGITAL STUDIO</span><span class="sdc-topline-message" aria-live="off"></span><button class="sdc-topline-control" type="button" aria-label="Pause announcement carousel" aria-pressed="false">PAUSE</button></div>';
+    const inner = document.createElement("div");
+    inner.className = "sdc-topline-inner";
+    const mark = document.createElement("span");
+    mark.className = "sdc-topline-mark";
+    mark.textContent = "SDC";
+    const message = document.createElement("span");
+    message.className = "sdc-topline-message";
+    message.setAttribute("aria-live", "off");
+    inner.append(mark, message);
+    strip.append(inner);
     header.parentNode?.insertBefore(strip, header);
-    const message = strip.querySelector(".sdc-topline-message");
-    const control = strip.querySelector(".sdc-topline-control");
     let index = 0;
-    let paused = reducedMotion;
+    message.textContent = messages[index];
     let timer = 0;
-    const render = () => { if (message) message.textContent = messages[index]; };
-    const stop = () => { if (timer) window.clearInterval(timer); timer = 0; };
+    const stop = () => {
+      if (timer) window.clearInterval(timer);
+      timer = 0;
+    };
     const start = () => {
       stop();
-      if (paused || document.hidden || messages.length < 2) return;
+      if (document.hidden || messages.length < 2) return;
       timer = window.setInterval(() => {
         index = (index + 1) % messages.length;
-        render();
-      }, 6200);
+        message.textContent = messages[index];
+      }, 5200);
     };
-    const update = () => {
-      if (!control) return;
-      control.textContent = paused ? "PLAY" : "PAUSE";
-      control.setAttribute("aria-label", paused ? "Play announcement carousel" : "Pause announcement carousel");
-      control.setAttribute("aria-pressed", String(paused));
-    };
-    render();
-    update();
-    control?.addEventListener("click", () => { paused = !paused; update(); start(); });
-    strip.addEventListener("pointerenter", () => { stop(); });
+    strip.addEventListener("pointerenter", stop);
     strip.addEventListener("pointerleave", start);
-    strip.addEventListener("focusin", stop);
-    strip.addEventListener("focusout", event => { if (!strip.contains(event.relatedTarget)) start(); });
     document.addEventListener("visibilitychange", start);
     start();
   });
