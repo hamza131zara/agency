@@ -104,6 +104,16 @@ test.describe('SDC full-screen campaign and page experience', () => {
   });
 
   test('directional decoration is removed from public copy while FAQ content stays untouched', async ({ page }) => {
+    await page.goto('/');
+    const faq = page.locator('.faq-list').first();
+    await faq.evaluate(el => {
+      const probe = document.createElement('span');
+      probe.dataset.faqArrowProbe = 'true';
+      probe.textContent = 'FAQ arrow ↗';
+      el.appendChild(probe);
+    });
+    await expect(faq.locator('[data-faq-arrow-probe]')).toHaveText('FAQ arrow ↗');
+
     for (const route of ['/', '/services/website-development.html', '/work/strideto.html', '/products/strideto.html', '/automation.html', '/contact.html']) {
       await page.goto(route);
       const outsideFaq = await page.evaluate(() => {
