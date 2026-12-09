@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 2,
+  "lastUpdated": "2026-12-09",
+  "campaignSettings": {
+    "autoplayMs": 8500,
+    "showPagination": true,
+    "transition": "fade"
+  },
+  "campaigns": [
+    {
+      "id": "software-mobile",
+      "enabled": true,
+      "eyebrow": "SOFTWARE & MOBILE DEVELOPMENT",
+      "heading": "Technology that moves your business forward.",
+      "subheading": "Websites. Digital platforms. Android & iOS applications.",
+      "description": "We design and build business websites, e-commerce stores, marketplaces, portals, SaaS products and custom applications around your users and operating needs.",
+      "primaryCta": { "label": "Explore software services", "href": "services/software-engineering.html" },
+      "secondaryCta": { "label": "Discuss a project", "href": "contact.html" },
+      "media": {
+        "imageUrl": "",
+        "videoUrl": "",
+        "alt": "Software and mobile product campaign media"
+      }
+    },
+    {
+      "id": "ai-llm",
+      "enabled": true,
+      "eyebrow": "AI, LLMs & INTELLIGENT AUTOMATION",
+      "heading": "Make intelligent systems useful.",
+      "subheading": "AI models. Chatbots. Agents. Connected workflows.",
+      "description": "We develop and integrate AI and LLM capabilities, build chatbots and agents, support data annotation and evaluation, and automate well-defined business processes.",
+      "primaryCta": { "label": "Explore AI services", "href": "services/ai-automation.html" },
+      "secondaryCta": { "label": "Discuss an AI project", "href": "contact.html?service=AI%2C%20LLM%20%26%20intelligent%20automation" },
+      "media": {
+        "imageUrl": "",
+        "videoUrl": "",
+        "alt": "AI and intelligent automation campaign media"
+      }
+    },
+    {
+      "id": "creative-content",
+      "enabled": true,
+      "eyebrow": "GRAPHIC DESIGN & CONTENT",
+      "heading": "Give your ideas a clear identity.",
+      "subheading": "Visual design. Content writing. Content management.",
+      "description": "From brand identity and campaign graphics to website copy, product descriptions, editorial planning and content operations, we help keep your communication consistent.",
+      "primaryCta": { "label": "Explore creative services", "href": "services/creative-design.html" },
+      "secondaryCta": { "label": "Discuss a design project", "href": "contact.html?service=Graphic%20design%20%26%20creative%20services" },
+      "media": {
+        "imageUrl": "",
+        "videoUrl": "",
+        "alt": "Graphic design and content campaign media"
+      }
+    },
+    {
+      "id": "digital-growth",
+      "enabled": true,
+      "eyebrow": "DIGITAL MARKETING & GROWTH",
+      "heading": "Help the right audience find you.",
+      "subheading": "SEO. AEO. GEO. Google Ads. Meta Ads.",
+      "description": "We bring search optimization, useful content, paid campaign management, analytics and conversion improvements into a coordinated growth approach.",
+      "primaryCta": { "label": "Explore digital growth", "href": "services/digital-growth.html" },
+      "secondaryCta": { "label": "Discuss marketing", "href": "contact.html?service=Digital%20marketing%20%26%20growth" },
+      "media": {
+        "imageUrl": "",
+        "videoUrl": "",
+        "alt": "Digital marketing and search campaign media"
+      }
+    },
+    {
+      "id": "ecommerce-operations",
+      "enabled": true,
+      "eyebrow": "E-COMMERCE & MARKETPLACE OPERATIONS",
+      "heading": "Make every store operation count.",
+      "subheading": "Store management. Product research. Virtual assistance.",
+      "description": "We support e-commerce stores and marketplace teams with product hunting, catalogue management, listings, advertising coordination and day-to-day virtual assistant services.",
+      "primaryCta": { "label": "Explore commerce services", "href": "services/ecommerce-operations.html" },
+      "secondaryCta": { "label": "Discuss store operations", "href": "contact.html?service=E-commerce%20%26%20marketplace%20operations" },
+      "media": {
+        "imageUrl": "",
+        "videoUrl": "",
+        "alt": "E-commerce and marketplace operations campaign media"
+      }
+    },
+    {
+      "id": "blockchain-web3",
+      "enabled": true,
+      "eyebrow": "BLOCKCHAIN & WEB3",
+      "heading": "Build connected decentralized products.",
+      "subheading": "Smart contracts. DApps. On-chain integrations.",
+      "description": "We engineer blockchain applications, smart contracts, decentralized governance and wallet-connected product experiences with careful testing and clear delivery boundaries.",
+      "primaryCta": { "label": "Explore blockchain services", "href": "services/blockchain-web3.html" },
+      "secondaryCta": { "label": "Discuss a Web3 project", "href": "contact.html?service=Blockchain%20%26%20Web3" },
+      "media": {
+        "imageUrl": "",
+        "videoUrl": "",
+        "alt": "Blockchain and Web3 campaign media"
+      }
+    }
+  ],
+  "portfolio": [
+    {
+      "id": "strideto",
+      "name": "STRIDETO",
+      "category": "Career & education platform",
+      "status": "Owner-reported public live",
+      "statusTone": "owner",
+      "summary": "A career and education opportunity platform connecting jobs, scholarships, admissions and career resources.",
+      "evidence": "Current workflow smoke testing and fresh current-brand interface captures remain pending.",
+      "href": "work/strideto.html"
+    },
+    {
+      "id": "regexlab",
+      "name": "RegexLab",
+      "category": "Developer tool",
+      "status": "Release track pending",
+      "statusTone": "pending",
+      "summary": "A browser-based regular-expression testing and learning tool for inspecting matches and iterating on patterns.",
+      "evidence": "A public browser-tool reference exists in the source records; the current release and monetization model remains an owner decision.",
+      "href": "work/regexlab.html"
+    },
+    {
+      "id": "jotjson",
+      "name": "JotJSON",
+      "category": "Developer tool",
+      "status": "Release track pending",
+      "statusTone": "pending",
+      "summary": "A local-first JSON toolkit and learning playground for working with structured data in the browser.",
+      "evidence": "A public browser-tool reference exists in the source records; the current release and monetization model remains an owner decision.",
+      "href": "work/jotjson.html"
+    },
+    {
+      "id": "siteintel-pulse",
+      "name": "SiteIntel Pulse",
+      "category": "Website intelligence",
+      "status": "In development",
+      "statusTone": "development",
+      "summary": "An evidence-driven website intelligence and growth-audit platform under development.",
+      "evidence": "The public static showcase is not the full interactive scanner. The complete scanner requires a separate Node.js host.",
+      "href": "work/siteintel-pulse.html"
+    },
+    {
+      "id": "free-ai-mixer",
+      "name": "Free AI Mixer",
+      "category": "AI creative workflow",
+      "status": "In development",
+      "statusTone": "development",
+      "summary": "A creative AI workflow concept for provider integrations, media-generation jobs and transparent workflow states.",
+      "evidence": "A hosted public application and working generation endpoint are not confirmed.",
+      "href": "work/free-ai-mixer.html"
+    }
+  ]
+}

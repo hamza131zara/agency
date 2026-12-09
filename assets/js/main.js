@@ -701,3 +701,185 @@ if (briefForm) {
   chatScript.async = true;
   document.head.appendChild(chatScript);
 })();
+
+
+/* Independent top announcement ticker. The hero campaign carousel is managed separately. */
+(() => {
+  const messages = [
+    "SOFTWARE & MOBILE APPLICATION DEVELOPMENT",
+    "AI, LLM INTEGRATION & INTELLIGENT AUTOMATION",
+    "GRAPHIC DESIGN, CONTENT WRITING & MANAGEMENT",
+    "SEO, AEO, GEO, GOOGLE ADS & META ADS",
+    "E-COMMERCE, PRODUCT & MARKETPLACE OPERATIONS",
+    "BLOCKCHAIN & WEB3 ENGINEERING"
+  ];
+  document.querySelectorAll(".site-header").forEach(header => {
+    if (header.previousElementSibling?.classList.contains("sdc-topline")) return;
+    const strip = document.createElement("div");
+    strip.className = "sdc-topline";
+    const inner = document.createElement("div");
+    inner.className = "sdc-topline-inner";
+    const mark = document.createElement("span");
+    mark.className = "sdc-topline-mark";
+    mark.textContent = "SDC";
+    const message = document.createElement("span");
+    message.className = "sdc-topline-message";
+    message.setAttribute("aria-live", "off");
+    inner.append(mark, message);
+    strip.append(inner);
+    header.parentNode?.insertBefore(strip, header);
+    let index = 0;
+    message.textContent = messages[index];
+    let timer = 0;
+    const stop = () => {
+      if (timer) window.clearInterval(timer);
+      timer = 0;
+    };
+    const start = () => {
+      stop();
+      if (document.hidden || messages.length < 2) return;
+      timer = window.setInterval(() => {
+        index = (index + 1) % messages.length;
+        message.textContent = messages[index];
+      }, 5200);
+    };
+    strip.addEventListener("pointerenter", stop);
+    strip.addEventListener("pointerleave", start);
+    document.addEventListener("visibilitychange", start);
+    start();
+  });
+})();
+
+/* SDC service mega-menu: real service routes, hover on desktop and an explicit keyboard/mobile toggle. */
+(() => {
+  const nav = document.querySelector("#primary-nav");
+  const serviceLink = nav?.querySelector('a[href$="services.html"]');
+  if (!nav || !serviceLink || nav.querySelector(".nav-services-item")) return;
+
+  const groups = [
+    { title: "SOFTWARE & WEB PLATFORMS", links: [
+      ["Website development", "/services/website-development.html"],
+      ["WordPress development", "/services/wordpress-development.html"],
+      ["Shopify development", "/services/shopify-development.html"],
+      ["WooCommerce development", "/services/woocommerce-development.html"]
+    ]},
+    { title: "MOBILE & INTELLIGENT SYSTEMS", links: [
+      ["Android & iOS apps", "/services/mobile-app-development.html"],
+      ["AI integrations", "/services/ai-integration.html"],
+      ["AI agent development", "/services/ai-agent-development.html"],
+      ["LLM & MCP server development", "/services/llm-mcp-development.html"]
+    ]},
+    { title: "DESIGN, DATA & CONTENT", links: [
+      ["UI / UX design", "/services/ui-ux-design.html"],
+      ["Graphic design", "/services/graphic-design.html"],
+      ["Data annotation", "/services/data-annotation.html"],
+      ["Content creation & management", "/services/content-services.html"]
+    ]},
+    { title: "DIGITAL GROWTH & ADVERTISING", links: [
+      ["SEO / AEO / GEO", "/services/digital-marketing.html"],
+      ["Google & Meta Ads", "/services/ads-management.html"],
+      ["Digital marketing strategy", "/services/digital-marketing.html"]
+    ]},
+    { title: "E-COMMERCE & VIRTUAL ASSISTANCE", links: [
+      ["Amazon, eBay, Walmart & Temu VA", "/services/marketplace-virtual-assistant.html"],
+      ["Multi-channel store operations", "/services/ecommerce-operations.html"],
+      ["Personal-brand sales management", "/services/personal-brand-operations.html"],
+      ["All e-commerce operations", "/services/ecommerce-operations.html"]
+    ]}
+  ];
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "nav-services-item";
+  const toggle = document.createElement("button");
+  toggle.className = "services-menu-toggle";
+  toggle.type = "button";
+  toggle.setAttribute("aria-label", "Open service categories");
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", "sdc-services-mega-menu");
+  toggle.textContent = "⌄";
+
+  const menu = document.createElement("div");
+  menu.className = "services-mega-menu";
+  menu.id = "sdc-services-mega-menu";
+  menu.setAttribute("aria-label", "SDC service categories");
+
+  const menuTop = document.createElement("div");
+  menuTop.className = "services-mega-top";
+  const label = document.createElement("span");
+  label.textContent = "SDC / SERVICES";
+  const allServices = document.createElement("a");
+  allServices.href = "/services.html";
+  allServices.textContent = "View all services ↗";
+  menuTop.append(label, allServices);
+
+  const grid = document.createElement("div");
+  grid.className = "services-mega-grid";
+  groups.forEach((group, groupIndex) => {
+    const column = document.createElement("section");
+    column.className = "services-mega-column";
+    const heading = document.createElement("h3");
+    heading.textContent = group.title;
+    column.appendChild(heading);
+    group.links.forEach(([name, href]) => {
+      const link = document.createElement("a");
+      link.href = href;
+      link.textContent = name;
+      link.setAttribute("data-service-menu-group", String(groupIndex));
+      column.appendChild(link);
+    });
+    grid.appendChild(column);
+  });
+  menu.append(menuTop, grid);
+  serviceLink.classList.add("nav-services-overview-link");
+  serviceLink.replaceWith(wrapper);
+  wrapper.append(serviceLink, toggle, menu);
+
+  const close = () => {
+    wrapper.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open service categories");
+  };
+  const open = () => {
+    wrapper.classList.add("is-open");
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "Close service categories");
+  };
+  toggle.addEventListener("click", () => {
+    if (wrapper.classList.contains("is-open")) close();
+    else open();
+  });
+  wrapper.addEventListener("mouseenter", () => {
+    if (window.innerWidth > 850 && window.matchMedia("(hover: hover) and (pointer: fine)").matches) open();
+  });
+  wrapper.addEventListener("mouseleave", () => {
+    if (window.innerWidth > 850 && window.matchMedia("(hover: hover) and (pointer: fine)").matches && !wrapper.contains(document.activeElement)) close();
+  });
+  wrapper.addEventListener("focusin", event => { if (event.target === toggle) open(); });
+  wrapper.addEventListener("focusout", event => {
+    if (!wrapper.contains(event.relatedTarget)) close();
+  });
+  menu.addEventListener("click", event => {
+    if (event.target.closest("a")) close();
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!wrapper.contains(event.target)) close();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && wrapper.classList.contains("is-open")) {
+      close();
+      toggle.focus();
+    }
+  });
+})();
+
+/* Keep the required legal links available on every static and generated page footer. */
+(() => {
+  const footerLinks = document.querySelector("footer .footer-links");
+  if (!footerLinks) return;
+  if (!footerLinks.querySelector('a[href$="/disclaimer.html"], a[href="disclaimer.html"], a[href="../disclaimer.html"]')) {
+    const link = document.createElement("a");
+    link.href = "/disclaimer.html";
+    link.textContent = "Disclaimer";
+    footerLinks.appendChild(link);
+  }
+})();

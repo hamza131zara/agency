@@ -531,3 +531,43 @@ R5 has opened on branch `docs/redesign-r5-visual-concepts` with:
 The brief defines three distinct concepts: Editorial Engineering Studio, Spatial Digital Studio and Product & Portfolio Atlas. The owner must select/revise a visual result before any interactive prototype is built. The prototype will focus on the homepage and preserve the multi-page architecture, exact SDC artwork, accessible states and current product release boundaries.
 
 The actual visual image explorations and selected interactive prototype are not yet complete in this environment. The concept-selection step must run in Product Design Work mode so visual alternatives can be generated and selected before implementation. No app code, CSS, routes, assets or production configuration have been modified by opening R5.
+
+
+## 22. R6 — Homepage Integration & Content Controls opened — 9 December 2026
+
+R6 implementation is being prepared on the isolated branch `feat/homepage-r6-carousel-services-content`, based on main `66fae28fce46a3d991b8546123a1a425d9d50b67`.
+
+The branch integrates the selected R5 Editorial Systems direction into the real homepage with a more responsive two-column-to-stacked hero, a three-slide media carousel, top-of-page announcement strip, expanded service copy and an About Quick Answers section. It preserves the existing shared SDC AI Assistant loader, PHP inquiry form, multi-page route structure and current project-status evidence.
+
+The hero and portfolio content are sourced from `assets/data/home-content.json`. This gives the owner a single repository-managed content source editable by repository administrators through authenticated GitHub commits/pull requests. The supported image/video/embed URL rules and editorial evidence gates are documented in `docs/HOMEPAGE_CONTENT_ADMIN_WORKFLOW.md`.
+
+**Admin boundary:** this is not a visual in-site CMS. The existing lead operator API is explicitly sandbox-only and is not suitable for public content administration. A true in-site CMS remains a separately scoped feature requiring production authentication, role authorization, database/media storage, audit trail, backups and security/privacy review.
+
+R6 is **not accepted or deployed**. Required exact-head automated checks, preview screenshots, manual keyboard/screen-reader/touch review, real owner-approved hero media and owner sign-off remain open. Do not merge until those gates are reviewed.
+
+
+## 23. R7 — Services Taxonomy & Case-Study Experience — 9 December 2026
+
+R7 implementation is being prepared on the existing review branch `feat/homepage-r6-carousel-services-content`, extending the R6 homepage integration.
+
+Scope:
+- responsive SDC Services mega-menu grouped around SDC's approved delivery capabilities;
+- 16 focused service detail routes, each using shared managed banner and content components;
+- category-filterable Services directory powered by a page registry;
+- configurable service and case-study hero image/video fields;
+- case-study responsive preview slots for real desktop/tablet/mobile captures;
+- two opposing technology marquee tracks for project-specific, verified stacks;
+- animated numeric portfolio/capability metrics immediately adjoining the full-screen homepage hero;
+- automated route, schema, responsive and interaction checks.
+
+Content source of truth:
+- `assets/data/home-content.json` for homepage campaigns and portfolio cards;
+- `assets/data/page-experience.json` for services and project detail presentation.
+
+Publication limits:
+- no project screenshot, outcome metric, client count, review, testimonial or unverified technology stack is invented;
+- responsive preview blocks remain hidden until real, approved images are provided;
+- service and project media accept only public HTTPS URLs;
+- repository editing remains the interim content-management method; a production-authenticated in-site media CMS is separate scope.
+
+R7 is not accepted or deployed. Exact-head CI, Netlify Deploy Preview review, manual responsive/keyboard/screen-reader checks and owner approval remain required. Production domain, DNS, backend credentials and hosting configuration remain untouched.

@@ -1,0 +1,837 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-12-09",
+  "servicePages": [
+    {
+      "slug": "website-development",
+      "title": "Website Development",
+      "category": "Software & Web",
+      "eyebrow": "SOFTWARE / WEBSITE ENGINEERING",
+      "heading": "Websites built around your business and your users.",
+      "lead": "From a clear company website to a complex digital platform, we plan, design and develop responsive web experiences with maintainable structure and a practical content workflow.",
+      "description": "Website development covers the public experience, content structure, technical foundation and integrations required for a useful, reliable website. The scope is shaped around the visitors, business process and content the site needs to support.",
+      "deliverables": [
+        "Business, corporate and agency websites",
+        "Portfolio, landing-page and campaign experiences",
+        "Customer portals, directories and knowledge hubs",
+        "Responsive front-end implementation and CMS integration",
+        "Forms, analytics, search, integrations and technical SEO foundations"
+      ],
+      "questions": [
+        [
+          "Can you redesign an existing website?",
+          "Yes. We can review the existing site, content, analytics and technical setup, then agree what to retain, improve or replace."
+        ],
+        [
+          "Do you provide hosting and domain registration?",
+          "Hosting and domain responsibilities are agreed during discovery. We can advise on deployment and configure an approved hosting environment, but third-party account charges remain with the owner."
+        ]
+      ],
+      "related": [
+        "wordpress-development",
+        "mobile-app-development",
+        "ui-ux-design"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Website Development campaign image"
+    },
+    {
+      "slug": "mobile-app-development",
+      "title": "Android & iOS Mobile App Development",
+      "category": "Software & Apps",
+      "eyebrow": "MOBILE / ANDROID & IOS",
+      "heading": "Mobile experiences designed for the way people use your product.",
+      "lead": "We plan and build Android and iOS applications, from focused customer apps to operational tools that connect with your web platform and backend services.",
+      "description": "Mobile application work starts with the user journeys, device capabilities, service integrations and release requirements. Native or cross-platform implementation is selected to fit the product rather than forcing every project into one approach.",
+      "deliverables": [
+        "Android application development",
+        "iOS application development",
+        "Cross-platform mobile applications where appropriate",
+        "API, authentication, payment and notification integrations",
+        "Device testing, release preparation and maintenance planning"
+      ],
+      "questions": [
+        [
+          "Can one codebase support Android and iOS?",
+          "For suitable products, a cross-platform approach can share much of the application code. The choice depends on device features, performance, platform behavior and long-term support."
+        ],
+        [
+          "Do you publish apps to app stores?",
+          "Store submission support can be included in an agreed scope. The client owns the developer accounts, app-store agreements and any third-party fees."
+        ]
+      ],
+      "related": [
+        "website-development",
+        "ui-ux-design",
+        "ai-integration"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Android & iOS Mobile App Development campaign image"
+    },
+    {
+      "slug": "ai-integration",
+      "title": "AI Integration Services",
+      "category": "AI & Data",
+      "eyebrow": "AI / PRODUCT INTEGRATION",
+      "heading": "Connect AI capabilities to real product workflows.",
+      "lead": "We integrate language models and AI services into websites, applications and internal workflows with clear inputs, permissions, evaluation and human review where needed.",
+      "description": "AI integration projects connect selected model or provider capabilities to a defined user or business task. We assess the available data, privacy requirements, expected behavior, operating cost and failure handling before recommending an approach.",
+      "deliverables": [
+        "LLM and model-provider API integrations",
+        "Retrieval-augmented generation and knowledge search",
+        "Document extraction, classification and summarization workflows",
+        "AI features embedded in web and mobile products",
+        "Evaluation, logging, access control and human-review steps"
+      ],
+      "questions": [
+        [
+          "Can you integrate an existing AI provider?",
+          "Yes, where the provider offers a suitable API and the account, usage rights and data handling arrangements are approved."
+        ],
+        [
+          "Can AI outputs be guaranteed to be correct?",
+          "No. AI outputs require evaluation and appropriate human oversight. We design safeguards around the intended use and the consequences of an incorrect result."
+        ]
+      ],
+      "related": [
+        "ai-agent-development",
+        "llm-mcp-development",
+        "data-annotation"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "AI Integration Services campaign image"
+    },
+    {
+      "slug": "ai-agent-development",
+      "title": "AI Agent Development",
+      "category": "AI & Data",
+      "eyebrow": "AI / AGENTS & WORKFLOWS",
+      "heading": "Build AI agents with clear tools, limits and approvals.",
+      "lead": "We design task-focused AI agents and multi-step workflows that connect approved tools, retrieve relevant context and keep human approval in the loop for sensitive actions.",
+      "description": "An agent is useful only when its job, tool permissions, stopping conditions and escalation path are explicit. We define those boundaries before connecting an agent to business systems or customer-facing workflows.",
+      "deliverables": [
+        "Task-specific AI assistants and agents",
+        "Tool calling and controlled API actions",
+        "Multi-step and multi-agent workflow orchestration",
+        "Human approval, escalation and audit events",
+        "Test scenarios, failure handling and ongoing evaluation"
+      ],
+      "questions": [
+        [
+          "Can an agent take actions in business systems?",
+          "Only when the connected account and permission scope are approved. Sensitive or irreversible actions should include validation and human approval."
+        ],
+        [
+          "Do agents work without supervision?",
+          "Not reliably for every task. We define what can run automatically and where the workflow must pause, ask for confirmation or escalate."
+        ]
+      ],
+      "related": [
+        "ai-integration",
+        "llm-mcp-development",
+        "data-annotation"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "AI Agent Development campaign image"
+    },
+    {
+      "slug": "llm-mcp-development",
+      "title": "LLM & MCP Server Development",
+      "category": "AI & Data",
+      "eyebrow": "AI / LLM & MCP ENGINEERING",
+      "heading": "Connect models with the tools and context they need.",
+      "lead": "We build LLM-powered services and Model Context Protocol servers that expose carefully scoped tools and resources to supported AI clients.",
+      "description": "LLM and MCP work requires a clear boundary between the model, the connected systems and the permissions available to each tool. We focus on useful interfaces, authorization, error handling and observable behavior.",
+      "deliverables": [
+        "LLM application and orchestration layers",
+        "MCP server tools, resources and prompt interfaces",
+        "Authenticated API and business-system connectors",
+        "Context retrieval and structured response handling",
+        "Permission boundaries, logging and integration tests"
+      ],
+      "questions": [
+        [
+          "Can you connect an MCP server to our internal tools?",
+          "Yes, after reviewing the systems, authentication method, permission model and data that each tool is allowed to expose."
+        ],
+        [
+          "Can the same MCP server work with every AI client?",
+          "Client support and protocol capabilities vary. We verify the target clients and document any capability differences during implementation."
+        ]
+      ],
+      "related": [
+        "ai-integration",
+        "ai-agent-development",
+        "website-development"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "LLM & MCP Server Development campaign image"
+    },
+    {
+      "slug": "ui-ux-design",
+      "title": "UI / UX Design",
+      "category": "Design & Content",
+      "eyebrow": "DESIGN / PRODUCT EXPERIENCE",
+      "heading": "Interfaces that make complex work feel clear.",
+      "lead": "We structure user journeys, information architecture and interface systems for websites, mobile apps, dashboards and SaaS products.",
+      "description": "The design process aligns user needs, business rules, accessibility and implementation constraints. Deliverables are chosen for the project stage, from discovery wireframes to a detailed component system.",
+      "deliverables": [
+        "User flows and information architecture",
+        "Wireframes and interactive prototypes",
+        "Responsive website and mobile interface design",
+        "Design systems, components and interaction states",
+        "Usability, accessibility and developer handoff documentation"
+      ],
+      "questions": [
+        [
+          "Can you work in our existing Figma file?",
+          "Yes. We can review the current file, components and design conventions before agreeing how to extend or refine the existing system."
+        ],
+        [
+          "Do you also implement the design?",
+          "Design and implementation can be scoped together or separately. The handoff should include responsive states, component behavior and relevant edge cases."
+        ]
+      ],
+      "related": [
+        "website-development",
+        "mobile-app-development",
+        "graphic-design"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "UI / UX Design campaign image"
+    },
+    {
+      "slug": "wordpress-development",
+      "title": "WordPress Development",
+      "category": "Software & Web",
+      "eyebrow": "WEB / WORDPRESS",
+      "heading": "WordPress websites with a structure your team can manage.",
+      "lead": "We build and improve WordPress websites for businesses that need flexible content publishing, campaign pages and manageable site operations.",
+      "description": "WordPress projects can include a new theme, block-based page structure, approved plugin configuration, custom functionality and migration from an existing site. Plugin selection and update responsibility are defined before launch.",
+      "deliverables": [
+        "WordPress business and service websites",
+        "Custom theme and block-template development",
+        "Page-builder configuration and content migration",
+        "Plugin, form, analytics and CRM integrations",
+        "Performance, security and update planning"
+      ],
+      "questions": [
+        [
+          "Can our team edit pages after launch?",
+          "Yes. The site can be structured around approved WordPress editing tools and roles, with guidance for routine content changes."
+        ],
+        [
+          "Do you use premium plugins?",
+          "Only where the client approves the license and recurring cost. We review maintenance, update history and plugin overlap before recommending one."
+        ]
+      ],
+      "related": [
+        "website-development",
+        "shopify-development",
+        "woocommerce-development"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "WordPress Development campaign image"
+    },
+    {
+      "slug": "shopify-development",
+      "title": "Shopify Development",
+      "category": "Software & Web",
+      "eyebrow": "COMMERCE / SHOPIFY",
+      "heading": "Shopify storefronts built for clear shopping journeys.",
+      "lead": "We configure and customize Shopify stores, product experiences and storefront content around the catalogue, customer journey and operating process.",
+      "description": "Shopify delivery may include theme customization, collection architecture, product templates, navigation, analytics, approved app integrations and checkout configuration within Shopify's supported capabilities.",
+      "deliverables": [
+        "Shopify store setup and theme customization",
+        "Product, collection and navigation architecture",
+        "Responsive product and campaign pages",
+        "Approved apps, analytics and operational integrations",
+        "Storefront QA, handover and maintenance planning"
+      ],
+      "questions": [
+        [
+          "Can you migrate an existing store to Shopify?",
+          "We can assess products, customers, orders, URLs, apps and data dependencies, then define a migration and verification plan."
+        ],
+        [
+          "Are Shopify subscriptions and app charges included?",
+          "No. Shopify plan, paid themes, apps, payment processing and other third-party charges are paid by the store owner."
+        ]
+      ],
+      "related": [
+        "woocommerce-development",
+        "marketplace-virtual-assistant",
+        "ads-management"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Shopify Development campaign image"
+    },
+    {
+      "slug": "woocommerce-development",
+      "title": "WooCommerce Development",
+      "category": "Software & Web",
+      "eyebrow": "COMMERCE / WOOCOMMERCE",
+      "heading": "WooCommerce stores connected to your WordPress experience.",
+      "lead": "We build and extend WooCommerce storefronts, product catalogues and operational workflows for businesses that want commerce integrated with WordPress.",
+      "description": "WooCommerce scope depends on catalogue structure, shipping, taxes, payment gateways, checkout requirements, extensions and hosting. We identify those dependencies before implementation.",
+      "deliverables": [
+        "WooCommerce store setup and theme integration",
+        "Product, category, variation and attribute modelling",
+        "Payment, shipping and tax configuration support",
+        "Checkout, order and notification customizations",
+        "Performance, backup and extension-maintenance planning"
+      ],
+      "questions": [
+        [
+          "Can you customize checkout?",
+          "Yes, within the supported WordPress and WooCommerce environment. The scope depends on payment, shipping, tax and validation requirements."
+        ],
+        [
+          "Will the store work with any hosting?",
+          "Hosting must meet WordPress and WooCommerce requirements. We review capacity, backups, security and staging options before deployment."
+        ]
+      ],
+      "related": [
+        "wordpress-development",
+        "shopify-development",
+        "marketplace-virtual-assistant"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "WooCommerce Development campaign image"
+    },
+    {
+      "slug": "graphic-design",
+      "title": "Graphic Design",
+      "category": "Design & Content",
+      "eyebrow": "CREATIVE / GRAPHIC DESIGN",
+      "heading": "Visual communication with a consistent brand language.",
+      "lead": "We create graphic assets for digital products, brands, campaigns, social channels, presentations and marketing material.",
+      "description": "Graphic design work begins with the audience, message, brand system, formats and delivery channels. We establish asset sizes and reusable templates so teams can maintain consistency.",
+      "deliverables": [
+        "Brand identity and supporting visual assets",
+        "Social media and campaign graphics",
+        "Advertising and promotional creative",
+        "Presentation, pitch-deck and report design",
+        "Infographics, illustrations and production-ready exports"
+      ],
+      "questions": [
+        [
+          "Can you follow existing brand guidelines?",
+          "Yes. Provide the current logo, colors, typography, usage rules and examples so the designs remain consistent."
+        ],
+        [
+          "Do you provide editable source files?",
+          "Editable source files and export formats are agreed in the project scope and depend on the tools used."
+        ]
+      ],
+      "related": [
+        "ui-ux-design",
+        "content-services",
+        "digital-marketing"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Graphic Design campaign image"
+    },
+    {
+      "slug": "data-annotation",
+      "title": "Data Annotation & Evaluation",
+      "category": "AI & Data",
+      "eyebrow": "AI / DATA QUALITY",
+      "heading": "Prepare and review data for dependable AI workflows.",
+      "lead": "We support structured data labeling, annotation review and evaluation workflows for teams developing or refining AI systems.",
+      "description": "Annotation projects need precise label definitions, representative samples, quality criteria and reviewer guidance. We establish the agreed task format and quality review process before production work begins.",
+      "deliverables": [
+        "Text, image and structured-data annotation workflows",
+        "Label taxonomy and annotation guidelines",
+        "Quality sampling and reviewer feedback",
+        "Dataset consistency checks and issue reporting",
+        "Model-output evaluation support against agreed criteria"
+      ],
+      "questions": [
+        [
+          "Can you work with a client-defined labeling schema?",
+          "Yes. We review the schema, sample records and edge cases, then document ambiguities before annotation begins."
+        ],
+        [
+          "Can annotation accuracy be guaranteed?",
+          "No universal accuracy figure is appropriate without a defined dataset and evaluation method. Quality targets and review sampling are agreed for each project."
+        ]
+      ],
+      "related": [
+        "ai-integration",
+        "ai-agent-development",
+        "content-services"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Data Annotation & Evaluation campaign image"
+    },
+    {
+      "slug": "content-services",
+      "title": "Content Creation & Management",
+      "category": "Design & Content",
+      "eyebrow": "CONTENT / CREATION & OPERATIONS",
+      "heading": "Keep your content useful, consistent and publish-ready.",
+      "lead": "We support content writing, creative adaptation, uploading, formatting, publishing and ongoing content management across approved website and commerce channels.",
+      "description": "Content work can cover planning, writing, editing, upload and publishing operations. The client approves the subject matter, brand voice, factual claims and publication schedule before content goes live.",
+      "deliverables": [
+        "Website, landing-page and product-description writing",
+        "Blog and editorial content production",
+        "Content calendars and publishing coordination",
+        "CMS and e-commerce product content uploading",
+        "Formatting, metadata, image optimization and content updates"
+      ],
+      "questions": [
+        [
+          "Can you upload content directly to our CMS?",
+          "Yes, after access roles, approval steps, content formats and the publication workflow have been agreed."
+        ],
+        [
+          "Do you fact-check regulated or specialist claims?",
+          "Specialist claims require client-provided authoritative sources and approval by the appropriate subject expert before publication."
+        ]
+      ],
+      "related": [
+        "graphic-design",
+        "digital-marketing",
+        "wordpress-development"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Content Creation & Management campaign image"
+    },
+    {
+      "slug": "digital-marketing",
+      "title": "Digital Marketing, SEO, AEO & GEO",
+      "category": "Growth & Ads",
+      "eyebrow": "GROWTH / SEARCH & CONTENT",
+      "heading": "Make your business easier to discover and understand.",
+      "lead": "We coordinate search optimization, content strategy and digital growth work across traditional search, answer engines and generative discovery experiences.",
+      "description": "Digital marketing starts with the audience, market, current visibility, website condition and business goals. We define measurable work and reporting before recommending channels or tactics.",
+      "deliverables": [
+        "Technical, on-page and local SEO foundations",
+        "Keyword, intent and content opportunity research",
+        "Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO)",
+        "Content briefs, publishing plans and search-focused updates",
+        "Analytics setup, reporting and conversion-path improvements"
+      ],
+      "questions": [
+        [
+          "Can you guarantee first-page rankings?",
+          "No. Search results depend on competition, algorithm changes, site condition and many external factors. Work is scoped around controllable improvements and transparent reporting."
+        ],
+        [
+          "Are AEO and GEO separate from SEO?",
+          "They overlap with search and content quality but focus on how information is surfaced in answer-oriented and generative discovery experiences. The work is tailored to the available platform signals."
+        ]
+      ],
+      "related": [
+        "ads-management",
+        "content-services",
+        "marketplace-virtual-assistant"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Digital Marketing, SEO, AEO & GEO campaign image"
+    },
+    {
+      "slug": "ads-management",
+      "title": "Google & Meta Ads Management",
+      "category": "Growth & Ads",
+      "eyebrow": "GROWTH / PAID CAMPAIGNS",
+      "heading": "Plan, launch and improve paid campaigns with clear reporting.",
+      "lead": "We support campaign planning, account structure, creative coordination, tracking and ongoing management for Google Ads and Meta Ads.",
+      "description": "Paid advertising requires a clear offer, landing-page path, tracking plan, target audience and approved media budget. Ad spend is paid by the client directly to the advertising platform.",
+      "deliverables": [
+        "Google Search, Display and approved campaign formats",
+        "Meta Facebook and Instagram campaign management",
+        "Campaign structure, audience and creative testing plans",
+        "Conversion tracking and landing-page alignment",
+        "Budget pacing, performance review and reporting"
+      ],
+      "questions": [
+        [
+          "Is the ad spend included in your management fee?",
+          "No. Platform media spend is separate and is paid from the client's advertising account."
+        ],
+        [
+          "Can you promise a specific number of leads or sales?",
+          "No. Outcomes depend on the offer, audience, competition, budget, tracking and landing-page experience. We report observed performance rather than guarantee results."
+        ]
+      ],
+      "related": [
+        "digital-marketing",
+        "content-services",
+        "shopify-development"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Google & Meta Ads Management campaign image"
+    },
+    {
+      "slug": "marketplace-virtual-assistant",
+      "title": "Marketplace Virtual Assistant Services",
+      "category": "E-commerce & VA",
+      "eyebrow": "COMMERCE / MARKETPLACE OPERATIONS",
+      "heading": "Keep marketplace operations organized across channels.",
+      "lead": "We provide scoped virtual-assistant and operations support for sellers working across Amazon, eBay, Walmart Marketplace, Shopify and Temu, subject to platform eligibility and approved account access.",
+      "description": "Marketplace operations vary by seller program, region, account permissions and category. We agree the supported marketplaces, tasks, escalation rules and access controls before starting.",
+      "deliverables": [
+        "Product research and product-hunting support",
+        "Listing creation, updates and catalogue hygiene",
+        "Order, inventory and operational task coordination",
+        "Customer-message and case workflow assistance",
+        "Store reporting, issue tracking and handoff documentation"
+      ],
+      "questions": [
+        [
+          "Can you manage multiple marketplaces?",
+          "The supported channels and work volume are agreed after reviewing seller access, regions, catalogue and operational requirements."
+        ],
+        [
+          "Will you use our seller account credentials?",
+          "Access should be provided through platform-supported user permissions wherever available. Do not share primary passwords or payment credentials."
+        ]
+      ],
+      "related": [
+        "shopify-development",
+        "ecommerce-operations",
+        "personal-brand-operations"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Marketplace Virtual Assistant Services campaign image"
+    },
+    {
+      "slug": "personal-brand-operations",
+      "title": "Personal Brand & Platform Sales Management",
+      "category": "E-commerce & VA",
+      "eyebrow": "COMMERCE / PERSONAL BRAND OPERATIONS",
+      "heading": "Support the systems behind a personal brand's online sales.",
+      "lead": "We help organize product content, platform listings, customer operations and sales administration for personal brands using approved commerce and social-selling channels.",
+      "description": "The service can cover routine publishing and sales operations, but the owner retains control of brand claims, customer data, pricing, inventory, payout accounts and final commercial decisions.",
+      "deliverables": [
+        "Product and offer catalogue administration",
+        "Content uploading and product-page maintenance",
+        "Order and customer-support task coordination",
+        "Campaign and listing calendar management",
+        "Sales activity summaries and operational checklists"
+      ],
+      "questions": [
+        [
+          "Can you operate our social or creator accounts?",
+          "Only through approved account roles and a documented scope. Account ownership and platform security remain with the client."
+        ],
+        [
+          "Can you guarantee sales growth?",
+          "No. We support the operating workflow; sales depend on the offer, audience, demand, pricing, creative, platform rules and other factors."
+        ]
+      ],
+      "related": [
+        "marketplace-virtual-assistant",
+        "content-services",
+        "ads-management"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Personal Brand & Platform Sales Management campaign image"
+    },
+    {
+      "slug": "software-engineering",
+      "title": "Software & Website Development",
+      "category": "Software & Web",
+      "eyebrow": "SOFTWARE / DIGITAL PRODUCT ENGINEERING",
+      "heading": "Build a digital product around how your business works.",
+      "lead": "We deliver websites, custom software, portals, SaaS products and integrated web applications across suitable technologies.",
+      "description": "This core service groups custom software and website delivery across the full product lifecycle.",
+      "deliverables": [
+        "Business and e-commerce websites",
+        "Portals, dashboards and SaaS products",
+        "Custom applications, APIs and databases",
+        "Responsive UX, testing and maintenance planning"
+      ],
+      "questions": [
+        [
+          "Can you extend an existing system?",
+          "Yes. We first review the codebase, access, integrations and requirements, then scope a safe path forward."
+        ]
+      ],
+      "related": [
+        "website-development",
+        "mobile-app-development",
+        "ui-ux-design"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Software development service visual",
+      "visibleInDirectory": false,
+      "primaryHref": "../contact.html?service=Software%20%26%20website%20development"
+    },
+    {
+      "slug": "ai-automation",
+      "title": "AI, LLM & Intelligent Automation",
+      "category": "AI & Data",
+      "eyebrow": "AI / LLM / AUTOMATION",
+      "heading": "Connect intelligent capabilities to practical work.",
+      "lead": "We scope AI applications, LLM integrations, chatbots, agents, retrieval workflows, data annotation and process automation.",
+      "description": "AI delivery is designed around the use case, data boundaries, model behavior and human oversight required for safe operation.",
+      "deliverables": [
+        "LLM and model integrations",
+        "AI chatbots, assistants and agents",
+        "RAG and connected tool workflows",
+        "Data annotation, evaluation and monitoring"
+      ],
+      "questions": [
+        [
+          "Can AI actions be approved by a person?",
+          "Yes. Human-review and approval steps can be built into the workflow for sensitive actions."
+        ]
+      ],
+      "related": [
+        "ai-integration",
+        "ai-agent-development",
+        "llm-mcp-development"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "AI and automation service visual",
+      "visibleInDirectory": false,
+      "primaryHref": "../contact.html?service=AI%2C%20LLM%20%26%20intelligent%20automation"
+    },
+    {
+      "slug": "blockchain-web3",
+      "title": "Blockchain & Web3",
+      "category": "Software & Web",
+      "eyebrow": "DECENTRALIZED / BLOCKCHAIN ENGINEERING",
+      "heading": "Build blockchain products with careful engineering.",
+      "lead": "We work on smart contracts, decentralized applications, wallet connections and on-chain product workflows.",
+      "description": "Blockchain scope depends on the target network, token or asset model, wallet flows, contract permissions and the verification required before release.",
+      "deliverables": [
+        "Smart contract design and implementation",
+        "Wallet-connected DApps",
+        "DAO governance and voting workflows",
+        "On-chain integrations and test suites"
+      ],
+      "questions": [
+        [
+          "Does development include an independent security audit?",
+          "An independent third-party audit is a separate scope and is not implied by development or internal testing."
+        ]
+      ],
+      "related": [
+        "website-development",
+        "ai-integration"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Blockchain and Web3 service visual",
+      "visibleInDirectory": false,
+      "primaryHref": "../contact.html?service=Blockchain%20%26%20Web3"
+    },
+    {
+      "slug": "creative-design",
+      "title": "Graphic Design & Creative Services",
+      "category": "Design & Content",
+      "eyebrow": "CREATIVE / BRAND & CONTENT",
+      "heading": "Create a consistent visual and content system.",
+      "lead": "We support brand identity, graphic assets, content writing, campaign creative and content operations.",
+      "description": "Creative work is planned around audience, message, brand voice, visual consistency and required publishing formats.",
+      "deliverables": [
+        "Brand and identity systems",
+        "Digital and social media creatives",
+        "Content writing and copywriting",
+        "Content calendars and management"
+      ],
+      "questions": [
+        [
+          "Can you manage the ongoing publishing process?",
+          "Yes. Publishing roles, channels, approval and scheduling responsibilities are agreed before work begins."
+        ]
+      ],
+      "related": [
+        "ui-ux-design",
+        "graphic-design",
+        "content-services"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Creative design service visual",
+      "visibleInDirectory": false,
+      "primaryHref": "../contact.html?service=Graphic%20design%20%26%20creative%20services"
+    },
+    {
+      "slug": "digital-growth",
+      "title": "Digital Marketing & Growth",
+      "category": "Growth & Ads",
+      "eyebrow": "DIGITAL GROWTH / SEARCH & PAID MEDIA",
+      "heading": "Coordinate search, content and paid growth work.",
+      "lead": "We support SEO, AEO, GEO, content optimization, campaign management, analytics and conversion improvements.",
+      "description": "Marketing scope is based on the audience, existing channels, measurement plan and agreed business goals. Rankings and revenue are not guaranteed.",
+      "deliverables": [
+        "Technical and on-page SEO",
+        "AEO and GEO content improvements",
+        "Google and Meta Ads management",
+        "Analytics, reporting and conversion review"
+      ],
+      "questions": [
+        [
+          "Do you guarantee rankings or leads?",
+          "No. We commit to transparent work and reporting, not outcomes controlled by search engines, platforms or market demand."
+        ]
+      ],
+      "related": [
+        "ads-management",
+        "content-services",
+        "marketplace-virtual-assistant"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Digital marketing service visual",
+      "visibleInDirectory": false,
+      "primaryHref": "../contact.html?service=Digital%20marketing%20%26%20growth"
+    },
+    {
+      "slug": "ecommerce-operations",
+      "title": "E-commerce & Marketplace Operations",
+      "category": "E-commerce & VA",
+      "eyebrow": "COMMERCE / STORE OPERATIONS",
+      "heading": "Keep online stores and marketplace operations moving.",
+      "lead": "We support store management, product research, listings, catalogue maintenance, advertising coordination and virtual-assistant workflows.",
+      "description": "Supported channels, account roles and recurring tasks are confirmed against seller access and platform eligibility before operations begin.",
+      "deliverables": [
+        "Marketplace and store operations",
+        "Product research and catalogue management",
+        "Listing and content maintenance",
+        "Order, inventory and customer workflow support"
+      ],
+      "questions": [
+        [
+          "Which platforms can be supported?",
+          "Scope can include Amazon, eBay, Walmart Marketplace, Shopify and Temu where the seller account and service tasks are eligible."
+        ]
+      ],
+      "related": [
+        "shopify-development",
+        "marketplace-virtual-assistant",
+        "personal-brand-operations"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "E-commerce operations service visual",
+      "visibleInDirectory": false,
+      "primaryHref": "../contact.html?service=E-commerce%20%26%20marketplace%20operations"
+    }
+  ],
+  "projects": [
+    {
+      "slug": "strideto",
+      "title": "STRIDETO",
+      "eyebrow": "CAREER & EDUCATION PLATFORM",
+      "heading": "A career and education platform built to connect opportunity with action.",
+      "lead": "STRIDETO brings career and education opportunities into one platform, including jobs, scholarships, admissions and related resources.",
+      "projectType": "Career & education platform",
+      "status": "Owner-reported public live",
+      "statusNote": "Current public workflows and a fresh set of approved responsive interface captures require re-verification before this page is promoted as a quantified client case study.",
+      "technologies": [],
+      "responsivePreviews": {},
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "STRIDETO project visual"
+    },
+    {
+      "slug": "regexlab",
+      "title": "RegexLab",
+      "eyebrow": "DEVELOPER TOOL / BROWSER APPLICATION",
+      "heading": "A browser-based workspace for testing and learning regular expressions.",
+      "lead": "RegexLab is a regular-expression testing and learning tool for exploring patterns and inspecting matches in a browser-based workflow.",
+      "projectType": "Developer tool / web application",
+      "status": "Release track pending",
+      "statusNote": "Repository documentation identifies TypeScript, Playwright and GitHub Pages deployment. No business outcome or usage metric is claimed.",
+      "technologies": [
+        "TypeScript",
+        "Playwright",
+        "GitHub Pages"
+      ],
+      "responsivePreviews": {},
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "RegexLab project visual"
+    },
+    {
+      "slug": "jotjson",
+      "title": "JotJSON",
+      "eyebrow": "LOCAL-FIRST DEVELOPER TOOL",
+      "heading": "A local-first JSON toolkit for working with structured data.",
+      "lead": "JotJSON is a browser-based JSON toolkit and learning playground designed around local-first workflows and structured data editing.",
+      "projectType": "Developer toolkit and learning playground",
+      "status": "Release track pending",
+      "statusNote": "Repository documentation identifies React, TypeScript, Vite, Tailwind CSS, CodeMirror, Vitest, React Testing Library and Playwright.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "CodeMirror",
+        "Vitest",
+        "Playwright"
+      ],
+      "responsivePreviews": {},
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "JotJSON project visual"
+    },
+    {
+      "slug": "siteintel-pulse",
+      "title": "SiteIntel Pulse",
+      "eyebrow": "WEBSITE INTELLIGENCE / GROWTH AUDIT",
+      "heading": "Turn website observations into clear, actionable intelligence.",
+      "lead": "SiteIntel Pulse is an evidence-driven website intelligence and growth-audit platform. Its public static showcase is separate from the full interactive scanner.",
+      "projectType": "Website intelligence platform",
+      "status": "In development",
+      "statusNote": "The full interactive scanner is not hosted at the static showcase URL. The verified repository stack signals are Next.js, TypeScript and SQLite via Node's SQLite API.",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "SQLite"
+      ],
+      "responsivePreviews": {},
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "SiteIntel Pulse project visual"
+    },
+    {
+      "slug": "free-ai-mixer",
+      "title": "Free AI Mixer",
+      "eyebrow": "AI CREATIVE WORKFLOW / PRODUCT IN DEVELOPMENT",
+      "heading": "A structured workflow for connecting creative AI providers.",
+      "lead": "Free AI Mixer is an AI creative workflow concept focused on provider orchestration, long-running generation jobs and transparent workflow states.",
+      "projectType": "AI creative workflow platform",
+      "status": "In development",
+      "statusNote": "Reported stack areas include React and TypeScript with provider orchestration and client-side state management. A hosted generation endpoint and outcome metrics are not confirmed.",
+      "technologies": [],
+      "responsivePreviews": {},
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Free AI Mixer project visual"
+    }
+  ],
+  "serviceIndex": {
+    "title": "SDC services",
+    "eyebrow": "SOFTWARE / AI / CREATIVE / GROWTH / COMMERCE",
+    "heading": "A connected digital studio for the work ahead.",
+    "lead": "Explore software and mobile development, AI systems, design and content, search and paid growth, and e-commerce operations. Select a focused service to see what the work includes.",
+    "heroImageUrl": "",
+    "heroVideoUrl": "",
+    "heroAlt": ""
+  }
+}

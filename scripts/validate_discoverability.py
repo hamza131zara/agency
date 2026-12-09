@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 APPROVALS = ROOT / "docs" / "LAUNCH_APPROVALS.json"
 NO_INDEX = {"privacy.html", "terms.html", "disclaimer.html", "404.html", "r5-prototype.html"}
-EXPECTED_INDEXABLE_ROUTES = 26
+EXPECTED_INDEXABLE_ROUTES = 42  # Original site plus sixteen dedicated SDC service sub-pages.
 
 
 class PageMetadataParser(HTMLParser):
