@@ -60,3 +60,11 @@ R7 is not merged or production deployed. Production domain/DNS, backend credenti
 - The homepage portfolio counter now reflects the five project records actually rendered in the public Work grid; it no longer advertises an unsupported total of twelve.
 - The launch-readiness regression test now expects the 42 indexable routes and sitemap entries produced by the 16 service detail pages and existing public routes.
 - These are validation/content consistency fixes only. They do not change production deployment or imply that campaign media has been supplied.
+
+
+## Homepage rendering regression fix (9 December 2026)
+
+- Corrected the missing closing parenthesis in the campaign scrim's second linear-gradient declaration in `assets/css/home-refresh.css`. The malformed declaration caused browsers to recover from the broken rule incorrectly and left later homepage campaign, branded fallback and metric styles unapplied in the observed preview.
+- Added a version query to the homepage stylesheet URL so clients request the repaired CSS rather than reusing a cached copy.
+- Extended the existing Playwright homepage suite to assert computed campaign background/display, metric-band background, desktop four-column counters, mobile two-column counters, viewport-height hero sizing and bounded fallback brand-art dimensions.
+- Production remains unchanged until the repair PR is reviewed, merged and the main deployment is verified.
