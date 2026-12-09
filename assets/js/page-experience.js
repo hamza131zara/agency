@@ -12,6 +12,13 @@
         ? url.pathname + url.search + url.hash : "#contact";
     } catch { return "#contact"; }
   };
+  const safeHttpsAsset = value => {
+    if (typeof value !== "string" || value.length > 2048) return "";
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" && !url.username && !url.password ? url.href : "";
+    } catch { return ""; }
+  };
   const textNode = (tag, className, value) => {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -120,7 +127,7 @@
   const buildResponsivePreviews = project => {
     const entries = ["desktop", "tablet", "mobile"].filter(device => {
       const value = project.responsivePreviews?.[device];
-      return typeof value === "string" && value.trim();
+      return Boolean(safeHttpsAsset(value));
     });
     if (!entries.length) return null;
     const section = document.createElement("section");
@@ -134,7 +141,7 @@
       const figure = document.createElement("figure");
       figure.className = "sdc-responsive-preview sdc-responsive-preview-" + device;
       const image = document.createElement("img");
-      image.src = project.responsivePreviews[device];
+      image.src = safeHttpsAsset(project.responsivePreviews[device]);
       image.alt = project.previewAlt?.[device] || project.title + " " + device + " interface";
       image.loading = "lazy";
       image.decoding = "async";
