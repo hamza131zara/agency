@@ -543,3 +543,67 @@ This confirms the documentation merge did not break the existing main-branch val
 PR #58 was merged to `main` as a documentation-only commit. No production deployment was explicitly requested or manually promoted by this workflow. The Netlify app created PR Deploy Preview checks while the PR was open; GitHub's latest check-run record for the main merge commit showed the three GitHub Actions jobs, but did not provide a definitive Netlify production deployment record.
 
 Because the live domain and Netlify dashboard could not be accessed directly from this session, the merge may still have been subject to an external automatic deploy-on-main-push rule. **Do not claim that production was untouched or that no automatic deployment ran until the owner checks Netlify's production deploy history.** The actual deployed production SHA/provider mapping remains unverified. The merged changes affect README/docs only; no site HTML, CSS, JavaScript, PHP, assets or Netlify build configuration changed.
+
+
+## 19. Expanded product-route screenshot review and R1-F04 resolution — 8 December 2026
+
+### R1-F04 — resolved
+
+PR #59 merged the five product detail routes into both responsive and automated axe route arrays:
+- PR #59: https://github.com/hamza131zara/agency/pull/59
+- Merge commit: `d07e0c44b0ebb114e0603b2d841fb4a004003457`
+- Exact-head workflow [#48085112858](https://github.com/hamza131zara/agency/actions/runs/48085112858): `validate`, `browser-and-accessibility` and `automation-sandbox` all passed.
+- Both `tests/e2e/responsive.spec.cjs` and `tests/e2e/accessibility.spec.cjs` now enumerate 30 routes.
+
+### Expanded browser evidence
+
+The passing PR #59 browser job uploaded `phase-one-browser-review` artifact ID `16178103087` (18.5 MB) in run #48085112858. It contains 62 route screenshots and the Playwright HTML report:
+- 30 route captures at 1440px desktop.
+- 30 route captures at 390px mobile.
+- Homepage captures at 320px and 768px.
+
+All five product detail pages were inspected at desktop and mobile sizes:
+- `products/strideto.html`
+- `products/regexlab.html`
+- `products/jotjson.html`
+- `products/siteintel-pulse.html`
+- `products/free-ai-mixer.html`
+
+The pages displayed their project status and key commercial/demo boundaries consistently in the captures. The mobile captures rendered at 390px without visible page-level horizontal overflow; automated responsive checks also covered the route list at 320/390/768/1440px.
+
+### Additional confirmed overlap
+
+The fixed “Ask SDC” launcher is visible over page content in several 390px product-detail captures, including the intro/summary area of STRIDETO and SiteIntel Pulse. This confirms and extends R1-F10 beyond the earlier home/work/contact samples.
+
+R1-F10 remains open: adjust the fixed widget's safe area or positioning so it does not cover page text, status content, filter controls or form fields. The change needs desktop and mobile checks, keyboard focus preservation and an accessible open/close path. No chatbot CSS or JavaScript was changed during this audit.
+
+### Post-merge main CI
+
+After PR #59 merged, main push run [#48085892819](https://github.com/hamza131zara/agency/actions/runs/48085892819) completed:
+- `validate`: passed.
+- `automation-sandbox`: passed.
+- `browser-and-accessibility`: still running at last status check.
+
+Do not state the post-merge main workflow is fully passed until the final browser job conclusion is available. The exact PR-head workflow #48085112858 already passed all three jobs.
+
+### Revised R1 open items
+
+R1-F04 is resolved. R1 remains open for:
+- R1-F10: fixed assistant widget overlaps content in sampled desktop/mobile screenshots.
+- R1-F11: axe scan uses desktop only; add/perform mobile accessibility scan.
+- R1-F12: review moderate/minor axe findings and establish an explicit severity policy.
+- Performance measurements and manual keyboard/screen-reader review.
+- Current production host/deployed SHA, DNS/TLS/redirect and automatic deployment mapping.
+- Owner-approved project contribution and asset publication records.
+
+
+## 20. Final post-merge CI result — 8 December 2026
+
+Main push run [#48085892819](https://github.com/hamza131zara/agency/actions/runs/48085892819) for merge commit `d07e0c44b0ebb114e0603b2d841fb4a004003457` has now completed successfully. All three jobs passed:
+- `validate`
+- `automation-sandbox`
+- `browser-and-accessibility`
+
+This confirms the 30-route responsive/axe test update passes both its exact PR-head workflow #48085112858 and the post-merge main workflow #48085892819.
+
+R1 remains open for the non-test items listed in section 19: assistant-widget overlap, mobile axe coverage, lower-impact axe triage, manual keyboard/screen-reader review, performance measurements and production deployment mapping/approval.

@@ -315,3 +315,207 @@ See:
 - `docs/REDESIGN_ROUTE_FEATURE_INVENTORY.md`
 
 The redesign documentation is being prepared on the isolated docs branch and is intended for review through a draft pull request. Do not mark R1 complete until R1.1–R1.6 evidence is complete and the maintenance findings are accepted.
+
+
+## 12. R2 progress — public project source evidence recheck (8 December 2026)
+
+R2 source-repository review has started. The current five project repositories, README versions, latest observed commit dates, selected licence files and screenshot-directory listings are recorded in:
+- `docs/REDESIGN_PHASE_2_SOURCE_RECHECK.md`
+- `docs/REDESIGN_PHASE_2_CONTENT_EVIDENCE_PLAN.md`
+- `docs/REDESIGN_PHASE_2_TASK_LOG.md`
+
+Repository-source recheck completed for STRIDETO, RegexLab, JotJSON, SiteIntel Pulse and Free AI Mixer. The review confirms three candidate repositories declare MIT licences in their LICENSE files (STRIDETO, RegexLab and JotJSON) and three repositories contain project screenshot folders/lists (STRIDETO, RegexLab, JotJSON). SiteIntel's GitHub Pages static-showcase boundary and Free AI Mixer's configured API dependency have been documented.
+
+**R2 is not complete.** Live product workflows, owner-approved SDC contribution, screenshot/branding permissions, SiteIntel status wording, Free AI Mixer safe demo configuration, and full licence/third-party asset reviews remain open. The source-only review does not establish current uptime, production availability or permission to reuse visuals.
+
+R1 also remains open for its outstanding production deployment mapping, manual accessibility, performance and owner release evidence. These gates are separate from the R2 source inventory.
+
+
+## 13. Cross-phase R1 QA coverage correction — 8 December 2026
+
+R1 finding R1-F04 has been resolved in a separate test-only PR:
+- PR #59: https://github.com/hamza131zara/agency/pull/59
+- Merge commit: `d07e0c44b0ebb114e0603b2d841fb4a004003457`
+- Exact-head workflow [#48085112858](https://github.com/hamza131zara/agency/actions/runs/48085112858) passed `validate`, `browser-and-accessibility` and `automation-sandbox`.
+- Five product-detail routes were added to both `tests/e2e/responsive.spec.cjs` and `tests/e2e/accessibility.spec.cjs`. The responsive and axe route lists now each cover the 30 HTML routes.
+- Netlify PR Deploy Preview header rule passed; redirect/pages checks were neutral because the change was test/documentation-only.
+
+The post-merge main workflow [#48085892819](https://github.com/hamza131zara/agency/actions/runs/48085892819) was still running at the latest status check. Record its conclusion once all jobs complete.
+
+R1 is not complete. Remaining issues include R1-F10 assistant-widget overlap, R1-F11 mobile axe coverage, R1-F12 review/enforcement of moderate/minor accessibility findings, manual keyboard/screen-reader review, performance measurement and production deployment mapping. These remain before R1 acceptance.
+
+
+## 14. Final R1 automated QA checkpoint — 8 December 2026
+
+R1-F04 (the mismatch between the documented 30-route responsive/axe coverage and the 25-route test arrays) has been corrected by PR #59 and verified after merge:
+- Merge commit `d07e0c44b0ebb114e0603b2d841fb4a004003457`.
+- Exact PR-head CI [#48085112858](https://github.com/hamza131zara/agency/actions/runs/48085112858) passed all three jobs.
+- Post-merge main CI [#48085892819](https://github.com/hamza131zara/agency/actions/runs/48085892819) passed all three jobs.
+
+R1 remains open for R1-F10 assistant-widget overlap, R1-F11 mobile axe scan, R1-F12 moderate/minor axe triage, manual keyboard/screen-reader review, performance measurement and current production mapping/release evidence.
+
+R2 source review has also been prepared in PR #60; it remains an evidence/documentation step and does not authorize use of screenshots or imply SDC delivery.
+
+## 14. Owner-confirmed SDC product portfolio and commercial tracks — 9 December 2026
+
+The owner confirms that the following projects are SDC-owned projects. This owner statement establishes the SDC portfolio relationship for planning and agency positioning; it does not by itself prove current deployment status, release readiness, product performance, third-party asset rights or permission to publish particular screenshots.
+
+### 14.1 SDC-owned project portfolio
+
+| Project | Repository | Owner-confirmed relationship | Current evidence boundary |
+|---|---|---|---|
+| STRIDETO | https://github.com/Hafiz-Hamza-Liaqat/Strideto | SDC-owned | Career and education platform; source README/stack and 25 screenshot entries are recorded in the source recheck. |
+| RegexLab | https://github.com/Hafiz-Hamza-Liaqat/RegexLab | SDC-owned | Browser regex and learning tool; 7 repository screenshot entries recorded. |
+| JotJSON | https://github.com/Hafiz-Hamza-Liaqat/JotJSON | SDC-owned | Local-first JSON toolkit; 6 repository screenshot entries recorded. |
+| SiteIntel Pulse | https://github.com/Hafiz-Hamza-Liaqat/siteIntel-pulse | SDC-owned | Public static showcase is distinct from the full scanner, which requires Node.js hosting. |
+| Free AI Mixer | https://github.com/hamza131zara/Free-AI-Mixer | SDC-owned | API-backed AI scene/image mixing product; a safe public generation endpoint was not verified in the source review. |
+| RepoHealth | https://github.com/Hafiz-Hamza-Liaqat/repo-health | SDC-owned | Public repository-health and engineering-evidence analyzer. |
+| Trade Intelligence Platform | https://github.com/Hafiz-Hamza-Liaqat/trade-intelligence-platform | SDC-owned | Product scope and release evidence must be filled from its repository and owner-approved operating plan before public claims. |
+| Decentralized Research Funding | https://github.com/Hafiz-Hamza-Liaqat/Decentralized-Research-Funding | SDC-owned | Product scope and release evidence must be filled from its repository and owner-approved operating plan before public claims. |
+| Prompt Pilot | https://github.com/Hafiz-Hamza-Liaqat/Prompt-Pilot | SDC-owned | Prompt productivity tool; verify hosted workflow, usage limits and provider configuration before release. |
+| API QuickTest | https://github.com/Hafiz-Hamza-Liaqat/api-quicktest | SDC-owned | API testing utility; verify hosted workflow, security and usage boundaries before release. |
+| Auto-Trading-Agent | https://github.com/hamza131zara/Auto-Trading-Agent | SDC-owned; private/commercial | Private, licence-based product. Owner's intended sales model is documented below. |
+| InterviewOS | https://github.com/hamza131zara/interviewos | SDC-owned; private product | AI interview service for employers, with website/job-post integrations. Current README records a voice-interview proof of concept and incomplete assessment, scorecards, billing metering, recording and proctoring. |
+
+The repository access review on 9 December 2026 observed the five additional Hafiz-Hamza-Liaqat repositories as public/read-only to the connected GitHub identity, and Auto-Trading-Agent and InterviewOS as private repositories with owner/admin access. Access status is metadata only; SDC ownership is based on the owner's explicit confirmation above.
+
+### 14.2 Public free tools with advertising as the intended revenue model
+
+The owner intends to make these tools publicly accessible for free and seek Google AdSense approval/monetization:
+
+- Prompt Pilot
+- RepoHealth
+- SiteIntel Pulse
+- Free AI Mixer
+- STRIDETO
+
+This is a target business model, not confirmation that AdSense has approved any site or that advertising is live. Each public launch requires its own hosting and operational readiness check, real content, privacy/cookie and advertising disclosures as applicable, clear ownership/contact information, policies, quality review, abuse controls, cost controls and provider/API terms review. AdSense approval is not guaranteed and must not be represented as granted until Google confirms it.
+
+The free public experience must have an explicit operating budget/usage policy. For API-backed tools, define quotas, rate limits, abuse prevention, provider spend ceilings, fallback/error states and a user-facing fair-use policy before opening access without charge. Do not expose provider keys in browser code.
+
+### 14.3 Private and licence-based products
+
+**Auto-Trading-Agent**
+- Keep repository and product materials private until the commercial release is approved.
+- Intended business model: paid licence sales.
+- Prepare a controlled sales package containing product overview, verified capabilities, requirements, installation/deployment approach, support/update terms, licence terms, security and risk disclosures, versioned documentation, approved strategy documentation and customer handover materials.
+- Strategies are research hypotheses and must not be marketed as guaranteed profitable. Preserve the product's documented safety gates, risk limitations, customer-isolated deployment model and explicit authorization requirements.
+- No public download, access token, source disclosure or live-trading authorization without a separate signed-off release decision.
+
+**InterviewOS**
+- Keep the product repository private while the employer service is built and validated.
+- Intended direction: companies connect their websites/career pages or job posts; candidates complete AI-led interviews for specific vacancies.
+- The service must provide employer/tenant onboarding, job-to-interview configuration, candidate consent/disclosure, job-related structured rubrics, evidence-linked reports and authorized human review. AI output must remain decision support rather than an automatic final hiring decision.
+- Required before commercial use with real candidates: tenant isolation, authentication/authorization, consent records, privacy notice, retention/deletion controls, accessibility, security review, reliability, provider cost controls and a validated assessment/reporting workflow.
+- The current repository README says the voice interview is a proof of concept and that assessment, recruiter scorecards, billing-grade metering, recording and proctoring remain unimplemented. Do not advertise these as available until implemented and accepted.
+
+### 14.4 Other SDC-owned repositories — release classification pending
+
+Trade Intelligence Platform, Decentralized Research Funding and API QuickTest are confirmed SDC-owned by the owner, but their specific public/private release track, monetization, deployment status and product claims are not yet confirmed in this decision record. Do not silently assign them to the AdSense/free tier or private sales tier.
+
+RegexLab, JotJSON and Trade Intelligence Platform, Decentralized Research Funding and API QuickTest require owner confirmation of their intended business/release track before publishing the catalogue taxonomy. The initial public-free list above is exactly the five products selected by the owner; it is not an exhaustive claim about every owned project.
+
+### 14.5 Portfolio website information architecture
+
+Separate the SDC website's:
+1. **Work / Projects** — a truthful record of SDC-owned projects and development work, with lifecycle stage and evidence.
+2. **Products / Tools** — customer-facing software with separate availability labels: Public Free, Private / Licensed, In Development, or Research / Internal.
+3. **Solutions / Services** — custom agency delivery and engagements, not automatically interchangeable with SDC-owned product records.
+
+Do not confuse "SDC-owned" with "publicly available", "production-ready", "customer-deployed", or "commercially licensed". Every card/detail page must display the correct status and approved call to action. A free tool under development must not show a working live-tool CTA; a private product must not expose its repository or download link.
+
+### 14.6 R2 evidence actions added by this owner decision
+
+- Reconcile existing five-product catalogue and portfolio evidence register with the confirmed 12-project SDC-owned inventory.
+- Read and summarize the README, stack, functionality, deployment instructions, current phase and release gaps for the seven new repositories, with special attention to the five public repositories and the two private products.
+- Create a project-level deployment/release matrix: public/private, intended model, domain/URL, hosting/runtime, API providers, recurring cost, quota, privacy/data, owner approval and current release state.
+- Validate live URLs and end-to-end user journeys before assigning a Public/Live status.
+- Create separate AdSense readiness checklists per intended free-public website; record application/submission and approval states separately.
+- Create Auto-Trading-Agent sales-package document inventory and approval gates.
+- Create InterviewOS employer integration and candidate interview readiness checklist with privacy, consent, fairness, human review and billing/cost gates.
+- Keep R2 open until source review, release classification, live validation, asset permissions and evidence-backed copy are complete.
+
+## 15. Agency portfolio case studies and independent product domains — owner direction, 9 December 2026
+
+The owner confirms that each tool will be deployed separately on its own domain and hosting arrangement. Some product deployments already exist. The SDC agency website is the **portfolio showcase**, not the shared host for these applications.
+
+The Work / Projects section will present SDC-owned project case studies with:
+- Product screenshots and approved visual assets.
+- Plain-language problem, audience and solution.
+- Evidence-backed feature descriptions and workflows.
+- Technology information grouped by frontend, backend, database/authentication, AI/provider, blockchain, storage, infrastructure and testing where relevant.
+- Current lifecycle/release status and known limitations.
+- An agency-hosted case-study page with a stable URL.
+- An optional external **Visit live product** link, added only after the product's separate domain is live, the URL is owner-approved and the intended workflow is smoke-tested.
+
+The agency site must not imply that it hosts a product, shares its runtime/database/authentication or provides a single cross-product account. Do not use an iframe or reverse proxy by default. The product's own domain and hosting remain the operational destination. Advertising/AdSense, where approved, is operated on the corresponding independent public product site rather than inferred from the agency case study.
+
+The content schema, technology-evidence rules, screenshot approval fields, live-link gates and independent deployment register are specified in `docs/REDESIGN_PORTFOLIO_CASE_STUDY_SPEC.md`.
+
+R2 now includes README-level review for all seven repositories added in the owner confirmation. That review level is not equivalent to full code/manifest verification: the Trade Intelligence Platform README is only a short one-line description and does not document a stack or release state; other projects require source cross-checking for exact stack and feature claims.
+
+The public website may publish an evidence-backed case study before a separate product site is live. In that case it must omit the Visit action and show the correct lifecycle state. The link can be added later without changing the case-study URL.
+
+## 16. Owner-reported current deployment status — 9 December 2026
+
+The owner supplied the following deployment/use update. These are owner-reported operational states, not independent uptime or workflow-verification results:
+
+| Product | Owner-reported current state | Owner-supplied destination | Portfolio treatment now |
+|---|---|---|---|
+| STRIDETO | Active and publicly live | https://strideto.com/ | Prepare a public case study. Add/activate the external Visit link after an independent HTTPS and key-workflow smoke check. |
+| RepoHealth | Active; currently used internally by SDC only | https://hafiz-hamza-liaqat.github.io/repo-health/ | Record as internally active, not a public product launch. Do not add a public Visit CTA or present it as publicly released yet. |
+
+RepoHealth's public GitHub Pages URL is an important access-control distinction: GitHub documents that Pages sites are publicly available by default, and private Pages visibility is an Enterprise Cloud capability for eligible organization-owned repositories. The URL being used internally does not prove that access is technically restricted. Confirm the Pages visibility setting and remove any sensitive/internal-only information from the published site/repository. See GitHub's [Pages visibility documentation](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site) and [site creation/access warning](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
+
+The current web verifier could not fetch either supplied destination during this check. That is a verification limitation, not evidence that either site is down. Treat the owner-reported states as the current planning input and complete an owner/browser-session smoke test before publishing external Visit links.
+
+Do not change the intended monetization classification of RepoHealth: its longer-term intended model remains free public use with AdSense approval/monetization pursued, but the current operating audience remains internal-only until the owner explicitly approves a public launch. AdSense approval remains unconfirmed.
+
+## 17. First two product case-study drafts — 9 December 2026
+
+The first case-study content drafts have been created:
+- `docs/REDESIGN_CASE_STUDY_STRIDETO.md`
+- `docs/REDESIGN_CASE_STUDY_REPOHEALTH.md`
+
+STRIDETO is treated as owner-reported active/public-live and is the first candidate for an external product link after an HTTPS and workflow smoke test. Existing repository screenshots were rejected because the inspected captures use the previous EduRozgaar brand and/or show a loading placeholder. Fresh current-brand screenshots are required.
+
+RepoHealth is treated as owner-reported active/internal-use. No public product CTA is approved. Its README-linked screenshots are retained as internal review references; final publication needs currentness, owner and redaction approval. The supplied GitHub Pages URL must not be described as technically private without checking Pages visibility and published content. See the dedicated RepoHealth case-study draft.
+
+The two case-study documents are content drafts, not implemented agency routes. Implementation remains gated by R2 content acceptance and R6 design acceptance.
+
+## 18. Independent product deployment register — 9 December 2026
+
+The register `docs/REDESIGN_PRODUCT_DEPLOYMENT_REGISTER.md` now tracks the 12 products separately from the agency domain, including owner-reported release state, public/private audience, independent URL, hosting/runtime evidence, latest observed source/CI snapshot, case-study CTA decision and release gates.
+
+Key findings recorded:
+- STRIDETO: owner-reported public-live at `https://strideto.com/`; latest observed repository CI success is historical (17 September 2026). Current site smoke test remains open.
+- RepoHealth: owner-reported internal use at its GitHub Pages URL. Workflow run #6 deployed the Pages site successfully on 21 October 2026 after the quality job passed. The repository is public, README describes zero-auth browser-side public scans, and Pages is public by default unless private access control is configured on an eligible GitHub Enterprise Cloud organization site. This creates an important discrepancy between internal intended audience and public web exposure. Owner decision required; no Pages settings have been changed.
+- Current public destinations and deployment provider mappings remain unverified for the other products.
+
+The register is internal operational evidence. Do not publish hosting/provider/secrets details on agency case-study pages.
+
+## 19. R3 — Brand & Design System opened — 9 December 2026
+
+R3 has started with a proposed design-system specification:
+- `docs/REDESIGN_DESIGN_SYSTEM_SPEC.md`
+- `docs/REDESIGN_PHASE_3_TASK_LOG.md`
+
+The specification builds on the exact owner-supplied SDC shield artwork, the existing SDC color palette, the current shared stylesheet and established motion/responsive constraints. It defines semantic color, typography, spacing, surface and component proposals for the hybrid immersive digital studio direction.
+
+Typography remains an owner decision: the current shared CSS and older visual standard use Manrope + DM Mono; the redesign roadmap records Arial Bold headings and proposed Inter body/UI. The "font spacing 195" note remains unresolved and must not be guessed. No typography migration or application CSS edits are included in this R3 documentation step.
+
+R3 is open. Owner approval of typography, tokens and component variants plus R5 visual concepts are still required before R6 design acceptance. R2 deployment/access/evidence blockers remain open and must continue to be tracked.
+
+## 20. R4 — Information Architecture & Conversion Journeys opened — 9 December 2026
+
+R4 planning has begun with:
+- `docs/REDESIGN_INFORMATION_ARCHITECTURE_SPEC.md`
+- `docs/REDESIGN_PHASE_4_TASK_LOG.md`
+
+The proposed information architecture separates:
+- Work — canonical case studies for all 12 SDC-owned projects.
+- Products — customer-facing availability/release catalogue only.
+- Services — agency capabilities and custom engagements.
+- Automation — custom workflows, integrations and approved automation offerings.
+
+The specification maps the five existing Work and Product detail routes, proposes seven additional Work case-study routes and defines status-dependent CTAs. It does not create or change routes. Owner approval of route slugs and Product release taxonomy remains required before implementation. R2 live evidence and access-control tasks remain open; R3 typography/design-system acceptance is also pending.

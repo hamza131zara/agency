@@ -83,6 +83,14 @@ The SDC portfolio redesign is a separate program using the **R0–R13** phase pr
 
 The redesign is documentation-only until the relevant design and implementation gates are approved. Current R1 status is recorded in its task log; a historical green CI run does not replace a fresh visual/performance audit or owner approval.
 
+## R2 project content and evidence documentation
+
+- `docs/REDESIGN_PHASE_2_CONTENT_EVIDENCE_PLAN.md` — project content, evidence intake and asset-permission checklist, updated with the December source recheck.
+- `docs/REDESIGN_PHASE_2_SOURCE_RECHECK.md` — latest public repository metadata, README/commit evidence, declared features, licence observations and available screenshot inventories for the five agency portfolio candidates.
+- `docs/REDESIGN_PHASE_2_TASK_LOG.md` — step-by-step R2 source review log and remaining owner/live verification items.
+
+R2 source review does not establish that SDC delivered a project or may republish its screenshots, logos or branding. Keep attribution and visual permissions separate until approved.
+
 ## Local preview and checks
 
 For a local visual preview on Windows, macOS or Linux, install Node.js 22 or newer, clone/download this repository, open a terminal in the repository root, then run:
@@ -126,3 +134,50 @@ A merge or green CI run is evidence of repository implementation and automated v
 The site is not considered deployed merely because CI passes. The owner supplied Software Damage Control (SDC) and `softwaredamagecontrol.com`; DNS/hosting, logo approval, legal operator, monitored inbox, verified sender and final content still require confirmation and production evidence. Follow `docs/HOSTINGER_DEPLOYMENT.md` only after explicit launch approval.
 
 Never commit `config.php`, credentials, API keys, private customer data or production secrets.
+
+## SDC-owned product portfolio and release tracks
+
+The owner has confirmed 12 SDC-owned projects. See `docs/REDESIGN_MASTER_ROADMAP.md` §14 and `docs/REDESIGN_PHASE_2_CONTENT_EVIDENCE_PLAN.md` for the full ownership/release matrix.
+
+- **Public free; AdSense intended (approval not confirmed):** Prompt Pilot, RepoHealth, SiteIntel Pulse, Free AI Mixer and STRIDETO.
+- **Private / licensed:** Auto-Trading-Agent (paid licence-based sales).
+- **Private employer service:** InterviewOS (AI-assisted job-specific candidate interviews; currently a proof of concept with substantial launch gates).
+- **Release track pending:** RegexLab, JotJSON, Trade Intelligence Platform, Decentralized Research Funding and API QuickTest.
+
+The public website must distinguish ownership, availability and release readiness. Do not equate SDC ownership with a live production deployment or AdSense approval.
+
+## SDC portfolio case studies and product destinations
+
+The agency website is the SDC portfolio and case-study hub. SDC-owned tools are deployed separately on their own product domains and hosting arrangements; the agency website does not host or proxy those applications by default. Each case study presents approved screenshots, project purpose, capabilities, technology stack, status and constraints. A **Visit live product** link is added only after the product's external domain and public workflow are verified.
+
+See `docs/REDESIGN_PORTFOLIO_CASE_STUDY_SPEC.md` for the case-study content model, screenshot and rights records, stack evidence rules, external-link gates and independent deployment register. Product operations, login, data, APIs, hosting and advertising remain on their individual product sites.
+
+## Current SDC product status — 9 December 2026
+
+The owner reports STRIDETO is active and publicly live at https://strideto.com/. RepoHealth is active at https://hafiz-hamza-liaqat.github.io/repo-health/ but is currently intended for internal SDC use only. RepoHealth's future free-public/AdSense direction is not a public-launch approval; GitHub Pages visibility must be checked separately because Pages sites are public by default unless eligible private publishing is configured. See the R2 source recheck and portfolio case-study specification for details.
+
+## Initial portfolio case-study drafts
+
+The first two SDC-owned project case-study content drafts are now available:
+- `docs/REDESIGN_CASE_STUDY_STRIDETO.md` — public-live product content draft; fresh current-brand screenshots and an independent live workflow smoke test are still required.
+- `docs/REDESIGN_CASE_STUDY_REPOHEALTH.md` — internal SDC tool content draft; no public Visit CTA or public launch status until the owner changes the release audience and GitHub Pages exposure is reviewed.
+
+Both drafts distinguish repository-documented capabilities from independently verified behavior and include technology, screenshot and publication gates.
+
+## Product deployment register
+
+- `docs/REDESIGN_PRODUCT_DEPLOYMENT_REGISTER.md` — per-product independent domain/hosting, source/CI/deployment evidence, release audience, external-link gates and owner follow-ups. It records STRIDETO as owner-reported public-live and RepoHealth as owner-reported internal use, while separating these claims from CI deployment and current access verification.
+
+## R3 brand and design system
+
+- `docs/REDESIGN_DESIGN_SYSTEM_SPEC.md` — proposed SDC colors, typography, spacing, surfaces, components, responsive behavior, iconography, motion, accessibility and case-study visual states.
+- `docs/REDESIGN_PHASE_3_TASK_LOG.md` — R3 execution steps, approval decisions and acceptance checklist.
+
+R3 is design/documentation only. The font decision (Arial Bold/Inter target vs current Manrope/DM Mono) requires owner confirmation, and the "font spacing 195" note remains unresolved. No CSS or application files were changed.
+
+## R4 information architecture
+
+- `docs/REDESIGN_INFORMATION_ARCHITECTURE_SPEC.md` — proposed route map, Work vs Products vs Services vs Automation boundaries, 12 project case-study slugs, product availability/CTA state model and visitor journeys.
+- `docs/REDESIGN_PHASE_4_TASK_LOG.md` — R4 execution steps and owner acceptance checklist.
+
+R4 is a proposed IA only. Existing route and product pages remain unchanged until the route map and release taxonomy are accepted.
