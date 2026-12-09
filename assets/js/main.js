@@ -854,7 +854,7 @@ if (briefForm) {
   wrapper.addEventListener("mouseleave", () => {
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !wrapper.contains(document.activeElement)) close();
   });
-  wrapper.addEventListener("focusin", open);
+  wrapper.addEventListener("focusin", event => { if (event.target === toggle) open(); });
   wrapper.addEventListener("focusout", event => {
     if (!wrapper.contains(event.relatedTarget)) close();
   });
