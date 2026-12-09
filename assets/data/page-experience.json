@@ -545,6 +545,185 @@
       "heroImageUrl": "",
       "heroVideoUrl": "",
       "heroAlt": "Personal Brand & Platform Sales Management campaign image"
+    },
+    {
+      "slug": "software-engineering",
+      "title": "Software & Website Development",
+      "category": "Software & Web",
+      "eyebrow": "SOFTWARE / DIGITAL PRODUCT ENGINEERING",
+      "heading": "Build a digital product around how your business works.",
+      "lead": "We deliver websites, custom software, portals, SaaS products and integrated web applications across suitable technologies.",
+      "description": "This core service groups custom software and website delivery across the full product lifecycle.",
+      "deliverables": [
+        "Business and e-commerce websites",
+        "Portals, dashboards and SaaS products",
+        "Custom applications, APIs and databases",
+        "Responsive UX, testing and maintenance planning"
+      ],
+      "questions": [
+        [
+          "Can you extend an existing system?",
+          "Yes. We first review the codebase, access, integrations and requirements, then scope a safe path forward."
+        ]
+      ],
+      "related": [
+        "website-development",
+        "mobile-app-development",
+        "ui-ux-design"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Software development service visual",
+      "visibleInDirectory": false
+    },
+    {
+      "slug": "ai-automation",
+      "title": "AI, LLM & Intelligent Automation",
+      "category": "AI & Data",
+      "eyebrow": "AI / LLM / AUTOMATION",
+      "heading": "Connect intelligent capabilities to practical work.",
+      "lead": "We scope AI applications, LLM integrations, chatbots, agents, retrieval workflows, data annotation and process automation.",
+      "description": "AI delivery is designed around the use case, data boundaries, model behavior and human oversight required for safe operation.",
+      "deliverables": [
+        "LLM and model integrations",
+        "AI chatbots, assistants and agents",
+        "RAG and connected tool workflows",
+        "Data annotation, evaluation and monitoring"
+      ],
+      "questions": [
+        [
+          "Can AI actions be approved by a person?",
+          "Yes. Human-review and approval steps can be built into the workflow for sensitive actions."
+        ]
+      ],
+      "related": [
+        "ai-integration",
+        "ai-agent-development",
+        "llm-mcp-development"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "AI and automation service visual",
+      "visibleInDirectory": false
+    },
+    {
+      "slug": "blockchain-web3",
+      "title": "Blockchain & Web3",
+      "category": "Software & Web",
+      "eyebrow": "DECENTRALIZED / BLOCKCHAIN ENGINEERING",
+      "heading": "Build blockchain products with careful engineering.",
+      "lead": "We work on smart contracts, decentralized applications, wallet connections and on-chain product workflows.",
+      "description": "Blockchain scope depends on the target network, token or asset model, wallet flows, contract permissions and the verification required before release.",
+      "deliverables": [
+        "Smart contract design and implementation",
+        "Wallet-connected DApps",
+        "DAO governance and voting workflows",
+        "On-chain integrations and test suites"
+      ],
+      "questions": [
+        [
+          "Does development include an independent security audit?",
+          "An independent third-party audit is a separate scope and is not implied by development or internal testing."
+        ]
+      ],
+      "related": [
+        "website-development",
+        "ai-integration"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Blockchain and Web3 service visual",
+      "visibleInDirectory": false
+    },
+    {
+      "slug": "creative-design",
+      "title": "Graphic Design & Creative Services",
+      "category": "Design & Content",
+      "eyebrow": "CREATIVE / BRAND & CONTENT",
+      "heading": "Create a consistent visual and content system.",
+      "lead": "We support brand identity, graphic assets, content writing, campaign creative and content operations.",
+      "description": "Creative work is planned around audience, message, brand voice, visual consistency and required publishing formats.",
+      "deliverables": [
+        "Brand and identity systems",
+        "Digital and social media creatives",
+        "Content writing and copywriting",
+        "Content calendars and management"
+      ],
+      "questions": [
+        [
+          "Can you manage the ongoing publishing process?",
+          "Yes. Publishing roles, channels, approval and scheduling responsibilities are agreed before work begins."
+        ]
+      ],
+      "related": [
+        "ui-ux-design",
+        "graphic-design",
+        "content-services"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Creative design service visual",
+      "visibleInDirectory": false
+    },
+    {
+      "slug": "digital-growth",
+      "title": "Digital Marketing & Growth",
+      "category": "Growth & Ads",
+      "eyebrow": "DIGITAL GROWTH / SEARCH & PAID MEDIA",
+      "heading": "Coordinate search, content and paid growth work.",
+      "lead": "We support SEO, AEO, GEO, content optimization, campaign management, analytics and conversion improvements.",
+      "description": "Marketing scope is based on the audience, existing channels, measurement plan and agreed business goals. Rankings and revenue are not guaranteed.",
+      "deliverables": [
+        "Technical and on-page SEO",
+        "AEO and GEO content improvements",
+        "Google and Meta Ads management",
+        "Analytics, reporting and conversion review"
+      ],
+      "questions": [
+        [
+          "Do you guarantee rankings or leads?",
+          "No. We commit to transparent work and reporting, not outcomes controlled by search engines, platforms or market demand."
+        ]
+      ],
+      "related": [
+        "ads-management",
+        "content-services",
+        "marketplace-virtual-assistant"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "Digital marketing service visual",
+      "visibleInDirectory": false
+    },
+    {
+      "slug": "ecommerce-operations",
+      "title": "E-commerce & Marketplace Operations",
+      "category": "E-commerce & VA",
+      "eyebrow": "COMMERCE / STORE OPERATIONS",
+      "heading": "Keep online stores and marketplace operations moving.",
+      "lead": "We support store management, product research, listings, catalogue maintenance, advertising coordination and virtual-assistant workflows.",
+      "description": "Supported channels, account roles and recurring tasks are confirmed against seller access and platform eligibility before operations begin.",
+      "deliverables": [
+        "Marketplace and store operations",
+        "Product research and catalogue management",
+        "Listing and content maintenance",
+        "Order, inventory and customer workflow support"
+      ],
+      "questions": [
+        [
+          "Which platforms can be supported?",
+          "Scope can include Amazon, eBay, Walmart Marketplace, Shopify and Temu where the seller account and service tasks are eligible."
+        ]
+      ],
+      "related": [
+        "shopify-development",
+        "marketplace-virtual-assistant",
+        "personal-brand-operations"
+      ],
+      "heroImageUrl": "",
+      "heroVideoUrl": "",
+      "heroAlt": "E-commerce operations service visual",
+      "visibleInDirectory": false
     }
   ],
   "projects": [
