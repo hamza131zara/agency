@@ -177,11 +177,67 @@
     return section;
   };
 
+  const renderManagedServiceContent = (mainNode, page) => {
+    const root = mainNode.querySelector(".sdc-managed-service-content");
+    if (!root) return;
+    const overview = root.querySelector(".sdc-managed-service-overview");
+    if (overview) {
+      const title = overview.querySelector("h2");
+      const paragraph = overview.querySelector("p:not(.eyebrow)");
+      setManagedText(title, (page.title || "Service") + " — scope and delivery.");
+      setManagedText(paragraph, page.description || page.lead || "");
+    }
+    const list = root.querySelector(".sdc-managed-service-panel ul");
+    if (list && Array.isArray(page.deliverables)) {
+      list.replaceChildren();
+      page.deliverables.forEach(value => {
+        const item = document.createElement("li");
+        item.textContent = value;
+        list.appendChild(item);
+      });
+    }
+    const related = root.querySelector(".sdc-managed-related ul");
+    if (related && Array.isArray(page.related)) {
+      related.replaceChildren();
+      page.related.forEach(slug => {
+        const target = window.sdcPageExperienceData?.servicePages?.find(entry => entry.slug === slug);
+        if (!target) return;
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = target.slug + ".html";
+        link.textContent = target.title + " ↗";
+        item.appendChild(link);
+        related.appendChild(item);
+      });
+    }
+    const faq = mainNode.querySelector(".sdc-managed-service-faq");
+    if (faq && Array.isArray(page.questions)) {
+      faq.querySelectorAll("details").forEach(node => node.remove());
+      page.questions.forEach(([question, answer]) => {
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = question;
+        const marker = document.createElement("span");
+        marker.setAttribute("aria-hidden", "true");
+        marker.textContent = "+";
+        summary.appendChild(marker);
+        const response = document.createElement("p");
+        response.textContent = answer;
+        details.append(summary, response);
+        faq.appendChild(details);
+      });
+    }
+  };
+
+  const setManagedText = (node, value) => {
+    if (node && typeof value === "string") node.textContent = value;
+  };
+
   const renderServiceDirectory = data => {
     const host = document.querySelector("[data-service-directory]");
     if (!host || !Array.isArray(data.servicePages)) return;
     const visiblePages = data.servicePages.filter(page => page.visibleInDirectory !== false);
-    const groups = ["All services", "Software & Web", "Software & Apps", "AI & Data", "Design & Content", "Growth & Ads", "E-commerce & VA"];
+    const groups = ["All services", ...new Set(visiblePages.map(page => page.category).filter(value => typeof value === "string" && value.trim()))];
     host.replaceChildren();
     const heading = document.createElement("div");
     heading.className = "sdc-service-directory-heading";
@@ -251,7 +307,9 @@
         ? data.projects?.find(item => item.slug === slug)
         : data.servicePages?.find(item => item.slug === slug);
       if (!page) return;
+      window.sdcPageExperienceData = data;
       main.prepend(buildPageHero(kind, page));
+      if (kind === "service") renderManagedServiceContent(main, page);
       const oldHero = main.querySelector(".service-detail-hero, .subpage-hero");
       if (oldHero) oldHero.hidden = true;
 
