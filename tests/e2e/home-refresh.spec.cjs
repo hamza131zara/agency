@@ -44,6 +44,62 @@ test.describe('SDC full-screen campaign and page experience', () => {
     expect(pageText).not.toMatch(/demo text|placeholder campaign|sample headline/i);
   });
 
+  test('homepage campaign and counter styles render correctly at desktop and mobile widths', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+
+    const desktop = await page.evaluate(() => {
+      const hero = document.querySelector('.sdc-campaign-hero');
+      const metrics = document.querySelector('.sdc-metrics-band');
+      const grid = document.querySelector('.sdc-metrics-grid');
+      const brandArt = document.querySelector('.sdc-campaign-brand-art');
+      const brandImage = brandArt?.querySelector('img');
+      return {
+        heroHeight: Math.round(hero.getBoundingClientRect().height),
+        viewportHeight: window.innerHeight,
+        heroDisplay: getComputedStyle(hero).display,
+        heroBackground: getComputedStyle(hero).backgroundColor,
+        metricsBackground: getComputedStyle(metrics).backgroundColor,
+        gridDisplay: getComputedStyle(grid).display,
+        gridColumns: getComputedStyle(grid).gridTemplateColumns.split(' ').length,
+        brandArtWidth: brandArt.getBoundingClientRect().width,
+        brandImageWidth: brandImage.getBoundingClientRect().width
+      };
+    });
+
+    expect(desktop.heroHeight).toBeGreaterThanOrEqual(desktop.viewportHeight - 2);
+    expect(desktop.heroDisplay).toBe('grid');
+    expect(desktop.heroBackground).toBe('rgb(17, 17, 22)');
+    expect(desktop.metricsBackground).toBe('rgb(13, 14, 17)');
+    expect(desktop.gridDisplay).toBe('grid');
+    expect(desktop.gridColumns).toBe(4);
+    expect(desktop.brandArtWidth).toBeGreaterThan(0);
+    expect(desktop.brandArtWidth).toBeLessThanOrEqual(280);
+    expect(desktop.brandImageWidth).toBeLessThanOrEqual(140);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.reload();
+    const mobile = await page.evaluate(() => {
+      const hero = document.querySelector('.sdc-campaign-hero');
+      const grid = document.querySelector('.sdc-metrics-grid');
+      const brandArt = document.querySelector('.sdc-campaign-brand-art');
+      const brandImage = brandArt?.querySelector('img');
+      return {
+        heroHeight: Math.round(hero.getBoundingClientRect().height),
+        viewportHeight: window.innerHeight,
+        gridColumns: getComputedStyle(grid).gridTemplateColumns.split(' ').length,
+        brandArtWidth: brandArt.getBoundingClientRect().width,
+        brandImageWidth: brandImage.getBoundingClientRect().width
+      };
+    });
+
+    expect(mobile.heroHeight).toBeGreaterThanOrEqual(mobile.viewportHeight - 2);
+    expect(mobile.gridColumns).toBe(2);
+    expect(mobile.brandArtWidth).toBeGreaterThan(0);
+    expect(mobile.brandArtWidth).toBeLessThanOrEqual(146);
+    expect(mobile.brandImageWidth).toBeLessThanOrEqual(62);
+  });
+
   test('campaign dots switch content and CTA destinations without arrow or playback controls', async ({ page }) => {
     await page.goto('/');
     const dots = page.locator('.sdc-campaign-dot');
