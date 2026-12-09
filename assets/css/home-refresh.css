@@ -126,7 +126,8 @@
 .sdc-campaign-image[hidden]{display:none!important}
 .sdc-campaign-image,.sdc-campaign-video{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center center;pointer-events:none}
 .sdc-campaign-image{opacity:0;transition:opacity .7s ease}
-.sdc-campaign-image.is-ready{opacity:.58}\n.sdc-campaign-image.is-video-replaced{opacity:0}
+.sdc-campaign-image.is-ready{opacity:.58}
+.sdc-campaign-image.is-video-replaced{opacity:0}
 .sdc-campaign-video{opacity:0;transition:opacity .85s ease}
 .sdc-campaign-video.is-ready{opacity:.62}
 .sdc-campaign-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(9,11,16,.82),rgba(9,11,16,.52) 48%,rgba(9,11,16,.63)),linear-gradient(0deg,rgba(8,10,15,.48),rgba(8,10,15,.06) 58%,rgba(8,10,15,.34)}
@@ -227,3 +228,85 @@
 .sdc-disciplines-inner #service-atlas{width:100%;height:480px;min-height:460px}
 @media(max-width:900px){.sdc-disciplines-inner{grid-template-columns:1fr;gap:32px}.sdc-disciplines-copy{max-width:680px}.sdc-disciplines-inner #service-atlas{height:460px}}
 @media(max-width:560px){.sdc-disciplines-inner{width:calc(100% - 32px)}.sdc-disciplines-inner #service-atlas{height:390px;min-height:380px}}
+
+
+/* R7: Naffeez-style full-bleed campaign stage with an always-visible branded fallback. */
+.sdc-home .page-shell{width:100%;max-width:none;margin:0;overflow:visible}
+.sdc-home main{width:100%;margin:0;padding:0}
+.sdc-home .site-header{width:100%;position:relative;top:auto;height:90px;min-height:90px;padding-inline:clamp(18px,5.5vw,88px);background:#FCFAF6;border-bottom:1px solid #E7E4DE;z-index:20}
+.sdc-topline{position:relative;z-index:21;width:100%;min-height:35px;padding:7px clamp(18px,5.5vw,88px);display:flex;align-items:center;background:#171B22;color:#FCFAF6;font:9px/1.4 "DM Mono",monospace;letter-spacing:.075em}
+.sdc-topline-inner{width:100%;max-width:1600px;margin:0 auto;display:flex;align-items:center;gap:18px}
+.sdc-topline-mark{flex:0 0 auto;display:inline-flex;align-items:center;gap:9px;color:#FBBC04;white-space:nowrap}
+.sdc-topline-mark:before{content:"";width:7px;height:7px;background:#34A853;border-radius:50%;box-shadow:0 0 0 4px rgba(52,168,83,.13)}
+.sdc-topline-message{flex:1;min-width:0;color:#E8E7E2;text-align:right;transition:opacity .25s ease}
+.sdc-campaign-hero{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;height:100vh;height:100svh;min-height:580px;max-height:none;margin:0;padding:0;overflow:hidden;background:#111116;color:#FFFFFF}
+.sdc-campaign-fallback{position:absolute;inset:0;z-index:0;display:block;overflow:hidden;background:radial-gradient(ellipse at 76% 48%,rgba(66,133,244,.23),transparent 42%),radial-gradient(ellipse at 18% 85%,rgba(251,188,4,.13),transparent 38%),linear-gradient(118deg,#101116 0%,#191b22 48%,#101116 100%)}
+.sdc-campaign-fallback:before{content:"";position:absolute;inset:-25%;background:repeating-linear-gradient(118deg,transparent 0 118px,rgba(255,255,255,.035) 119px,transparent 120px 238px);transform:translate3d(0,0,0);animation:sdc-campaign-drift 24s linear infinite}
+.sdc-campaign-fallback:after{content:"";position:absolute;width:min(76vw,1100px);height:min(76vw,1100px);right:-14%;top:50%;transform:translateY(-50%) rotate(-18deg);border:1px solid rgba(255,255,255,.09);border-radius:48% 52% 43% 57%;box-shadow:0 0 0 24px rgba(255,255,255,.018),0 0 0 72px rgba(255,255,255,.012),0 0 0 145px rgba(255,255,255,.01)}
+.sdc-campaign-light{position:absolute;display:block;border-radius:50%;filter:blur(50px);opacity:.36}
+.sdc-campaign-light-a{width:32vw;height:32vw;right:17%;top:7%;background:#4285F4}
+.sdc-campaign-light-b{width:24vw;height:24vw;left:3%;bottom:-10%;background:#B3261E;opacity:.2}
+.sdc-campaign-line{position:absolute;display:block;width:58vw;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:rotate(-24deg)}
+.sdc-campaign-line-a{top:28%;right:-8%}
+.sdc-campaign-line-b{bottom:25%;left:-12%;transform:rotate(18deg)}
+.sdc-campaign-brand-art{position:absolute;top:50%;right:clamp(24px,9vw,150px);transform:translateY(-50%);width:clamp(145px,19vw,280px);aspect-ratio:1;display:grid;place-items:center;border:1px solid rgba(255,255,255,.15);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.11),rgba(255,255,255,.025) 68%,transparent 70%);box-shadow:0 0 90px rgba(66,133,244,.12);opacity:.55}
+.sdc-campaign-brand-art img{width:42%;height:42%;object-fit:contain;padding:8px;border-radius:7px;background:#FFFFFF}
+.sdc-campaign-brand-art span{position:absolute;bottom:-31px;right:0;color:rgba(255,255,255,.42);font:8px/1.5 "DM Mono",monospace;letter-spacing:.14em;text-align:right}
+.sdc-campaign-image[hidden]{display:none!important}
+.sdc-campaign-image,.sdc-campaign-video{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;object-fit:cover;object-position:center center;pointer-events:none}
+.sdc-campaign-image{opacity:0;transition:opacity .65s ease}
+.sdc-campaign-image.is-ready{opacity:.82}
+.sdc-campaign-image.is-video-replaced{opacity:0}
+.sdc-campaign-video{opacity:0;transition:opacity .85s ease}
+.sdc-campaign-video.is-ready{opacity:.88}
+.sdc-campaign-scrim{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(8,10,14,.67),rgba(8,10,14,.42) 52%,rgba(8,10,14,.62)),linear-gradient(0deg,rgba(8,10,14,.38),rgba(8,10,14,.05) 55%,rgba(8,10,14,.22))}
+.sdc-campaign-content{position:relative;z-index:4;width:min(calc(100% - 38px),1160px);margin:0 auto;padding:58px 0 104px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.sdc-campaign-eyebrow{margin:0 0 22px;color:#FBBC04;font:10px/1.5 "DM Mono",monospace;font-weight:500;letter-spacing:.15em;text-transform:uppercase}
+.sdc-campaign-heading{max-width:1080px;margin:0;color:#FFFFFF;font:800 clamp(42px,6.3vw,88px)/.99 Arial,"Helvetica Neue",sans-serif;letter-spacing:-.06em;text-wrap:balance;text-shadow:0 3px 28px rgba(0,0,0,.18)}
+.sdc-campaign-heading em{color:#FBBC04;font-style:normal}
+.sdc-campaign-subheading{max-width:900px;margin:22px 0 0;color:#FFFFFF;font-size:clamp(16px,1.65vw,22px);font-weight:600;line-height:1.5;text-wrap:balance}
+.sdc-campaign-description{max-width:780px;margin:13px auto 0;color:rgba(255,255,255,.86);font-size:clamp(13px,1vw,16px);line-height:1.8;text-wrap:balance}
+.sdc-campaign-actions{display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;margin-top:30px}
+.sdc-campaign-primary,.sdc-campaign-secondary{min-height:53px;display:inline-flex;align-items:center;justify-content:center;padding:14px 24px;border:1px solid rgba(255,255,255,.85);border-radius:8px;text-decoration:none;font-size:11px;font-weight:800;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.sdc-campaign-primary{background:#FFFFFF;color:#171B22}
+.sdc-campaign-primary:hover{background:#FBBC04;border-color:#FBBC04;color:#171B22}
+.sdc-campaign-secondary{background:rgba(18,20,25,.18);color:#FFFFFF}
+.sdc-campaign-secondary:hover{background:#FFFFFF;color:#171B22}
+.sdc-campaign-actions a[hidden]{display:none}
+.sdc-campaign-pagination{position:absolute;z-index:7;left:50%;bottom:clamp(22px,4vh,42px);transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:9px}
+.sdc-campaign-dot{width:9px;height:9px;min-width:9px;min-height:9px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.48);cursor:pointer;transition:width .22s ease,background .22s ease,border-radius .22s ease}
+.sdc-campaign-dot.is-active{width:31px;border-radius:9px;background:#FFFFFF}
+.sdc-campaign-dot:focus-visible{outline:2px solid #FBBC04;outline-offset:4px}
+.sdc-campaign-pagination[hidden]{display:none}
+@keyframes sdc-campaign-drift{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(-2%,1%,0)}100%{transform:translate3d(0,0,0)}}
+.sdc-metrics-band{width:100%;margin:0;padding:0;background:#0D0E11;color:#FFFFFF;border-top:1px solid rgba(255,255,255,.08)}
+.sdc-metrics-grid{width:min(100%,1600px);margin:0 auto;padding:31px clamp(22px,4vw,64px) 29px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,46px)}
+.sdc-metric{min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:14px;row-gap:5px}
+.sdc-metric strong{grid-row:1/3;color:#FFFFFF;font:800 clamp(39px,5vw,70px)/.95 Arial,sans-serif;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.sdc-metric>span{align-self:end;color:#FBBC04;font:700 9px/1.35 "DM Mono",monospace;letter-spacing:.06em}
+.sdc-metric p{grid-column:1/-1;max-width:275px;margin:8px 0 0;color:#BEC3CC;font-size:11px;line-height:1.6}
+@media(max-width:900px){.sdc-campaign-brand-art{right:4%;width:clamp(135px,25vw,220px);opacity:.38}.sdc-campaign-content{padding:50px 0 90px}.sdc-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding-block:24px;gap:24px}}
+@media(max-width:560px){
+ .sdc-topline{padding-inline:14px;min-height:32px;font-size:7px}
+ .sdc-topline-inner{gap:10px}
+ .sdc-topline-message{text-align:left;font-size:7px}
+ .sdc-home .site-header{height:72px;min-height:72px;padding-inline:13px}
+ .sdc-campaign-hero{min-height:600px}
+ .sdc-campaign-fallback:after{width:115vw;height:115vw;right:-36%;opacity:.7}
+ .sdc-campaign-brand-art{right:50%;top:25%;transform:translate(50%,-50%);width:clamp(100px,25vw,145px);opacity:.26}
+ .sdc-campaign-brand-art span{display:none}
+ .sdc-campaign-content{width:calc(100% - 30px);padding:56px 0 94px}
+ .sdc-campaign-eyebrow{font-size:8px;margin-bottom:17px}
+ .sdc-campaign-heading{font-size:clamp(38px,10.3vw,56px);line-height:1.02}
+ .sdc-campaign-subheading{margin-top:17px;font-size:14px}
+ .sdc-campaign-description{font-size:12px;line-height:1.65}
+ .sdc-campaign-actions{width:100%;margin-top:23px;flex-direction:column;gap:9px}
+ .sdc-campaign-primary,.sdc-campaign-secondary{width:min(100%,360px);min-height:49px}
+ .sdc-campaign-pagination{bottom:22px}
+ .sdc-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding:22px 15px}
+ .sdc-metric{grid-template-columns:1fr;row-gap:6px}
+ .sdc-metric strong{grid-row:auto;font-size:42px}
+ .sdc-metric>span{font-size:7px}
+ .sdc-metric p{margin-top:3px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.sdc-campaign-fallback:before,.sdc-campaign-image,.sdc-campaign-video,.sdc-campaign-primary,.sdc-campaign-secondary,.sdc-campaign-dot{animation:none!important;transition:none!important}.sdc-campaign-fallback:before{transform:none}}
