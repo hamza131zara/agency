@@ -232,3 +232,32 @@ Products → Product detail → Verified external product destination or support
 ## 12. Handoff and boundaries
 
 R4 output feeds R5 visual concepts and R6 design acceptance. This specification does not create HTML pages, add routes, change navigation, alter sitemap/robots, modify product hosting or change any release audience. Implementation remains a later approved phase.
+
+## 13. Existing index-page markup baseline — 9 December 2026
+
+The current source markup was inspected in `work.html` and `products.html` (read-only). The proposed IA must account for these exact existing states before implementation.
+
+### Current Work index
+
+- Five project cards exist: STRIDETO, RegexLab, JotJSON, SiteIntel Pulse and Free AI Mixer.
+- Source `data-status` labels: STRIDETO = live; RegexLab = live; JotJSON = live; SiteIntel Pulse = development; Free AI Mixer = development.
+- Existing external actions: STRIDETO at `strideto.com`; RegexLab at its GitHub Pages URL; JotJSON at its GitHub Pages URL; SiteIntel Pulse links explicitly to a static showcase (the source copy says it is not the full scanner); Free AI Mixer has no external Visit link.
+- The page explicitly says its CSS project preview compositions are illustrative, not screenshots of production interfaces.
+
+### Current Products index
+
+- Six cards exist: STRIDETO, RegexLab, JotJSON, SiteIntel Pulse, Free AI Mixer and Auto-Trading-Agent.
+- Source `data-status` labels: STRIDETO / RegexLab / JotJSON = public; SiteIntel Pulse / Free AI Mixer = development; Auto-Trading-Agent = unavailable.
+- The current Products detail directory contains five files (STRIDETO, RegexLab, JotJSON, SiteIntel Pulse and Free AI Mixer). Auto-Trading-Agent does not have a product detail route in the inspected directory.
+- Existing public links currently appear in markup for STRIDETO, RegexLab, JotJSON and the SiteIntel static showcase.
+
+### Reconciliation needed
+
+- Owner has confirmed all 12 projects are SDC-owned. Current STRIDETO Work detail copy still says its agency relationship/contribution is not verified; update only in a future implementation increment to reflect owner-confirmed SDC ownership, while keeping exact contributor credits and the no-unmeasured-outcomes boundary.
+- RegexLab and JotJSON README/markup reference public demos and current Work/Products source labels them live/public. However, the owner has not selected their future monetization/release track in the latest business-model decision. Preserve the current source evidence and ask the owner to confirm whether they remain public tools; do not assume AdSense or a private sales model.
+- RepoHealth and Prompt Pilot are not yet present in the current Work or Products markup. Add proposed Work case-study routes/cards only after R2 case-study content, status and visual evidence are approved.
+- Trade Intelligence Platform, DRF, API QuickTest, InterviewOS and Auto-Trading-Agent likewise need new Work records; no current Work cards are present in the inspected index.
+- Auto-Trading-Agent already has an unavailable Products card. Keep it unavailable/private until the paid licence sales process and approved public overview are ready.
+- No public product route or link should be added solely because a repository exists.
+
+The current markup is a repository baseline, not proof of the currently deployed agency website state. External target URLs still need browser smoke checks.
