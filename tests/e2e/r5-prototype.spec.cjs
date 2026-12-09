@@ -82,7 +82,17 @@ test.describe('SDC Concept 02 homepage prototype', () => {
       await page.goto('/r5-prototype.html');
       const dimensions = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth }));
       expect(dimensions.scrollWidth, 'Horizontal overflow at ' + width + 'px').toBeLessThanOrEqual(dimensions.width);
-      await expect(page.locator('#r5-primary-nav')).toBeVisible();
+      const menuToggle = page.locator('.r5-menu-toggle');
+      const primaryNav = page.locator('#r5-primary-nav');
+      if (width <= 760) {
+        await expect(menuToggle).toBeVisible();
+        await expect(primaryNav).toBeHidden();
+        await menuToggle.click();
+        await expect(primaryNav).toBeVisible();
+      } else {
+        await expect(menuToggle).toBeHidden();
+        await expect(primaryNav).toBeVisible();
+      }
       await expect(page.getByRole('link', { name: 'Start a conversation' })).toBeVisible();
     }
   });
