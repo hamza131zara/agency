@@ -327,3 +327,23 @@ Three inspected responsive captures and two additional visible mobile captures s
 
 ### RepoHealth
 The README-linked assets `docs/screenshots/homepage.png`, `report-overview.png` and `report-findings.png` were retrieved and visually inspected. They provide clear views of the scanner entry, assessment overview and category findings. Retain them as internal case-study review references only pending confirmation of currentness, owner approval and redaction. The report screenshot contains a specific repository-analysis snapshot and score; do not market the numeric score as a universal or current result.
+
+## 15. Deployment evidence and current brand source discovery — 9 December 2026
+
+### STRIDETO
+- Latest observed main source commit: `f2fbfd68e40b362c8b6acd8aead65e4ede4ebdb5`.
+- Latest listed main CI run #147: completed successfully on 17 September 2026; `verify` and `docker` jobs passed.
+- Branding README `client/public/branding/README.md` blob `e075117753323268cfbf87faf5ce127a85c68756` lists logo light/dark variants, symbol, favicons and 1200×630 Open Graph/feature image.
+- Brand source uses tagline "Every Step Toward Success.", primary `#2563EB`, accent `#F97316`.
+- `client/public/branding/og-image.png` blob `8e3e30f05abaa6ceaf9d8b0960d2ba1b9ff52184` was visually inspected; it is a current branded cover, not a product-interface screenshot.
+- Owner reports current public-live site at `https://strideto.com/`; current browser verification remains unavailable.
+
+### RepoHealth
+- Main branch workflow `.github/workflows/main.yml` blob `0e7ee1e8c487ce1b2a06a948e62f0b8b68dbc8bb` contains a main-branch `deploy` job, dependent on quality checks, which builds `dist` and runs `actions/deploy-pages`.
+- Latest observed main push workflow run #6, ID `39682829355`, commit `0a7b473eb6d1c140d5826d71c5d19628f6724fee`, completed successfully on 21 October 2026. Both `Typecheck, Lint, Test and Build` and `Deploy to GitHub Pages` jobs passed.
+- Repository API reports `private: false`; source and static Pages workflow are public. README says RepoHealth runs a zero-auth browser-side scan over public repositories.
+- GitHub official guidance says Pages sites are public by default—even when source repository visibility is private/internal—unless access control is configured; private publishing requires GitHub Enterprise Cloud for an eligible organization-owned project site. References: [Creating a GitHub Pages site](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/creating-a-github-pages-site) and [Changing Pages visibility](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site).
+- Owner reports the tool is currently used internally by SDC. This intent is inconsistent with assuming the public Pages deployment is technically access-restricted. No Pages settings, workflow, repository visibility or content were changed during this review. Owner decision and deployed-content review are required before calling the service internal-only.
+
+### Verification limitation
+The web verifier could not fetch either owner-supplied product URL. This is not a downtime finding. Record current load, HTTPS, workflow and product version through a real browser/owner session.
