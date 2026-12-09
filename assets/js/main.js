@@ -753,7 +753,7 @@ if (briefForm) {
 /* SDC service mega-menu: real service routes, hover on desktop and an explicit keyboard/mobile toggle. */
 (() => {
   const nav = document.querySelector("#primary-nav");
-  const serviceLink = nav?.querySelector('a[href="services.html"]');
+  const serviceLink = nav?.querySelector('a[href$="services.html"]');
   if (!nav || !serviceLink || nav.querySelector(".nav-services-item")) return;
 
   const groups = [
