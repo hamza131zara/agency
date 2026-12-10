@@ -124,7 +124,7 @@
 .sdc-topline-message{flex:1;min-width:0;color:#E8E7E2;text-align:right;transition:opacity .25s ease}
 .sdc-campaign-hero{position:relative;isolation:isolate;width:100%;height:100vh;height:100svh;min-height:620px;max-height:none;margin:0;overflow:hidden;display:grid;place-items:center;background:#101116;color:#FFFFFF}
 .sdc-campaign-image[hidden]{display:none!important}
-.sdc-campaign-image,.sdc-campaign-video{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center center;pointer-events:none}
+.sdc-campaign-image,.sdc-campaign-video{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center center;pointer-events:none}.sdc-campaign-image{max-width:none;transform-origin:top left}
 .sdc-campaign-image{opacity:0;transition:opacity .7s ease}
 .sdc-campaign-image.is-ready{opacity:.58}
 .sdc-campaign-image.is-video-replaced{opacity:0}
@@ -324,7 +324,7 @@
 .sh-about-section:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 12% 80%,rgba(179,38,30,.16),transparent 34%),radial-gradient(circle at 86% 12%,rgba(66,133,244,.13),transparent 31%)}
 .sh-about-inner{width:min(1320px,calc(100% - clamp(36px,8vw,112px)));margin:0 auto;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(36px,6vw,86px);align-items:center}
 .sh-about-gallery{position:relative;display:grid;grid-template-columns:1.05fr .95fr;grid-template-rows:repeat(2,minmax(190px,1fr));gap:16px;min-height:560px}
-.sh-about-photo{position:relative;min-width:0;min-height:0;border:1px solid rgba(255,255,255,.24);border-radius:18px;background-image:url("/assets/images/about/studio-collage.svg");background-repeat:no-repeat;background-size:200% 200%;box-shadow:0 22px 55px rgba(0,0,0,.26);transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .3s ease}
+.sh-about-photo{position:relative;min-width:0;min-height:0;border:1px solid rgba(255,255,255,.24);border-radius:18px;background-image:url("/assets/images/sdc-photo-atlas.webp");background-repeat:no-repeat;background-size:200% 500%;box-shadow:0 22px 55px rgba(0,0,0,.26);transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .3s ease}
 .sh-about-photo--one{background-position:0 0;transform:translateY(0)}
 .sh-about-photo--two{background-position:100% 0;transform:translateY(24px)}
 .sh-about-photo--three{background-position:0 100%;transform:translateY(-10px)}
@@ -359,7 +359,7 @@
 .sh-service-card{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:330px;aspect-ratio:1.25/1;overflow:hidden;padding:23px;border:1px solid rgba(255,255,255,.18);border-radius:17px;background:#111923;color:#fff;text-decoration:none;box-shadow:0 14px 32px rgba(0,0,0,.16);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s ease,box-shadow .3s ease}
 .sh-service-card:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(6,10,16,.2) 0%,rgba(6,10,16,.25) 34%,rgba(6,10,16,.9) 100%);transition:background .35s ease}
 .sh-service-card:after{content:"";position:absolute;z-index:-1;inset:0;border:1px solid transparent;border-radius:17px;pointer-events:none;transition:border-color .3s ease}
-.sh-service-card-image{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s ease}
+.sh-service-card-image{position:absolute;z-index:-2;inset:0;width:100%;height:100%;display:block;background-repeat:no-repeat;background-size:200% 500%;transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s ease}
 .sh-service-card>small{position:relative;z-index:1;color:#e1e7ef;font:9px "DM Mono",monospace;letter-spacing:.09em}
 .sh-service-card-copy{position:relative;z-index:1;margin-top:auto;transform:translateY(34px);transition:transform .38s cubic-bezier(.2,.7,.2,1)}
 .sh-service-card h3{margin:0 0 11px;color:#fff;font:800 clamp(19px,2.05vw,25px)/1.08 Arial,sans-serif;letter-spacing:-.04em}
@@ -407,10 +407,10 @@
 .sh-project-link:hover,.sh-project-link:focus-visible{transform:translateY(-2px);background:#b3261e}
 .sh-project-visual{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;margin:18px;border-radius:18px;overflow:hidden;background:#0d1625}
 .sh-project-visual:after{content:"ILLUSTRATIVE PROJECT VISUAL";position:absolute;left:18px;bottom:15px;padding:6px 9px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(9,15,24,.65);color:#fff;font:8px "DM Mono",monospace;letter-spacing:.09em}
-.sh-project-visual img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.sh-project-visual-image{position:absolute;inset:0;width:100%;height:100%;background-repeat:no-repeat;background-size:200% 500%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .sh-project-panel{opacity:.86;transform:translateY(16px) scale(.985);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
 .sh-project-stage.is-active .sh-project-panel{opacity:1;transform:translateY(0) scale(1)}
-.sh-project-stage.is-active .sh-project-visual img{transform:scale(1.025)}
+.sh-project-stage.is-active .sh-project-visual-image{transform:scale(1.025)}
 .sh-project-progress{position:absolute;z-index:4;right:clamp(15px,3vw,44px);top:50%;display:flex;flex-direction:column;gap:12px;transform:translateY(-50%)}
 .sh-project-progress button{display:grid;place-items:center;width:31px;height:31px;padding:0;border:1px solid rgba(255,255,255,.42);border-radius:50%;background:rgba(7,12,20,.62);color:#fff;font:9px "DM Mono",monospace;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
 .sh-project-progress button[aria-current="true"]{border-color:#fbbc04;background:#fbbc04;color:#171b22;transform:scale(1.12)}
@@ -419,7 +419,7 @@
 @media(max-width:1000px){.sh-about-inner{grid-template-columns:1fr;gap:48px}.sh-about-gallery{min-height:470px}.sh-project-panel{width:88vw}.sh-project-progress{right:8px}}
 @media(max-width:760px){.sh-about-section{padding:65px 0}.sh-about-inner{width:calc(100% - 32px)}.sh-about-gallery{min-height:400px;grid-template-rows:repeat(2,minmax(155px,1fr));gap:10px}.sh-about-photo{border-radius:12px}.sh-about-copy h2{font-size:clamp(39px,10vw,56px)}.sh-section-inner{width:calc(100% - 32px)}.sh-section-head{grid-template-columns:1fr;gap:15px;margin-bottom:26px}.sh-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sh-service-card{min-height:290px;aspect-ratio:auto;padding:17px;border-radius:13px}.sh-service-card-copy{transform:none}.sh-service-card h3{font-size:18px}.sh-service-card p{max-height:120px;opacity:1;transform:none;font-size:10px}.sh-service-card .sh-service-detail{opacity:1;transform:none;font-size:9px}.sh-capability-ribbon{height:120px;min-height:120px}.sh-capability-ribbon-group{gap:22px;padding:15px 22px}.sh-capability-ribbon-group span{font-size:10px}.sh-work-intro{width:calc(100% - 32px);grid-template-columns:1fr;gap:13px;padding:65px 0 28px}.sh-project-stage{min-height:100svh;padding:5vh 0}.sh-project-panel{width:calc(100% - 30px);height:auto;min-height:88svh;max-height:none;grid-template-columns:1fr;grid-template-rows:auto minmax(210px,34vh);border-radius:18px}.sh-project-copy{padding:23px 22px 18px}.sh-project-name{margin:24px 0 10px;font-size:clamp(36px,10vw,51px)}.sh-project-summary{font-size:12px}.sh-project-evidence{font-size:9px;margin:10px 0 14px}.sh-project-visual{min-height:220px;margin:0 12px 12px;border-radius:12px}.sh-project-visual:after{font-size:7px}.sh-project-progress{right:22px;top:auto;bottom:24px;transform:none;flex-direction:row;gap:7px}.sh-project-progress button{width:25px;height:25px;font-size:8px}}
 @media(max-width:480px){.sh-service-grid{grid-template-columns:1fr}.sh-service-card{min-height:270px}.sh-about-gallery{min-height:330px}.sh-about-principles small{font-size:10px}.sh-capability-ribbon{height:110px;min-height:110px}.sh-project-panel{height:80svh;min-height:80svh}.sh-project-visual{min-height:180px}.sh-project-progress{bottom:17px;right:16px}}
-@media(prefers-reduced-motion:reduce){.sh-about-photo,.sh-service-card,.sh-service-card-image,.sh-service-card-copy,.sh-service-card p,.sh-service-card .sh-service-detail,.sh-capability-ribbon-track,.sh-project-visual img,.sh-project-progress button,.sh-project-link{transition:none!important;animation:none!important}.sh-capability-ribbon-track{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.sh-about-photo,.sh-service-card,.sh-service-card-image,.sh-service-card-copy,.sh-service-card p,.sh-service-card .sh-service-detail,.sh-capability-ribbon-track,.sh-project-visual-image,.sh-project-progress button,.sh-project-link{transition:none!important;animation:none!important}.sh-capability-ribbon-track{transform:none!important}}
 
 .sh-project-count{position:absolute;z-index:3;top:clamp(18px,3vw,42px);left:clamp(18px,4vw,64px);color:rgba(255,255,255,.9);font:10px "DM Mono",monospace;letter-spacing:.09em}
 
@@ -478,3 +478,19 @@
   .sh-capability-ribbon-group i:hover{animation:none;transform:scale(1.06)}
   .sh-portfolio-stages{scroll-behavior:auto}
 }
+
+
+/* Customer-facing typography: 1.95px minimum heading tracking (the "195" brief interpreted as 1.95px). */
+.sdc-home h1,.sdc-home h2,.sdc-home .sh-project-name,.sdc-home .sh-service-card h3{letter-spacing:1.95px}
+.sdc-home .sdc-campaign-subheading,.sdc-home .sh-about-lead,.sdc-home .sh-section-head>p{letter-spacing:1px}
+.sdc-home .sh-about-photo{background-size:200% 500%}
+.sdc-home .sh-about-photo:hover{filter:saturate(1.08) brightness(1.04)}
+.sdc-home .sh-service-card{transition:transform .42s cubic-bezier(.2,.7,.2,1),border-color .3s ease,box-shadow .3s ease}
+.sdc-home .sh-service-card:focus-visible{outline:2px solid #FBBC04;outline-offset:4px}
+.sdc-home .sh-project-progress button:focus-visible{outline:2px solid #FBBC04;outline-offset:4px}
+.sdc-home .button:hover:not(:disabled),.sdc-home .nav-cta:hover{transform:translateY(-2px)}
+.sdc-home .button-dark:hover:not(:disabled),.sdc-home .button-dark:focus-visible:not(:disabled){background:#B3261E!important;border-color:#B3261E!important;color:#FFFFFF!important;box-shadow:0 9px 22px #EA43352B}
+.sdc-home .button-light:hover:not(:disabled),.sdc-home .button-light:focus-visible:not(:disabled){background:#4285F4!important;border-color:#4285F4!important;color:#171B22!important;box-shadow:0 9px 22px #4285F42B}
+.sdc-home .sh-about-cta:hover,.sdc-home .sh-project-link:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.18)}
+@media(max-width:760px){.sdc-home h1,.sdc-home h2,.sdc-home .sh-project-name,.sdc-home .sh-service-card h3{letter-spacing:1.25px}}
+@media(prefers-reduced-motion:reduce){.sdc-home .button:hover:not(:disabled),.sdc-home .nav-cta:hover,.sdc-home .sh-about-cta:hover,.sdc-home .sh-project-link:hover{transform:none}}
