@@ -125,6 +125,80 @@ test.describe('SDC full-screen campaign and page experience', () => {
     }
   });
 
+  test('homepage about, service cards, capabilities ribbon and scroll portfolio render as designed', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto('/');
+
+    const about = page.locator('.sh-about-section');
+    const services = page.locator('.sh-home-services');
+    const ribbon = page.locator('.sh-capability-ribbon');
+    const portfolio = page.locator('#sh-portfolio-grid');
+
+    await expect(about).toBeVisible();
+    await expect(about.locator('.sh-about-photo')).toHaveCount(4);
+    await expect(about).toContainText('Illustrative collaboration artwork');
+    await expect(services).toBeVisible();
+    expect(await about.evaluate(el => el.compareDocumentPosition(services) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
+
+    const serviceCards = services.locator('.sh-service-card');
+    await expect(serviceCards).toHaveCount(6);
+    for (let i = 0; i < 6; i += 1) {
+      await expect(serviceCards.nth(i).locator('.sh-service-card-image')).toHaveAttribute('src', /assets\/images\/services\/.+\.svg/);
+      await expect(serviceCards.nth(i).locator('h3')).toBeVisible();
+    }
+
+    const firstDescription = serviceCards.first().locator('p');
+    expect(Number.parseFloat(await firstDescription.evaluate(el => getComputedStyle(el).opacity))).toBe(0);
+    await serviceCards.first().hover();
+    await expect.poll(() => firstDescription.evaluate(el => getComputedStyle(el).opacity)).toBe('1');
+
+    await expect(ribbon).toBeVisible();
+    const ribbonHeight = Math.round((await ribbon.boundingBox()).height);
+    expect(ribbonHeight).toBe(140);
+
+    await expect(portfolio.locator('[data-project-slide]')).toHaveCount(5);
+    await expect(portfolio.locator('[data-project-slide="strideto"]')).toContainText('STRIDETO');
+    await expect(portfolio.locator('[data-project-slide="regexlab"]')).toContainText('RegexLab');
+    await expect(portfolio.locator('[data-project-slide="jotjson"]')).toContainText('JotJSON');
+    await expect(portfolio.locator('[data-project-slide="siteintel-pulse"]')).toContainText('SiteIntel Pulse');
+    await expect(portfolio.locator('[data-project-slide="free-ai-mixer"]')).toContainText('Free AI Mixer');
+
+    const firstPanel = portfolio.locator('[data-project-slide="strideto"] .sh-project-panel');
+    const panelBox = await firstPanel.boundingBox();
+    expect(panelBox.width / 1440).toBeGreaterThanOrEqual(0.79);
+    expect(panelBox.width / 1440).toBeLessThanOrEqual(0.81);
+    expect(panelBox.height / 1000).toBeGreaterThanOrEqual(0.79);
+    expect(panelBox.height / 1000).toBeLessThanOrEqual(0.81);
+
+    await portfolio.locator('[data-project-slide="regexlab"]').scrollIntoViewIfNeeded();
+    await expect(portfolio.locator('[data-project-slide="regexlab"]')).toHaveClass(/is-active/);
+    await expect(portfolio.locator('[data-project-slide="regexlab"] .sh-project-progress button[data-project-target="regexlab"]')).toHaveAttribute('aria-current', 'true');
+    await expect(portfolio.locator('[data-project-slide="jotjson"] .sh-project-tech')).toContainText('CodeMirror');
+    await expect(portfolio.locator('[data-project-slide="siteintel-pulse"] .sh-project-tech')).toContainText('SQLite');
+    await expect(portfolio.locator('[data-project-slide="strideto"] .sh-project-tech')).toHaveCount(0);
+  });
+
+  test('mobile service cards reveal their copy without hover and portfolio panels fit the screen', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+
+    const services = page.locator('.sh-home-services');
+    const cards = services.locator('.sh-service-card');
+    await expect(cards).toHaveCount(6);
+    await expect(cards.first().locator('p')).toBeVisible();
+    expect(Number.parseFloat(await cards.first().locator('p').evaluate(el => getComputedStyle(el).opacity))).toBe(1);
+
+    const ribbon = page.locator('.sh-capability-ribbon');
+    expect(Math.round((await ribbon.boundingBox()).height)).toBe(110);
+
+    const stage = page.locator('#sh-portfolio-grid [data-project-slide="strideto"]');
+    await expect(stage).toBeVisible();
+    const panel = await stage.locator('.sh-project-panel').boundingBox();
+    expect(panel.width).toBeLessThanOrEqual(390 * .94);
+    expect(panel.width).toBeGreaterThan(320);
+    await expect(stage.locator('.sh-project-progress button')).toHaveCount(5);
+  });
+
   test('campaign dots switch content and CTA destinations without arrow or playback controls', async ({ page }) => {
     await page.goto('/');
     const dots = page.locator('.sdc-campaign-dot');
