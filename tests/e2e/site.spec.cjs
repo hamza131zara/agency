@@ -295,6 +295,7 @@ test.describe('Phase I route and content checks', () => {
     await expect.poll(() => primary.evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(66, 133, 244)');
     await expect.poll(() => primary.evaluate(el => getComputedStyle(el).color)).toBe('rgb(23, 27, 34)');
     const dark = page.locator('.button-dark').first();
+    await expect(dark).toBeEnabled();
     await dark.hover();
     await expect.poll(() => dark.evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(179, 38, 30)');
     await expect.poll(() => dark.evaluate(el => getComputedStyle(el).color)).toBe('rgb(255, 255, 255)');
