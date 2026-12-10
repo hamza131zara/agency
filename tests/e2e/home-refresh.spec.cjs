@@ -170,9 +170,16 @@ test.describe('SDC full-screen campaign and page experience', () => {
     expect(panelBox.height / 1000).toBeGreaterThanOrEqual(0.79);
     expect(panelBox.height / 1000).toBeLessThanOrEqual(0.81);
 
-    await portfolio.locator('[data-project-slide="regexlab"]').scrollIntoViewIfNeeded();
+    const viewer = page.locator('.sh-portfolio-viewer');
+    expect(Math.round((await viewer.boundingBox()).height)).toBe(1000);
+    await viewer.scrollIntoViewIfNeeded();
+    const pageScrollBefore = await page.evaluate(() => window.scrollY);
+    await page.locator('#sh-project-progress button[data-project-target="regexlab"]').click();
     await expect(portfolio.locator('[data-project-slide="regexlab"]')).toHaveClass(/is-active/);
-    await expect(portfolio.locator('[data-project-slide="regexlab"] .sh-project-progress button[data-project-target="regexlab"]')).toHaveAttribute('aria-current', 'true');
+    await expect(page.locator('#sh-project-progress button[data-project-target="regexlab"]')).toHaveAttribute('aria-current', 'true');
+    await expect.poll(() => portfolio.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+    expect(await page.evaluate(() => window.scrollY)).toBe(pageScrollBefore);
+    await expect(page.locator('#sh-project-progress button')).toHaveCount(5);
     await expect(portfolio.locator('[data-project-slide="jotjson"] .sh-project-tech')).toContainText('CodeMirror');
     await expect(portfolio.locator('[data-project-slide="siteintel-pulse"] .sh-project-tech')).toContainText('SQLite');
     await expect(portfolio.locator('[data-project-slide="strideto"] .sh-project-tech')).toHaveCount(0);
@@ -196,7 +203,16 @@ test.describe('SDC full-screen campaign and page experience', () => {
     const panel = await stage.locator('.sh-project-panel').boundingBox();
     expect(panel.width).toBeLessThanOrEqual(390 * .94);
     expect(panel.width).toBeGreaterThan(320);
-    await expect(stage.locator('.sh-project-progress button')).toHaveCount(5);
+    await expect(page.locator('#sh-project-progress button')).toHaveCount(5);
+  });
+
+  test('capability ribbon flower separators enlarge and rotate only on hover', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    const flower = page.locator('.sh-capability-ribbon-group').first().locator('i').first();
+    await flower.hover();
+    await expect.poll(() => flower.evaluate(el => getComputedStyle(el).fontSize)).toBe('21px');
+    await expect.poll(() => flower.evaluate(el => getComputedStyle(el).animationName)).toBe('sh-flower-spin');
   });
 
   test('campaign dots switch content and CTA destinations without arrow or playback controls', async ({ page }) => {
