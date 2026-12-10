@@ -200,21 +200,47 @@
 
   function renderPortfolio(items) {
     if (!portfolioGrid || !Array.isArray(items) || !items.length) return;
-    const valid = items.slice(0, 12).filter(item =>
+    const valid = items.slice(0, 5).filter(item =>
       item && typeof item.name === "string" &&
       typeof item.summary === "string" &&
       /^(?:work|products)\/[a-z0-9-]+\.html$/i.test(item.href || "")
     );
     if (!valid.length) return;
-    portfolioGrid.replaceChildren();
-    valid.forEach(item => {
-      const card = document.createElement("article");
-      card.className = "sh-project-card";
+
+    const fragment = document.createDocumentFragment();
+    const projectArtwork = {
+      strideto: "/assets/images/portfolio/strideto.svg",
+      regexlab: "/assets/images/portfolio/regexlab.svg",
+      jotjson: "/assets/images/portfolio/jotjson.svg",
+      "siteintel-pulse": "/assets/images/portfolio/siteintel.svg",
+      "free-ai-mixer": "/assets/images/portfolio/freeaimixer.svg"
+    };
+    const stageIds = [];
+
+    valid.forEach((item, index) => {
+      const slug = String(item.id || item.name).toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+      const artwork = projectArtwork[slug] || projectArtwork.strideto;
+      const stage = document.createElement("section");
+      stage.className = "sh-project-stage";
+      stage.id = "project-slide-" + slug;
+      stage.dataset.projectSlide = slug;
+      stage.dataset.projectIndex = String(index);
+      stage.style.setProperty("--project-art", 'url("' + artwork + '")');
+      stage.setAttribute("aria-label", item.name + " project feature");
+      stageIds.push(stage.id);
+
+      const panel = document.createElement("article");
+      panel.className = "sh-project-panel sh-project-card";
+
+      const copy = document.createElement("div");
+      copy.className = "sh-project-copy";
 
       const top = document.createElement("div");
       top.className = "sh-project-top";
+
       const category = document.createElement("small");
       category.textContent = String(item.category || "Selected work").slice(0, 90);
+
       const statusBadge = document.createElement("span");
       const tone = ["owner", "development", "pending"].includes(item.statusTone) ? item.statusTone : "pending";
       statusBadge.className = "sh-project-status sh-project-status--" + tone;
@@ -224,20 +250,97 @@
       const title = document.createElement("h3");
       title.className = "sh-project-name";
       title.textContent = String(item.name).slice(0, 80);
+
       const summary = document.createElement("p");
       summary.className = "sh-project-summary";
       summary.textContent = item.summary.slice(0, 420);
+
       const evidence = document.createElement("p");
       evidence.className = "sh-project-evidence";
       evidence.textContent = typeof item.evidence === "string" ? item.evidence.slice(0, 420) : "";
 
+      const technologies = document.createElement("div");
+      technologies.className = "sh-project-tech";
+      const tags = Array.isArray(item.technologies)
+        ? item.technologies.filter(tag => typeof tag === "string" && tag.trim()).slice(0, 8)
+        : [];
+      tags.forEach(tag => {
+        const chip = document.createElement("span");
+        chip.textContent = tag.slice(0, 36);
+        technologies.appendChild(chip);
+      });
+
       const link = document.createElement("a");
       link.className = "sh-project-link";
       link.href = item.href;
-      link.textContent = "Read project notes";
-      card.append(top, title, summary, evidence, link);
-      portfolioGrid.appendChild(card);
+      link.textContent = "View project details";
+
+      copy.append(top, title, summary);
+      if (evidence.textContent) copy.appendChild(evidence);
+      if (tags.length) copy.appendChild(technologies);
+      copy.appendChild(link);
+
+      const visual = document.createElement("div");
+      visual.className = "sh-project-visual";
+      const art = document.createElement("img");
+      art.src = artwork;
+      art.alt = "Illustrative artwork for " + String(item.name).slice(0, 80);
+      art.loading = "lazy";
+      art.decoding = "async";
+      visual.appendChild(art);
+
+      panel.append(copy, visual);
+
+      const progress = document.createElement("nav");
+      progress.className = "sh-project-progress";
+      progress.setAttribute("aria-label", "Choose a featured project");
+      valid.forEach((candidate, targetIndex) => {
+        const targetSlug = String(candidate.id || candidate.name).toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.projectTarget = targetSlug;
+        button.textContent = String(targetIndex + 1).padStart(2, "0");
+        button.setAttribute("aria-label", "Show project " + (targetIndex + 1) + ": " + candidate.name);
+        button.setAttribute("aria-current", targetIndex === 0 ? "true" : "false");
+        progress.appendChild(button);
+      });
+
+      const count = document.createElement("span");
+      count.className = "sh-project-count";
+      count.textContent = String(index + 1).padStart(2, "0") + " / " + String(valid.length).padStart(2, "0");
+      stage.append(count, panel, progress);
+      fragment.appendChild(stage);
     });
+
+    portfolioGrid.replaceChildren(fragment);
+
+    const stages = Array.from(portfolioGrid.querySelectorAll("[data-project-slide]"));
+    const allButtons = Array.from(portfolioGrid.querySelectorAll("[data-project-target]"));
+    const setActive = slug => {
+      stages.forEach(stage => stage.classList.toggle("is-active", stage.dataset.projectSlide === slug));
+      allButtons.forEach(button => {
+        button.setAttribute("aria-current", button.dataset.projectTarget === slug ? "true" : "false");
+      });
+    };
+
+    allButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const target = portfolioGrid.querySelector("#project-slide-" + button.dataset.projectTarget);
+        target?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+        setActive(button.dataset.projectTarget);
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        const visible = entries
+          .filter(entry => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActive(visible.target.dataset.projectSlide);
+      }, { threshold: [0.25, 0.45, 0.65], rootMargin: "-10% 0px -10% 0px" });
+      stages.forEach(stage => observer.observe(stage));
+    }
+    if (stages[0]) setActive(stages[0].dataset.projectSlide);
   }
 
   async function loadContent() {
