@@ -2319,3 +2319,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 /* Explicit home inquiry-button hover state, retained with the new section system. */
 .sdc-home .contact-form .form-submit:hover:not(:disabled){background:#b3261e!important;border-color:#b3261e!important;color:#fff!important;box-shadow:0 9px 22px #ea43352b!important}
+
+/* SDC customer-facing primary button hover colours. */
+.sdc-home .button-dark:hover:not(:disabled),.sdc-home .button-dark:focus-visible:not(:disabled){background:#B3261E!important;border-color:#B3261E!important;color:#FFFFFF!important;box-shadow:0 9px 22px #EA43352B}
+.sdc-home .button-light:hover:not(:disabled),.sdc-home .button-light:focus-visible:not(:disabled){background:#4285F4!important;border-color:#4285F4!important;color:#171B22!important;box-shadow:0 9px 22px #4285F42B}
