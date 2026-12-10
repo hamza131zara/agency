@@ -480,10 +480,25 @@
 }
 
 
-/* Customer-facing typography: 1.95px minimum heading tracking (the "195" brief interpreted as 1.95px). */
-.sdc-home h1,.sdc-home h2,.sdc-home .sh-project-name,.sdc-home .sh-service-card h3{letter-spacing:1.95px}
-.sdc-home .sdc-campaign-subheading,.sdc-home .sh-about-lead,.sdc-home .sh-section-head>p{letter-spacing:1px}
-.sdc-home .sh-about-photo{background-size:200% 500%}
+/* R9: responsive typography. Display text uses controlled negative tracking, never the previous +1.95px expansion. */
+.sdc-home h1,.sdc-home h2,.sdc-home h3{letter-spacing:-.035em}
+.sdc-home .sdc-campaign-heading{font-size:clamp(36px,5.25vw,78px);line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
+.sdc-home .sdc-campaign-subheading{font-size:clamp(16px,1.45vw,22px);line-height:1.45;letter-spacing:normal}
+.sdc-home .sdc-campaign-description{font-size:clamp(13px,1vw,16px);line-height:1.7}
+.sdc-home .sh-about-copy h2{font-size:clamp(34px,4.8vw,64px);line-height:1;letter-spacing:-.045em}
+.sdc-home .sh-about-lead{font-size:clamp(14px,1.15vw,17px);line-height:1.7;letter-spacing:normal}
+.sdc-home .sh-about-copy>p:not(.sh-section-eyebrow){font-size:clamp(13px,1vw,15px);line-height:1.8;letter-spacing:normal}
+.sdc-home .sh-section-head h2{font-size:clamp(34px,4.5vw,62px);line-height:1.02;letter-spacing:-.045em}
+.sdc-home .sh-section-head>p,.sdc-home .sh-work-intro>p{font-size:clamp(13px,1.02vw,16px);line-height:1.75;letter-spacing:normal}
+.sdc-home .sh-service-card h3{font-size:clamp(18px,1.65vw,24px);line-height:1.12;letter-spacing:-.025em}
+.sdc-home .sh-service-card p{font-size:clamp(12px,.95vw,14px);line-height:1.65;letter-spacing:normal}
+.sdc-home .sh-work-intro h2{font-size:clamp(34px,4.7vw,64px);line-height:1.02;letter-spacing:-.045em}
+.sdc-home .sh-project-name{max-width:100%;font-size:clamp(30px,4vw,58px);line-height:1;letter-spacing:-.045em;overflow-wrap:normal;word-break:normal;hyphens:none}
+.sdc-home .sh-project-summary{font-size:clamp(13px,1.05vw,16px);line-height:1.7;letter-spacing:normal}
+.sdc-home .sh-project-evidence{font-size:clamp(10px,.82vw,12px);line-height:1.6;letter-spacing:normal}
+.sdc-home .sh-project-tech span{font-size:clamp(9px,.72vw,11px)}
+.sdc-home .sh-project-link{font-size:clamp(11px,.85vw,13px)}
+.sdc-home .sh-about-photo{background-size:cover}
 .sdc-home .sh-about-photo:hover{filter:saturate(1.08) brightness(1.04)}
 .sdc-home .sh-service-card{transition:transform .42s cubic-bezier(.2,.7,.2,1),border-color .3s ease,box-shadow .3s ease}
 .sdc-home .sh-service-card:focus-visible{outline:2px solid #FBBC04;outline-offset:4px}
@@ -492,5 +507,24 @@
 .sdc-home .button-dark:hover:not(:disabled),.sdc-home .button-dark:focus-visible:not(:disabled){background:#B3261E!important;border-color:#B3261E!important;color:#FFFFFF!important;box-shadow:0 9px 22px #EA43352B}
 .sdc-home .button-light:hover:not(:disabled),.sdc-home .button-light:focus-visible:not(:disabled){background:#4285F4!important;border-color:#4285F4!important;color:#171B22!important;box-shadow:0 9px 22px #4285F42B}
 .sdc-home .sh-about-cta:hover,.sdc-home .sh-project-link:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.18)}
-@media(max-width:760px){.sdc-home h1,.sdc-home h2,.sdc-home .sh-project-name,.sdc-home .sh-service-card h3{letter-spacing:1.25px}}
-@media(prefers-reduced-motion:reduce){.sdc-home .button:hover:not(:disabled),.sdc-home .nav-cta:hover,.sdc-home .sh-about-cta:hover,.sdc-home .sh-project-link:hover{transform:none}}
+@media(max-width:900px){
+  .sdc-home .sh-work-intro{grid-template-columns:1fr;gap:14px}
+  .sdc-home .sh-project-panel{width:88vw}
+}
+@media(max-width:760px){
+  .sdc-home .sdc-campaign-heading{font-size:clamp(34px,8.4vw,56px)}
+  .sdc-home .sh-section-head h2{font-size:clamp(32px,7.7vw,48px)}
+  .sdc-home .sh-service-card h3{font-size:clamp(18px,2.8vw,22px)}
+  .sdc-home .sh-service-card p{font-size:clamp(12px,1.8vw,14px)}
+  .sdc-home .sh-work-intro h2{font-size:clamp(33px,7.8vw,50px)}
+  .sdc-home .sh-project-name{font-size:clamp(29px,7vw,46px)}
+  .sdc-home .sh-project-summary{font-size:13px}
+}
+@media(max-width:480px){
+  .sdc-home .sh-service-card h3{font-size:clamp(19px,5.2vw,24px)}
+  .sdc-home .sh-service-card p{font-size:13px}
+  .sdc-home .sh-project-name{font-size:clamp(28px,8vw,38px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .sdc-home .button:hover:not(:disabled),.sdc-home .nav-cta:hover,.sdc-home .sh-about-cta:hover,.sdc-home .sh-project-link:hover{transform:none}
+}
