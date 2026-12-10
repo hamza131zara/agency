@@ -557,3 +557,14 @@ body.sdc-home .contact-form button.form-submit.button-dark:focus-visible:not(:di
   color:#FFFFFF !important;
   box-shadow:0 9px 22px #EA43352B !important;
 }
+
+
+/* R9.2: keep the inquiry submit button hover state above all generic button rules. */
+body.sdc-home #inquiry-form button.button.button-dark.form-submit:hover,
+body.sdc-home #inquiry-form button.button.button-dark.form-submit:focus-visible {
+  background:#B3261E !important;
+  background-color:#B3261E !important;
+  border-color:#B3261E !important;
+  color:#FFFFFF !important;
+  box-shadow:0 9px 22px #EA43352B !important;
+}
