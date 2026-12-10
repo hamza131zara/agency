@@ -215,7 +215,6 @@
       "siteintel-pulse": "/assets/images/portfolio/siteintel.svg",
       "free-ai-mixer": "/assets/images/portfolio/freeaimixer.svg"
     };
-    const stageIds = [];
 
     valid.forEach((item, index) => {
       const slug = String(item.id || item.name).toLowerCase().replace(/[^a-z0-9-]+/g, "-");
@@ -227,7 +226,6 @@
       stage.dataset.projectIndex = String(index);
       stage.style.setProperty("--project-art", 'url("' + artwork + '")');
       stage.setAttribute("aria-label", item.name + " project feature");
-      stageIds.push(stage.id);
 
       const panel = document.createElement("article");
       panel.className = "sh-project-panel sh-project-card";
