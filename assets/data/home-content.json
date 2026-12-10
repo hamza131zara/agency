@@ -14,8 +14,14 @@
       "heading": "Technology that moves your business forward.",
       "subheading": "Websites. Digital platforms. Android & iOS applications.",
       "description": "We design and build business websites, e-commerce stores, marketplaces, portals, SaaS products and custom applications around your users and operating needs.",
-      "primaryCta": { "label": "Explore software services", "href": "services/software-engineering.html" },
-      "secondaryCta": { "label": "Discuss a project", "href": "contact.html" },
+      "primaryCta": {
+        "label": "Explore software services",
+        "href": "services/software-engineering.html"
+      },
+      "secondaryCta": {
+        "label": "Discuss a project",
+        "href": "contact.html"
+      },
       "media": {
         "imageUrl": "",
         "videoUrl": "",
@@ -29,8 +35,14 @@
       "heading": "Make intelligent systems useful.",
       "subheading": "AI models. Chatbots. Agents. Connected workflows.",
       "description": "We develop and integrate AI and LLM capabilities, build chatbots and agents, support data annotation and evaluation, and automate well-defined business processes.",
-      "primaryCta": { "label": "Explore AI services", "href": "services/ai-automation.html" },
-      "secondaryCta": { "label": "Discuss an AI project", "href": "contact.html?service=AI%2C%20LLM%20%26%20intelligent%20automation" },
+      "primaryCta": {
+        "label": "Explore AI services",
+        "href": "services/ai-automation.html"
+      },
+      "secondaryCta": {
+        "label": "Discuss an AI project",
+        "href": "contact.html?service=AI%2C%20LLM%20%26%20intelligent%20automation"
+      },
       "media": {
         "imageUrl": "",
         "videoUrl": "",
@@ -44,8 +56,14 @@
       "heading": "Give your ideas a clear identity.",
       "subheading": "Visual design. Content writing. Content management.",
       "description": "From brand identity and campaign graphics to website copy, product descriptions, editorial planning and content operations, we help keep your communication consistent.",
-      "primaryCta": { "label": "Explore creative services", "href": "services/creative-design.html" },
-      "secondaryCta": { "label": "Discuss a design project", "href": "contact.html?service=Graphic%20design%20%26%20creative%20services" },
+      "primaryCta": {
+        "label": "Explore creative services",
+        "href": "services/creative-design.html"
+      },
+      "secondaryCta": {
+        "label": "Discuss a design project",
+        "href": "contact.html?service=Graphic%20design%20%26%20creative%20services"
+      },
       "media": {
         "imageUrl": "",
         "videoUrl": "",
@@ -59,8 +77,14 @@
       "heading": "Help the right audience find you.",
       "subheading": "SEO. AEO. GEO. Google Ads. Meta Ads.",
       "description": "We bring search optimization, useful content, paid campaign management, analytics and conversion improvements into a coordinated growth approach.",
-      "primaryCta": { "label": "Explore digital growth", "href": "services/digital-growth.html" },
-      "secondaryCta": { "label": "Discuss marketing", "href": "contact.html?service=Digital%20marketing%20%26%20growth" },
+      "primaryCta": {
+        "label": "Explore digital growth",
+        "href": "services/digital-growth.html"
+      },
+      "secondaryCta": {
+        "label": "Discuss marketing",
+        "href": "contact.html?service=Digital%20marketing%20%26%20growth"
+      },
       "media": {
         "imageUrl": "",
         "videoUrl": "",
@@ -74,8 +98,14 @@
       "heading": "Make every store operation count.",
       "subheading": "Store management. Product research. Virtual assistance.",
       "description": "We support e-commerce stores and marketplace teams with product hunting, catalogue management, listings, advertising coordination and day-to-day virtual assistant services.",
-      "primaryCta": { "label": "Explore commerce services", "href": "services/ecommerce-operations.html" },
-      "secondaryCta": { "label": "Discuss store operations", "href": "contact.html?service=E-commerce%20%26%20marketplace%20operations" },
+      "primaryCta": {
+        "label": "Explore commerce services",
+        "href": "services/ecommerce-operations.html"
+      },
+      "secondaryCta": {
+        "label": "Discuss store operations",
+        "href": "contact.html?service=E-commerce%20%26%20marketplace%20operations"
+      },
       "media": {
         "imageUrl": "",
         "videoUrl": "",
@@ -89,8 +119,14 @@
       "heading": "Build connected decentralized products.",
       "subheading": "Smart contracts. DApps. On-chain integrations.",
       "description": "We engineer blockchain applications, smart contracts, decentralized governance and wallet-connected product experiences with careful testing and clear delivery boundaries.",
-      "primaryCta": { "label": "Explore blockchain services", "href": "services/blockchain-web3.html" },
-      "secondaryCta": { "label": "Discuss a Web3 project", "href": "contact.html?service=Blockchain%20%26%20Web3" },
+      "primaryCta": {
+        "label": "Explore blockchain services",
+        "href": "services/blockchain-web3.html"
+      },
+      "secondaryCta": {
+        "label": "Discuss a Web3 project",
+        "href": "contact.html?service=Blockchain%20%26%20Web3"
+      },
       "media": {
         "imageUrl": "",
         "videoUrl": "",
@@ -107,7 +143,8 @@
       "statusTone": "owner",
       "summary": "A career and education opportunity platform connecting jobs, scholarships, admissions and career resources.",
       "evidence": "Current workflow smoke testing and fresh current-brand interface captures remain pending.",
-      "href": "work/strideto.html"
+      "href": "work/strideto.html",
+      "technologies": []
     },
     {
       "id": "regexlab",
@@ -117,7 +154,12 @@
       "statusTone": "pending",
       "summary": "A browser-based regular-expression testing and learning tool for inspecting matches and iterating on patterns.",
       "evidence": "A public browser-tool reference exists in the source records; the current release and monetization model remains an owner decision.",
-      "href": "work/regexlab.html"
+      "href": "work/regexlab.html",
+      "technologies": [
+        "TypeScript",
+        "Playwright",
+        "GitHub Pages"
+      ]
     },
     {
       "id": "jotjson",
@@ -127,7 +169,16 @@
       "statusTone": "pending",
       "summary": "A local-first JSON toolkit and learning playground for working with structured data in the browser.",
       "evidence": "A public browser-tool reference exists in the source records; the current release and monetization model remains an owner decision.",
-      "href": "work/jotjson.html"
+      "href": "work/jotjson.html",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "CodeMirror",
+        "Vitest",
+        "Playwright"
+      ]
     },
     {
       "id": "siteintel-pulse",
@@ -137,7 +188,12 @@
       "statusTone": "development",
       "summary": "An evidence-driven website intelligence and growth-audit platform under development.",
       "evidence": "The public static showcase is not the full interactive scanner. The complete scanner requires a separate Node.js host.",
-      "href": "work/siteintel-pulse.html"
+      "href": "work/siteintel-pulse.html",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "SQLite"
+      ]
     },
     {
       "id": "free-ai-mixer",
@@ -147,7 +203,8 @@
       "statusTone": "development",
       "summary": "A creative AI workflow concept for provider integrations, media-generation jobs and transparent workflow states.",
       "evidence": "A hosted public application and working generation endpoint are not confirmed.",
-      "href": "work/free-ai-mixer.html"
+      "href": "work/free-ai-mixer.html",
+      "technologies": []
     }
   ]
 }
