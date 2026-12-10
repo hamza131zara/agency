@@ -144,7 +144,8 @@
       "summary": "A career and education opportunity platform connecting jobs, scholarships, admissions and career resources.",
       "evidence": "Current workflow smoke testing and fresh current-brand interface captures remain pending.",
       "href": "work/strideto.html",
-      "technologies": []
+      "technologies": [],
+      "visualUrl": "/assets/images/portfolio/strideto.svg"
     },
     {
       "id": "regexlab",
@@ -159,7 +160,8 @@
         "TypeScript",
         "Playwright",
         "GitHub Pages"
-      ]
+      ],
+      "visualUrl": "/assets/images/portfolio/regexlab.svg"
     },
     {
       "id": "jotjson",
@@ -178,7 +180,8 @@
         "CodeMirror",
         "Vitest",
         "Playwright"
-      ]
+      ],
+      "visualUrl": "/assets/images/portfolio/jotjson.svg"
     },
     {
       "id": "siteintel-pulse",
@@ -193,7 +196,8 @@
         "Next.js",
         "TypeScript",
         "SQLite"
-      ]
+      ],
+      "visualUrl": "/assets/images/portfolio/siteintel.svg"
     },
     {
       "id": "free-ai-mixer",
@@ -204,7 +208,8 @@
       "summary": "A creative AI workflow concept for provider integrations, media-generation jobs and transparent workflow states.",
       "evidence": "A hosted public application and working generation endpoint are not confirmed.",
       "href": "work/free-ai-mixer.html",
-      "technologies": []
+      "technologies": [],
+      "visualUrl": "/assets/images/portfolio/freeaimixer.svg"
     }
   ],
   "about": {
