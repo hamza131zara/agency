@@ -480,7 +480,7 @@
 }
 
 
-/* R9: responsive typography. Display text uses controlled negative tracking, never the previous +1.95px expansion. */
+/* R9: responsive typography with restrained display tracking. */
 .sdc-home h1,.sdc-home h2,.sdc-home h3{letter-spacing:-.035em}
 .sdc-home .sdc-campaign-heading{font-size:clamp(36px,5.25vw,78px);line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
 .sdc-home .sdc-campaign-subheading{font-size:clamp(16px,1.45vw,22px);line-height:1.45;letter-spacing:normal}
