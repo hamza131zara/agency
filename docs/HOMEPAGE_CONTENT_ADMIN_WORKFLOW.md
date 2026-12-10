@@ -79,35 +79,6 @@ Technology marquees are rendered only when the project record has verified techn
 
 The site validator checks the registry's required fields, unique slugs, local routes, supported media URL scheme, responsive-preview fields and service sitemap entries. Browser tests check the campaign hero, counters, menu, service filters, case-study technology display, chatbot and responsive overflow.
 
-## 6. What is not included yet
-
-This workflow is not an in-site CMS. It does not provide a website login where an owner can upload video/image files, edit pages visually, reorder campaigns or publish without a GitHub review.
-
-The existing `/operator` console is for a separate sandbox-only lead workflow and is not reused for public content management.
-
-A real in-site CMS/uploader would require a separately approved production backend with:
-- authenticated owner/admin roles and authorization;
-- persistent database and media storage;
-- file-type, size and content validation;
-- audit history, preview/revision workflow and rollback;
-- backups and access revocation;
-- privacy, security and production deployment review.
-
-Until that is separately implemented, repository administrators manage the content files through GitHub. Do not enter credentials or private data into either public JSON file.
-
-## 7. Publication checklist
-
-- [ ] JSON parses and the schema version remains correct.
-- [ ] Campaign headings, copy, buttons and destinations are approved.
-- [ ] Images load from a signed-out browser and have useful alt text.
-- [ ] Every video campaign has a fallback image; playback is muted and tested.
-- [ ] All service categories, routes and related links are valid.
-- [ ] Case-study banners and preview captures show the real current product.
-- [ ] Technology entries are verified against the current project source.
-- [ ] Project relationship, release state and evidence are owner-approved.
-- [ ] Preview is checked at 320, 390, 768, 1024, 1440 and 1920px.
-- [ ] Chat support, contact inquiry form, navigation and keyboard operation remain intact.
-
 ## 5A. New homepage sections and team handover
 
 The homepage's new About, What We Do, capabilities ribbon and scroll portfolio are controlled through the same owner-managed `assets/data/home-content.json` file:
@@ -136,3 +107,32 @@ To replace artwork, upload/commit the approved media file to the relevant reposi
 Repository access must be granted to the actual named SDC team accounts by the repository owner using GitHub's collaborator/team permissions. This task does not change repository permissions or grant access to unnamed accounts.
 
 **Important limitation:** This is a repository-admin content workflow, not an in-site visual CMS. There is no public admin login or dashboard for visual editing, direct media upload, drag-and-drop ordering or publishing without a GitHub review. A separate authenticated CMS/uploader still requires a production backend, secure roles, media storage, audit history and an explicit security/deployment phase. Do not describe this repository workflow as an admin dashboard.
+
+## 6. What is not included yet
+
+This workflow is not an in-site CMS. It does not provide a website login where an owner can upload video/image files, edit pages visually, reorder campaigns or publish without a GitHub review.
+
+The existing `/operator` console is for a separate sandbox-only lead workflow and is not reused for public content management.
+
+A real in-site CMS/uploader would require a separately approved production backend with:
+- authenticated owner/admin roles and authorization;
+- persistent database and media storage;
+- file-type, size and content validation;
+- audit history, preview/revision workflow and rollback;
+- backups and access revocation;
+- privacy, security and production deployment review.
+
+Until that is separately implemented, repository administrators manage the content files through GitHub. Do not enter credentials or private data into either public JSON file.
+
+## 7. Publication checklist
+
+- [ ] JSON parses and the schema version remains correct.
+- [ ] Campaign headings, copy, buttons and destinations are approved.
+- [ ] Images load from a signed-out browser and have useful alt text.
+- [ ] Every video campaign has a fallback image; playback is muted and tested.
+- [ ] All service categories, routes and related links are valid.
+- [ ] Case-study banners and preview captures show the real current product.
+- [ ] Technology entries are verified against the current project source.
+- [ ] Project relationship, release state and evidence are owner-approved.
+- [ ] Preview is checked at 320, 390, 768, 1024, 1440 and 1920px.
+- [ ] Chat support, contact inquiry form, navigation and keyboard operation remain intact.
