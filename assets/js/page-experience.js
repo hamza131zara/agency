@@ -66,6 +66,12 @@
       }
       image.addEventListener("load", () => image.classList.add("is-ready"), { once: true });
       host.appendChild(image);
+      if (content.heroImageNote) {
+        const note = document.createElement("small");
+        note.className = "sdc-page-hero-image-note";
+        note.textContent = String(content.heroImageNote).slice(0, 90);
+        host.appendChild(note);
+      }
       if (safe(videoUrl) && !reduceMotion) {
         const video = document.createElement("video");
         video.className = "sdc-page-hero-video";
