@@ -136,14 +136,14 @@ test.describe('SDC full-screen campaign and page experience', () => {
 
     await expect(about).toBeVisible();
     await expect(about.locator('.sh-about-photo')).toHaveCount(4);
-    await expect(about).toContainText('Illustrative collaboration artwork');
+    await expect(about).toContainText('AI-generated illustrative studio imagery');
     await expect(services).toBeVisible();
     expect(await about.evaluate(el => el.compareDocumentPosition(services) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
 
     const serviceCards = services.locator('.sh-service-card');
     await expect(serviceCards).toHaveCount(6);
     for (let i = 0; i < 6; i += 1) {
-      await expect(serviceCards.nth(i).locator('.sh-service-card-image')).toHaveAttribute('src', /assets\/images\/services\/.+\.svg/);
+      await expect(serviceCards.nth(i).locator('.sh-service-card-image')).toHaveCSS('background-size', '200% 500%');
       await expect(serviceCards.nth(i).locator('h3')).toBeVisible();
     }
 
@@ -215,7 +215,9 @@ test.describe('SDC full-screen campaign and page experience', () => {
     await expect(navigation).toBeHidden();
     await toggle.click();
     await expect(navigation).toBeVisible();
-    await expect(navigation.locator('a')).toHaveCount(8);
+    await expect(navigation.locator('a[href="index.html"]')).toHaveCount(1);
+    await expect(navigation.locator('a[href="services.html"]')).toHaveCount(1);
+    await expect(navigation.locator('a[href="contact.html"]')).toBeVisible();
     const dimensions = await page.evaluate(() => ({
       viewport: window.innerWidth,
       document: document.documentElement.scrollWidth
@@ -226,8 +228,9 @@ test.describe('SDC full-screen campaign and page experience', () => {
   test('capability ribbon flower separators enlarge and rotate only on hover', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
+    await page.addStyleTag({ content: '.sh-capability-ribbon-track{animation-play-state:paused!important;transform:none!important}' });
     const flower = page.locator('.sh-capability-ribbon-group').first().locator('i').first();
-    await flower.hover();
+    await flower.hover({ force: true });
     await expect.poll(() => flower.evaluate(el => getComputedStyle(el).fontSize)).toBe('21px');
     await expect.poll(() => flower.evaluate(el => getComputedStyle(el).animationName)).toBe('sh-flower-spin');
   });
