@@ -206,6 +206,23 @@ test.describe('SDC full-screen campaign and page experience', () => {
     await expect(page.locator('#sh-project-progress button')).toHaveCount(5);
   });
 
+  test('tablet navigation collapses cleanly and opens with the menu toggle', async ({ page }) => {
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.goto('/');
+    const toggle = page.locator('.menu-toggle');
+    const navigation = page.locator('.primary-nav');
+    await expect(toggle).toBeVisible();
+    await expect(navigation).toBeHidden();
+    await toggle.click();
+    await expect(navigation).toBeVisible();
+    await expect(navigation.locator('a')).toHaveCount(8);
+    const dimensions = await page.evaluate(() => ({
+      viewport: window.innerWidth,
+      document: document.documentElement.scrollWidth
+    }));
+    expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport + 1);
+  });
+
   test('capability ribbon flower separators enlarge and rotate only on hover', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
