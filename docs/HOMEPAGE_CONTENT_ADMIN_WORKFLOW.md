@@ -107,3 +107,32 @@ Until that is separately implemented, repository administrators manage the conte
 - [ ] Project relationship, release state and evidence are owner-approved.
 - [ ] Preview is checked at 320, 390, 768, 1024, 1440 and 1920px.
 - [ ] Chat support, contact inquiry form, navigation and keyboard operation remain intact.
+
+## 5A. New homepage sections and team handover
+
+The homepage's new About, What We Do, capabilities ribbon and scroll portfolio are controlled through the same owner-managed `assets/data/home-content.json` file:
+
+- `about` — enable/disable the About section; edit its eyebrow, heading, highlighted phrase, lead, body, principles, gallery note, gallery artwork path and CTA label/destination.
+- `servicesSection` — enable/disable the What We Do section; edit its eyebrow, heading, highlighted phrase and intro copy.
+- `serviceCards[]` — add, remove, reorder or disable a service card; set its eyebrow, title, description, detail label, same-site service destination and image path. Six cards are currently supplied. Use existing routes from the service directory.
+- `capabilityRibbon` — enable/disable the slim animated ribbon, set its duration in seconds (20–120), and reorder or edit `items[]`. Items may have a short `value` prefix (for example `06`) and a label. Do not insert unverified sales or delivery figures.
+- `portfolio[]` — edit the five project records, order, status, evidence notes, same-site detail route, verified `technologies[]` and `visualUrl`. The visual is labelled illustrative unless replaced with an approved real product capture.
+
+Artwork currently lives under:
+- `assets/images/about/` — the About collage artwork used by four cropped panels.
+- `assets/images/services/` — the six service-card visual assets.
+- `assets/images/portfolio/` — per-project portfolio artwork.
+
+To replace artwork, upload/commit the approved media file to the relevant repository folder and update its same-site path in `home-content.json`. Keep a text alternative/alt description where the image is meaningful; decorative card backgrounds remain hidden from assistive technology because their card titles supply the content.
+
+### Responsibility and publishing
+
+1. **SDC content editors** prepare copy, card ordering, images, project evidence and technology changes in a feature branch or proposed change.
+2. **The owner/admin** reviews brand, commercial accuracy, project status, media rights, links and all factual claims.
+3. **The SDC technical reviewer** checks the JSON schema, asset paths, responsive preview, accessibility and browser tests.
+4. **A repository administrator** approves and merges the pull request. The deploy preview is for review; it is not production publication.
+5. After merge, verify the published homepage, then record the release/rollback commit in the handover log.
+
+Repository access must be granted to the actual named SDC team accounts by the repository owner using GitHub's collaborator/team permissions. This task does not change repository permissions or grant access to unnamed accounts.
+
+**Important limitation:** This is a repository-admin content workflow, not an in-site visual CMS. There is no public admin login or dashboard for visual editing, direct media upload, drag-and-drop ordering or publishing without a GitHub review. A separate authenticated CMS/uploader still requires a production backend, secure roles, media storage, audit history and an explicit security/deployment phase. Do not describe this repository workflow as an admin dashboard.
