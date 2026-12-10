@@ -189,9 +189,22 @@ try:
     errors.append(f"homepage service card {item.get('id','unknown')}: href must point to an existing local page")
    image_url=item.get("imageUrl","")
    if image_url:
-    image_path=urlsplit(image_url).path.lstrip("/")
-    if urlsplit(image_url).scheme or urlsplit(image_url).netloc or not image_path.startswith("assets/") or not (ROOT/image_path).is_file():
-     errors.append(f"homepage service card {item.get('id','unknown')}: imageUrl must reference an existing local asset")
+    image_parts=urlsplit(image_url)
+    image_path=image_parts.path.lstrip("/")
+    local_image=not image_parts.scheme and not image_parts.netloc and image_path.startswith("assets/") and (ROOT/image_path).is_file()
+    service_fallbacks={
+     "software":"assets/images/services/software.svg",
+     "ai":"assets/images/services/ai.svg",
+     "blockchain":"assets/images/services/blockchain.svg",
+     "design":"assets/images/services/design.svg",
+     "growth":"assets/images/services/growth.svg",
+     "commerce":"assets/images/services/ecommerce.svg"
+    }
+    fallback=service_fallbacks.get(item.get("id",""))
+    has_fallback=bool(fallback and (ROOT/fallback).is_file())
+    approved_remote=(image_parts.scheme=="https" and image_parts.hostname=="images.pexels.com" and item.get("imageCredit")=="Pexels")
+    if not (local_image or (approved_remote and has_fallback)):
+     errors.append(f"homepage service card {item.get('id','unknown')}: imageUrl must be local or a credited HTTPS Pexels image with a local fallback")
  ribbon=home_data.get("capabilityRibbon")
  if not isinstance(ribbon,dict): errors.append("homepage capabilityRibbon must be an object")
  else:
@@ -218,9 +231,22 @@ try:
     errors.append(f"homepage portfolio item {item.get('id','unknown')}: local detail route does not exist ({href})")
    visual=item.get("visualUrl","")
    if visual:
-    visual_path=urlsplit(visual).path.lstrip("/")
-    if urlsplit(visual).scheme or urlsplit(visual).netloc or not visual_path.startswith("assets/") or not (ROOT/visual_path).is_file():
-     errors.append(f"homepage portfolio item {item.get('id','unknown')}: visualUrl must reference an existing local asset")
+    visual_parts=urlsplit(visual)
+    visual_path=visual_parts.path.lstrip("/")
+    local_visual=not visual_parts.scheme and not visual_parts.netloc and visual_path.startswith("assets/") and (ROOT/visual_path).is_file()
+    portfolio_fallbacks={
+     "strideto":"assets/images/portfolio/strideto.svg",
+     "regexlab":"assets/images/portfolio/regexlab.svg",
+     "jotjson":"assets/images/portfolio/jotjson.svg",
+     "siteintel-pulse":"assets/images/portfolio/siteintel.svg",
+     "free-ai-mixer":"assets/images/portfolio/freeaimixer.svg"
+    }
+    fallback=portfolio_fallbacks.get(item.get("id",""))
+    has_fallback=bool(fallback and (ROOT/fallback).is_file())
+    approved_remote=(visual_parts.scheme=="https" and visual_parts.hostname=="images.pexels.com" and item.get("visualCredit")=="Pexels")
+    clearly_illustrative=isinstance(item.get("visualType"),str) and item["visualType"].startswith("representative stock photograph")
+    if not (local_visual or (approved_remote and has_fallback and clearly_illustrative)):
+     errors.append(f"homepage portfolio item {item.get('id','unknown')}: visualUrl must be local or a credited HTTPS Pexels image with a local fallback and illustrative disclosure")
 except Exception as exc:
  errors.append(f"homepage content JSON could not be validated: {exc}")
 # Validate the managed service and project page registry.
