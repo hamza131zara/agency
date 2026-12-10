@@ -51,6 +51,29 @@
     }
   }
 
+  function setPhotoBackground(node, source, fallback) {
+    if (!node) return;
+    const fallbackUrl = safeMediaUrl(fallback || "");
+    const photoUrl = safeMediaUrl(source || "");
+    const apply = url => {
+      if (!url) return;
+      node.style.backgroundImage = "url(" + JSON.stringify(url) + ")";
+      node.style.backgroundSize = "cover";
+      node.style.backgroundPosition = "center";
+      node.style.backgroundRepeat = "no-repeat";
+    };
+
+    // Keep an immediate local visual in place while the remote photograph loads.
+    apply(fallbackUrl || photoUrl);
+    if (!photoUrl || photoUrl === fallbackUrl) return;
+
+    const probe = new Image();
+    probe.decoding = "async";
+    probe.onload = () => apply(photoUrl);
+    probe.onerror = () => {};
+    probe.src = photoUrl;
+  }
+
   function setText(node, value, fallback = "") {
     if (node) node.textContent = typeof value === "string" ? value : fallback;
   }
@@ -338,19 +361,19 @@
       card.className = "sh-service-card";
       card.href = safeInternalHref(item.href || "services.html");
 
-      const imageUrl = safeMediaUrl(item.imageUrl || "");
-      if (imageUrl) {
-        const image = document.createElement("span");
-        image.className = "sh-service-card-image";
-        image.setAttribute("aria-hidden", "true");
-        const atlasIndex = Math.max(0, Math.min(5, Number(item.imageIndex) || 0));
-        image.style.backgroundImage = "url(" + JSON.stringify(imageUrl) + ")";
-        image.style.backgroundSize = Number.isInteger(item.imageIndex) ? "200% 500%" : "cover";
-        image.style.backgroundPosition = Number.isInteger(item.imageIndex)
-          ? (atlasIndex % 2 ? "100%" : "0") + " " + (Math.floor(atlasIndex / 2) * 25) + "%"
-          : "center";
-        card.appendChild(image);
-      }
+      const serviceArtwork = {
+        software: "/assets/images/services/software.svg",
+        ai: "/assets/images/services/ai.svg",
+        blockchain: "/assets/images/services/blockchain.svg",
+        design: "/assets/images/services/design.svg",
+        growth: "/assets/images/services/growth.svg",
+        commerce: "/assets/images/services/ecommerce.svg"
+      };
+      const image = document.createElement("span");
+      image.className = "sh-service-card-image";
+      image.setAttribute("aria-hidden", "true");
+      setPhotoBackground(image, item.imageUrl || "", serviceArtwork[item.id] || serviceArtwork.software);
+      card.appendChild(image);
 
       const eyebrow = document.createElement("small");
       eyebrow.textContent = String(item.eyebrow || "SDC SERVICE").slice(0, 80);
@@ -444,13 +467,21 @@
 
     valid.forEach((item, index) => {
       const slug = String(item.id || item.name).toLowerCase().replace(/[^a-z0-9-]+/g, "-");
-      const artwork = safeMediaUrl(item.visualUrl || "") || projectArtwork[slug] || projectArtwork.strideto;
+      const fallbackArtwork = projectArtwork[slug] || projectArtwork.strideto;
+      const artwork = safeMediaUrl(item.visualUrl || "");
       const stage = document.createElement("section");
       stage.className = "sh-project-stage";
       stage.id = "project-slide-" + slug;
       stage.dataset.projectSlide = slug;
       stage.dataset.projectIndex = String(index);
-      stage.style.setProperty("--project-art", 'url("' + artwork + '")');
+      stage.style.setProperty("--project-art", 'url("' + fallbackArtwork + '")');
+      if (artwork && artwork !== fallbackArtwork) {
+        const stagePhoto = new Image();
+        stagePhoto.decoding = "async";
+        stagePhoto.onload = () => stage.style.setProperty("--project-art", 'url("' + artwork + '")');
+        stagePhoto.onerror = () => {};
+        stagePhoto.src = artwork;
+      }
       stage.setAttribute("aria-label", item.name + " project feature");
 
       const panel = document.createElement("article");
@@ -510,12 +541,7 @@
       art.className = "sh-project-visual-image";
       art.setAttribute("role", "img");
       art.setAttribute("aria-label", String(item.visualAlt || ("Representative stock imagery illustrating " + String(item.name).slice(0, 80) + "; not a product screenshot")).slice(0, 220));
-      const visualIndex = Math.max(0, Math.min(5, Number(item.visualIndex) || 0));
-      art.style.backgroundImage = "url(" + JSON.stringify(artwork) + ")";
-      art.style.backgroundSize = Number.isInteger(item.visualIndex) ? "200% 500%" : "cover";
-      art.style.backgroundPosition = Number.isInteger(item.visualIndex)
-        ? (visualIndex % 2 ? "100%" : "0") + " " + (Math.floor(visualIndex / 2) * 25) + "%"
-        : "center";
+      setPhotoBackground(art, artwork, fallbackArtwork);
       visual.appendChild(art);
 
       panel.append(copy, visual);
