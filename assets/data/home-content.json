@@ -151,11 +151,10 @@
       "evidence": "Current workflow smoke testing and fresh current-brand interface captures remain pending.",
       "href": "work/strideto.html",
       "technologies": [],
-      "visualUrl": "/assets/images/sdc-photo-atlas.webp",
-      "visualIndex": 0,
-      "visualAlt": "AI-generated illustrative workplace scene representing the project category; not a screenshot of the product or evidence of delivery.",
-      "visualCredit": "AI-generated illustrative artwork",
-      "visualType": "AI-generated photorealistic illustrative artwork; not a product screenshot or client evidence"
+      "visualUrl": "https://images.pexels.com/photos/6549856/pexels-photo-6549856.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "visualAlt": "Representative Pexels stock photograph illustrating the STRIDETO project category; not a screenshot of the product or proof of delivery.",
+      "visualCredit": "Pexels",
+      "visualType": "representative stock photograph; not a product screenshot or client evidence"
     },
     {
       "id": "regexlab",
@@ -171,11 +170,10 @@
         "Playwright",
         "GitHub Pages"
       ],
-      "visualUrl": "/assets/images/sdc-photo-atlas.webp",
-      "visualIndex": 0,
-      "visualAlt": "AI-generated illustrative workplace scene representing the project category; not a screenshot of the product or evidence of delivery.",
-      "visualCredit": "AI-generated illustrative artwork",
-      "visualType": "AI-generated photorealistic illustrative artwork; not a product screenshot or client evidence"
+      "visualUrl": "https://images.pexels.com/photos/34804005/pexels-photo-34804005.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "visualAlt": "Representative Pexels stock photograph illustrating the RegexLab project category; not a screenshot of the product or proof of delivery.",
+      "visualCredit": "Pexels",
+      "visualType": "representative stock photograph; not a product screenshot or client evidence"
     },
     {
       "id": "jotjson",
@@ -195,11 +193,10 @@
         "Vitest",
         "Playwright"
       ],
-      "visualUrl": "/assets/images/sdc-photo-atlas.webp",
-      "visualIndex": 1,
-      "visualAlt": "AI-generated illustrative workplace scene representing the project category; not a screenshot of the product or evidence of delivery.",
-      "visualCredit": "AI-generated illustrative artwork",
-      "visualType": "AI-generated photorealistic illustrative artwork; not a product screenshot or client evidence"
+      "visualUrl": "https://images.pexels.com/photos/17489163/pexels-photo-17489163.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "visualAlt": "Representative Pexels stock photograph illustrating the JotJSON project category; not a screenshot of the product or proof of delivery.",
+      "visualCredit": "Pexels",
+      "visualType": "representative stock photograph; not a product screenshot or client evidence"
     },
     {
       "id": "siteintel-pulse",
@@ -215,11 +212,10 @@
         "TypeScript",
         "SQLite"
       ],
-      "visualUrl": "/assets/images/sdc-photo-atlas.webp",
-      "visualIndex": 4,
-      "visualAlt": "AI-generated illustrative workplace scene representing the project category; not a screenshot of the product or evidence of delivery.",
-      "visualCredit": "AI-generated illustrative artwork",
-      "visualType": "AI-generated photorealistic illustrative artwork; not a product screenshot or client evidence"
+      "visualUrl": "https://images.pexels.com/photos/6120209/pexels-photo-6120209.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "visualAlt": "Representative Pexels stock photograph illustrating the SiteIntel Pulse project category; not a screenshot of the product or proof of delivery.",
+      "visualCredit": "Pexels",
+      "visualType": "representative stock photograph; not a product screenshot or client evidence"
     },
     {
       "id": "free-ai-mixer",
@@ -231,11 +227,10 @@
       "evidence": "A hosted public application and working generation endpoint are not confirmed.",
       "href": "work/free-ai-mixer.html",
       "technologies": [],
-      "visualUrl": "/assets/images/sdc-photo-atlas.webp",
-      "visualIndex": 3,
-      "visualAlt": "AI-generated illustrative workplace scene representing the project category; not a screenshot of the product or evidence of delivery.",
-      "visualCredit": "AI-generated illustrative artwork",
-      "visualType": "AI-generated photorealistic illustrative artwork; not a product screenshot or client evidence"
+      "visualUrl": "https://images.pexels.com/photos/7147708/pexels-photo-7147708.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "visualAlt": "Representative Pexels stock photograph illustrating the Free AI Mixer project category; not a screenshot of the product or proof of delivery.",
+      "visualCredit": "Pexels",
+      "visualType": "representative stock photograph; not a product screenshot or client evidence"
     }
   ],
   "about": {
@@ -293,10 +288,9 @@
       "description": "Business websites, e-commerce, SaaS, portals, APIs and Android or iOS applications.",
       "detail": "Explore software services",
       "href": "services/software-engineering.html",
-      "imageUrl": "/assets/images/sdc-photo-atlas.webp",
-      "imageAlt": "AI-generated photorealistic illustrative workplace scene representing this service; not a client or delivery photograph.",
-      "imageIndex": 0,
-      "imageCredit": "AI-generated illustrative artwork"
+      "imageUrl": "https://images.pexels.com/photos/7988742/pexels-photo-7988742.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "imageAlt": "Representative Pexels stock photograph illustrating Software, Websites & Mobile Apps; not a client endorsement or delivery photograph.",
+      "imageCredit": "Pexels"
     },
     {
       "id": "ai",
@@ -306,10 +300,9 @@
       "description": "AI integrations, chatbots, agents, RAG, model evaluation and practical business workflows.",
       "detail": "Explore AI services",
       "href": "services/ai-automation.html",
-      "imageUrl": "/assets/images/sdc-photo-atlas.webp",
-      "imageAlt": "AI-generated photorealistic illustrative workplace scene representing this service; not a client or delivery photograph.",
-      "imageIndex": 1,
-      "imageCredit": "AI-generated illustrative artwork"
+      "imageUrl": "https://images.pexels.com/photos/17489163/pexels-photo-17489163.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "imageAlt": "Representative Pexels stock photograph illustrating AI, LLMs & Automation; not a client endorsement or delivery photograph.",
+      "imageCredit": "Pexels"
     },
     {
       "id": "blockchain",
@@ -319,10 +312,9 @@
       "description": "Smart contracts, DApps, wallet connections, token utilities and on-chain product integrations.",
       "detail": "Explore Web3 services",
       "href": "services/blockchain-web3.html",
-      "imageUrl": "/assets/images/sdc-photo-atlas.webp",
-      "imageAlt": "AI-generated photorealistic illustrative workplace scene representing this service; not a client or delivery photograph.",
-      "imageIndex": 2,
-      "imageCredit": "AI-generated illustrative artwork"
+      "imageUrl": "https://images.pexels.com/photos/5408005/pexels-photo-5408005.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "imageAlt": "Representative Pexels stock photograph illustrating Blockchain & Web3; not a client endorsement or delivery photograph.",
+      "imageCredit": "Pexels"
     },
     {
       "id": "design",
@@ -332,10 +324,9 @@
       "description": "Brand identity, UI/UX, creative assets, copywriting and content operations.",
       "detail": "Explore creative services",
       "href": "services/creative-design.html",
-      "imageUrl": "/assets/images/sdc-photo-atlas.webp",
-      "imageAlt": "AI-generated photorealistic illustrative workplace scene representing this service; not a client or delivery photograph.",
-      "imageIndex": 3,
-      "imageCredit": "AI-generated illustrative artwork"
+      "imageUrl": "https://images.pexels.com/photos/7147708/pexels-photo-7147708.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "imageAlt": "Representative Pexels stock photograph illustrating Graphic Design & Content; not a client endorsement or delivery photograph.",
+      "imageCredit": "Pexels"
     },
     {
       "id": "growth",
@@ -345,10 +336,9 @@
       "description": "SEO, AEO, GEO, search content, Google Ads, Meta Ads and performance reporting.",
       "detail": "Explore growth services",
       "href": "services/digital-growth.html",
-      "imageUrl": "/assets/images/sdc-photo-atlas.webp",
-      "imageAlt": "AI-generated photorealistic illustrative workplace scene representing this service; not a client or delivery photograph.",
-      "imageIndex": 4,
-      "imageCredit": "AI-generated illustrative artwork"
+      "imageUrl": "https://images.pexels.com/photos/6120209/pexels-photo-6120209.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "imageAlt": "Representative Pexels stock photograph illustrating Digital Marketing & Growth; not a client endorsement or delivery photograph.",
+      "imageCredit": "Pexels"
     },
     {
       "id": "commerce",
@@ -358,10 +348,9 @@
       "description": "Amazon, eBay, Walmart, Shopify and Temu store support, listings and virtual assistance.",
       "detail": "Explore commerce services",
       "href": "services/ecommerce-operations.html",
-      "imageUrl": "/assets/images/sdc-photo-atlas.webp",
-      "imageAlt": "AI-generated photorealistic illustrative workplace scene representing this service; not a client or delivery photograph.",
-      "imageIndex": 5,
-      "imageCredit": "AI-generated illustrative artwork"
+      "imageUrl": "https://images.pexels.com/photos/34221998/pexels-photo-34221998.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "imageAlt": "Representative Pexels stock photograph illustrating E-commerce & Marketplace Operations; not a client endorsement or delivery photograph.",
+      "imageCredit": "Pexels"
     }
   ],
   "capabilityRibbon": {
