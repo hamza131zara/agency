@@ -306,7 +306,7 @@ test.describe('SDC full-screen campaign and page experience', () => {
           return { tag: el.tagName, className: typeof el.className === "string" ? el.className.slice(0,100) : "", id: el.id, left: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width), position: style.position, display: style.display, overflow: style.overflow };
         }).filter(x => x.display !== "none" && (x.right > window.innerWidth + 1 || x.left < -1)).slice(0,12)
       }));
-      expect(dimensions.scroll, 'horizontal overflow at ' + width + 'px').toBeLessThanOrEqual(dimensions.viewport + 1);
+      expect(dimensions.scroll, 'horizontal overflow at ' + width + 'px: ' + JSON.stringify(dimensions)).toBeLessThanOrEqual(dimensions.viewport + 1);
       expect(dimensions.hero).toBeGreaterThanOrEqual(height - 2);
     }
   });
