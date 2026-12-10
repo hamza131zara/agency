@@ -2315,3 +2315,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:1120px){.primary-nav{gap:12px;font-size:12px}.primary-nav>a:not(.nav-cta),.primary-nav .nav-services-overview-link{font-size:12px}}
 @media(max-width:760px){.primary-nav.is-open>a:not(.nav-cta),.primary-nav.is-open .nav-services-overview-link{font-size:14px;padding:13px 0}.primary-nav.is-open>a:not(.nav-cta)::after,.primary-nav.is-open .nav-services-overview-link::after{bottom:5px}}
 @media(prefers-reduced-motion:reduce){.primary-nav>a:not(.nav-cta)::after,.primary-nav .nav-services-overview-link::after{transition:none}}
+
+
+/* Explicit home inquiry-button hover state, retained with the new section system. */
+.sdc-home .contact-form .form-submit:hover:not(:disabled){background:#b3261e!important;border-color:#b3261e!important;color:#fff!important;box-shadow:0 9px 22px #ea43352b!important}
