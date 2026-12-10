@@ -32,9 +32,11 @@
         "mobile-app-development",
         "ui-ux-design"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "Website Development campaign image"
+      "heroAlt": "AI-generated illustrative image representing Website Development. Not a client photograph or delivered product screenshot.",
+      "heroImageIndex": 0,
+      "heroImageNote": "Illustrative AI-generated visual"
     },
     {
       "slug": "mobile-app-development",
@@ -66,9 +68,11 @@
         "ui-ux-design",
         "ai-integration"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "Android & iOS Mobile App Development campaign image"
+      "heroAlt": "AI-generated illustrative image representing Android & iOS Mobile App Development. Not a client photograph or delivered product screenshot.",
+      "heroImageIndex": 0,
+      "heroImageNote": "Illustrative AI-generated visual"
     },
     {
       "slug": "ai-integration",
@@ -100,9 +104,11 @@
         "llm-mcp-development",
         "data-annotation"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "AI Integration Services campaign image"
+      "heroAlt": "AI-generated illustrative image representing AI Integration Services. Not a client photograph or delivered product screenshot.",
+      "heroImageIndex": 1,
+      "heroImageNote": "Illustrative AI-generated visual"
     },
     {
       "slug": "ai-agent-development",
@@ -134,9 +140,11 @@
         "llm-mcp-development",
         "data-annotation"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "AI Agent Development campaign image"
+      "heroAlt": "AI-generated illustrative image representing AI Agent Development. Not a client photograph or delivered product screenshot.",
+      "heroImageIndex": 1,
+      "heroImageNote": "Illustrative AI-generated visual"
     },
     {
       "slug": "llm-mcp-development",
@@ -168,9 +176,11 @@
         "ai-agent-development",
         "website-development"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "LLM & MCP Server Development campaign image"
+      "heroAlt": "AI-generated illustrative image representing LLM & MCP Server Development. Not a client photograph or delivered product screenshot.",
+      "heroImageIndex": 1,
+      "heroImageNote": "Illustrative AI-generated visual"
     },
     {
       "slug": "ui-ux-design",
@@ -202,9 +212,11 @@
         "mobile-app-development",
         "graphic-design"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "UI / UX Design campaign image"
+      "heroAlt": "AI-generated illustrative image representing UI / UX Design. Not a client photograph or delivered product screenshot.",
+      "heroImageIndex": 3,
+      "heroImageNote": "Illustrative AI-generated visual"
     },
     {
       "slug": "wordpress-development",
@@ -236,9 +248,11 @@
         "shopify-development",
         "woocommerce-development"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "WordPress Development campaign image"
+      "heroAlt": "AI-generated illustrative image representing WordPress Development. Not a client photograph or delivered product screenshot.",
+      "heroImageIndex": 0,
+      "heroImageNote": "Illustrative AI-generated visual"
     },
     {
       "slug": "shopify-development",
@@ -270,9 +284,11 @@
         "marketplace-virtual-assistant",
         "ads-management"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "Shopify Development campaign image"
+      "heroAlt": "AI-generated illustrative image representing Shopify Development. Not a client photograph or delivered product screenshot.",
+      "heroImageIndex": 5,
+      "heroImageNote": "Illustrative AI-generated visual"
     },
     {
       "slug": "woocommerce-development",
@@ -304,9 +320,11 @@
         "shopify-development",
         "marketplace-virtual-assistant"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "WooCommerce Development campaign image"
+      "heroAlt": "AI-generated illustrative image representing WooCommerce Development. Not a client photograph or delivered product screenshot.",
+      "heroImageIndex": 5,
+      "heroImageNote": "Illustrative AI-generated visual"
     },
     {
       "slug": "graphic-design",
@@ -338,9 +356,11 @@
         "content-services",
         "digital-marketing"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "Graphic Design campaign image"
+      "heroAlt": "AI-generated illustrative image representing Graphic Design. Not a client photograph or delivered product screenshot.",
+      "heroImageIndex": 3,
+      "heroImageNote": "Illustrative AI-generated visual"
     },
     {
       "slug": "data-annotation",
@@ -372,9 +392,11 @@
         "ai-agent-development",
         "content-services"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "Data Annotation & Evaluation campaign image"
+      "heroAlt": "AI-generated illustrative image representing Data Annotation & Evaluation. Not a client photograph or delivered product screenshot.",
+      "heroImageIndex": 1,
+      "heroImageNote": "Illustrative AI-generated visual"
     },
     {
       "slug": "content-services",
@@ -406,9 +428,11 @@
         "digital-marketing",
         "wordpress-development"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "Content Creation & Management campaign image"
+      "heroAlt": "AI-generated illustrative image representing Content Creation & Management. Not a client photograph or delivered product screenshot.",
+      "heroImageIndex": 3,
+      "heroImageNote": "Illustrative AI-generated visual"
     },
     {
       "slug": "digital-marketing",
@@ -440,9 +464,11 @@
         "content-services",
         "marketplace-virtual-assistant"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "Digital Marketing, SEO, AEO & GEO campaign image"
+      "heroAlt": "AI-generated illustrative image representing Digital Marketing, SEO, AEO & GEO. Not a client photograph or delivered product screenshot.",
+      "heroImageIndex": 4,
+      "heroImageNote": "Illustrative AI-generated visual"
     },
     {
       "slug": "ads-management",
@@ -474,9 +500,11 @@
         "content-services",
         "shopify-development"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "Google & Meta Ads Management campaign image"
+      "heroAlt": "AI-generated illustrative image representing Google & Meta Ads Management. Not a client photograph or delivered product screenshot.",
+      "heroImageIndex": 4,
+      "heroImageNote": "Illustrative AI-generated visual"
     },
     {
       "slug": "marketplace-virtual-assistant",
@@ -508,9 +536,11 @@
         "ecommerce-operations",
         "personal-brand-operations"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "Marketplace Virtual Assistant Services campaign image"
+      "heroAlt": "AI-generated illustrative image representing Marketplace Virtual Assistant Services. Not a client photograph or delivered product screenshot.",
+      "heroImageIndex": 5,
+      "heroImageNote": "Illustrative AI-generated visual"
     },
     {
       "slug": "personal-brand-operations",
@@ -542,9 +572,11 @@
         "content-services",
         "ads-management"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "Personal Brand & Platform Sales Management campaign image"
+      "heroAlt": "AI-generated illustrative image representing Personal Brand & Platform Sales Management. Not a client photograph or delivered product screenshot.",
+      "heroImageIndex": 5,
+      "heroImageNote": "Illustrative AI-generated visual"
     },
     {
       "slug": "software-engineering",
@@ -571,11 +603,13 @@
         "mobile-app-development",
         "ui-ux-design"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "Software development service visual",
+      "heroAlt": "AI-generated illustrative image representing Software & Website Development. Not a client photograph or delivered product screenshot.",
       "visibleInDirectory": false,
-      "primaryHref": "../contact.html?service=Software%20%26%20website%20development"
+      "primaryHref": "../contact.html?service=Software%20%26%20website%20development",
+      "heroImageIndex": 0,
+      "heroImageNote": "Illustrative AI-generated visual"
     },
     {
       "slug": "ai-automation",
@@ -602,11 +636,13 @@
         "ai-agent-development",
         "llm-mcp-development"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "AI and automation service visual",
+      "heroAlt": "AI-generated illustrative image representing AI, LLM & Intelligent Automation. Not a client photograph or delivered product screenshot.",
       "visibleInDirectory": false,
-      "primaryHref": "../contact.html?service=AI%2C%20LLM%20%26%20intelligent%20automation"
+      "primaryHref": "../contact.html?service=AI%2C%20LLM%20%26%20intelligent%20automation",
+      "heroImageIndex": 1,
+      "heroImageNote": "Illustrative AI-generated visual"
     },
     {
       "slug": "blockchain-web3",
@@ -632,11 +668,13 @@
         "website-development",
         "ai-integration"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "Blockchain and Web3 service visual",
+      "heroAlt": "AI-generated illustrative image representing Blockchain & Web3. Not a client photograph or delivered product screenshot.",
       "visibleInDirectory": false,
-      "primaryHref": "../contact.html?service=Blockchain%20%26%20Web3"
+      "primaryHref": "../contact.html?service=Blockchain%20%26%20Web3",
+      "heroImageIndex": 2,
+      "heroImageNote": "Illustrative AI-generated visual"
     },
     {
       "slug": "creative-design",
@@ -663,11 +701,13 @@
         "graphic-design",
         "content-services"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "Creative design service visual",
+      "heroAlt": "AI-generated illustrative image representing Graphic Design & Creative Services. Not a client photograph or delivered product screenshot.",
       "visibleInDirectory": false,
-      "primaryHref": "../contact.html?service=Graphic%20design%20%26%20creative%20services"
+      "primaryHref": "../contact.html?service=Graphic%20design%20%26%20creative%20services",
+      "heroImageIndex": 3,
+      "heroImageNote": "Illustrative AI-generated visual"
     },
     {
       "slug": "digital-growth",
@@ -694,11 +734,13 @@
         "content-services",
         "marketplace-virtual-assistant"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "Digital marketing service visual",
+      "heroAlt": "AI-generated illustrative image representing Digital Marketing & Growth. Not a client photograph or delivered product screenshot.",
       "visibleInDirectory": false,
-      "primaryHref": "../contact.html?service=Digital%20marketing%20%26%20growth"
+      "primaryHref": "../contact.html?service=Digital%20marketing%20%26%20growth",
+      "heroImageIndex": 4,
+      "heroImageNote": "Illustrative AI-generated visual"
     },
     {
       "slug": "ecommerce-operations",
@@ -725,11 +767,13 @@
         "marketplace-virtual-assistant",
         "personal-brand-operations"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "E-commerce operations service visual",
+      "heroAlt": "AI-generated illustrative image representing E-commerce & Marketplace Operations. Not a client photograph or delivered product screenshot.",
       "visibleInDirectory": false,
-      "primaryHref": "../contact.html?service=E-commerce%20%26%20marketplace%20operations"
+      "primaryHref": "../contact.html?service=E-commerce%20%26%20marketplace%20operations",
+      "heroImageIndex": 5,
+      "heroImageNote": "Illustrative AI-generated visual"
     }
   ],
   "projects": [
@@ -744,9 +788,11 @@
       "statusNote": "Current public workflows and a fresh set of approved responsive interface captures require re-verification before this page is promoted as a quantified client case study.",
       "technologies": [],
       "responsivePreviews": {},
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "STRIDETO project visual"
+      "heroAlt": "AI-generated illustrative project imagery for STRIDETO. Not a captured product interface or client result.",
+      "heroImageIndex": 0,
+      "heroImageNote": "Illustrative project visual"
     },
     {
       "slug": "regexlab",
@@ -763,9 +809,11 @@
         "GitHub Pages"
       ],
       "responsivePreviews": {},
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "RegexLab project visual"
+      "heroAlt": "AI-generated illustrative project imagery for RegexLab. Not a captured product interface or client result.",
+      "heroImageIndex": 0,
+      "heroImageNote": "Illustrative project visual"
     },
     {
       "slug": "jotjson",
@@ -786,9 +834,11 @@
         "Playwright"
       ],
       "responsivePreviews": {},
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "JotJSON project visual"
+      "heroAlt": "AI-generated illustrative project imagery for JotJSON. Not a captured product interface or client result.",
+      "heroImageIndex": 1,
+      "heroImageNote": "Illustrative project visual"
     },
     {
       "slug": "siteintel-pulse",
@@ -805,9 +855,11 @@
         "SQLite"
       ],
       "responsivePreviews": {},
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "SiteIntel Pulse project visual"
+      "heroAlt": "AI-generated illustrative project imagery for SiteIntel Pulse. Not a captured product interface or client result.",
+      "heroImageIndex": 4,
+      "heroImageNote": "Illustrative project visual"
     },
     {
       "slug": "free-ai-mixer",
@@ -820,9 +872,11 @@
       "statusNote": "Reported stack areas include React and TypeScript with provider orchestration and client-side state management. A hosted generation endpoint and outcome metrics are not confirmed.",
       "technologies": [],
       "responsivePreviews": {},
-      "heroImageUrl": "",
+      "heroImageUrl": "/assets/images/sdc-photo-atlas.webp",
       "heroVideoUrl": "",
-      "heroAlt": "Free AI Mixer project visual"
+      "heroAlt": "AI-generated illustrative project imagery for Free AI Mixer. Not a captured product interface or client result.",
+      "heroImageIndex": 3,
+      "heroImageNote": "Illustrative project visual"
     }
   ],
   "serviceIndex": {
