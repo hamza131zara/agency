@@ -152,6 +152,9 @@ try:
  else:
   for field in ("eyebrow","heading","highlight","lead","body","ctaLabel","ctaHref"):
    if not isinstance(about.get(field),str) or not about[field].strip(): errors.append(f"homepage about: {field} is required")
+  about_cta=urlsplit(about.get("ctaHref",""))
+  if about_cta.scheme or about_cta.netloc or not about_cta.path or not (ROOT/about_cta.path).is_file():
+   errors.append("homepage about ctaHref must reference an existing local page")
   gallery=about.get("galleryImageUrl","")
   if gallery:
    gallery_path=urlsplit(gallery).path.lstrip("/")
