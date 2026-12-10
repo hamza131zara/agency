@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-09",
+  "lastUpdated": "2026-12-10",
   "campaignSettings": {
     "autoplayMs": 8500,
     "showPagination": true,
@@ -23,9 +23,10 @@
         "href": "contact.html"
       },
       "media": {
-        "imageUrl": "",
+        "imageUrl": "/assets/images/sdc-photo-atlas.webp",
         "videoUrl": "",
-        "alt": "Software and mobile product campaign media"
+        "alt": "Photorealistic software development workspace",
+        "imageIndex": 0
       }
     },
     {
@@ -44,9 +45,10 @@
         "href": "contact.html?service=AI%2C%20LLM%20%26%20intelligent%20automation"
       },
       "media": {
-        "imageUrl": "",
+        "imageUrl": "/assets/images/sdc-photo-atlas.webp",
         "videoUrl": "",
-        "alt": "AI and intelligent automation campaign media"
+        "alt": "Photorealistic AI and data engineering workspace",
+        "imageIndex": 1
       }
     },
     {
@@ -65,9 +67,10 @@
         "href": "contact.html?service=Graphic%20design%20%26%20creative%20services"
       },
       "media": {
-        "imageUrl": "",
+        "imageUrl": "/assets/images/sdc-photo-atlas.webp",
         "videoUrl": "",
-        "alt": "Graphic design and content campaign media"
+        "alt": "Photorealistic creative design studio desk",
+        "imageIndex": 3
       }
     },
     {
@@ -86,9 +89,10 @@
         "href": "contact.html?service=Digital%20marketing%20%26%20growth"
       },
       "media": {
-        "imageUrl": "",
+        "imageUrl": "/assets/images/sdc-photo-atlas.webp",
         "videoUrl": "",
-        "alt": "Digital marketing and search campaign media"
+        "alt": "Photorealistic marketing analytics workspace",
+        "imageIndex": 4
       }
     },
     {
@@ -107,9 +111,10 @@
         "href": "contact.html?service=E-commerce%20%26%20marketplace%20operations"
       },
       "media": {
-        "imageUrl": "",
+        "imageUrl": "/assets/images/sdc-photo-atlas.webp",
         "videoUrl": "",
-        "alt": "E-commerce and marketplace operations campaign media"
+        "alt": "Photorealistic ecommerce fulfilment workspace",
+        "imageIndex": 5
       }
     },
     {
@@ -128,9 +133,10 @@
         "href": "contact.html?service=Blockchain%20%26%20Web3"
       },
       "media": {
-        "imageUrl": "",
+        "imageUrl": "/assets/images/sdc-photo-atlas.webp",
         "videoUrl": "",
-        "alt": "Blockchain and Web3 campaign media"
+        "alt": "Photorealistic technology infrastructure workspace",
+        "imageIndex": 2
       }
     }
   ],
@@ -145,7 +151,8 @@
       "evidence": "Current workflow smoke testing and fresh current-brand interface captures remain pending.",
       "href": "work/strideto.html",
       "technologies": [],
-      "visualUrl": "/assets/images/portfolio/strideto.svg"
+      "visualUrl": "/assets/images/sdc-photo-atlas.webp",
+      "visualIndex": 0
     },
     {
       "id": "regexlab",
@@ -161,7 +168,8 @@
         "Playwright",
         "GitHub Pages"
       ],
-      "visualUrl": "/assets/images/portfolio/regexlab.svg"
+      "visualUrl": "/assets/images/sdc-photo-atlas.webp",
+      "visualIndex": 0
     },
     {
       "id": "jotjson",
@@ -181,7 +189,8 @@
         "Vitest",
         "Playwright"
       ],
-      "visualUrl": "/assets/images/portfolio/jotjson.svg"
+      "visualUrl": "/assets/images/sdc-photo-atlas.webp",
+      "visualIndex": 1
     },
     {
       "id": "siteintel-pulse",
@@ -197,7 +206,8 @@
         "TypeScript",
         "SQLite"
       ],
-      "visualUrl": "/assets/images/portfolio/siteintel.svg"
+      "visualUrl": "/assets/images/sdc-photo-atlas.webp",
+      "visualIndex": 4
     },
     {
       "id": "free-ai-mixer",
@@ -209,7 +219,8 @@
       "evidence": "A hosted public application and working generation endpoint are not confirmed.",
       "href": "work/free-ai-mixer.html",
       "technologies": [],
-      "visualUrl": "/assets/images/portfolio/freeaimixer.svg"
+      "visualUrl": "/assets/images/sdc-photo-atlas.webp",
+      "visualIndex": 3
     }
   ],
   "about": {
@@ -219,7 +230,7 @@
     "highlight": "forward.",
     "lead": "Software Damage Control (SDC) brings engineering, AI, design, digital growth and commerce capabilities together to solve practical business problems.",
     "body": "From a first website or mobile app to connected workflows and ongoing platform improvements, we shape each engagement around its goals, users, constraints and operating context.",
-    "galleryNote": "Illustrative collaboration artwork",
+    "galleryNote": "AI-generated illustrative studio imagery — the people shown are not presented as SDC employees.",
     "ctaLabel": "How we work",
     "ctaHref": "approach.html",
     "principles": [
@@ -239,7 +250,8 @@
         "description": "Keep scope, decisions, progress and evidence visible."
       }
     ],
-    "galleryImageUrl": "/assets/images/about/studio-collage.svg"
+    "galleryImageUrl": "/assets/images/sdc-photo-atlas.webp",
+    "galleryImageStartIndex": 6
   },
   "serviceCards": [
     {
@@ -250,8 +262,9 @@
       "description": "Business websites, e-commerce, SaaS, portals, APIs and Android or iOS applications.",
       "detail": "Explore software services",
       "href": "services/software-engineering.html",
-      "imageUrl": "/assets/images/services/software.svg",
-      "imageAlt": "Illustrative software engineering artwork"
+      "imageUrl": "/assets/images/sdc-photo-atlas.webp",
+      "imageAlt": "AI-generated illustrative image for Software, Websites & Mobile Apps",
+      "imageIndex": 0
     },
     {
       "id": "ai",
@@ -261,8 +274,9 @@
       "description": "AI integrations, chatbots, agents, RAG, model evaluation and practical business workflows.",
       "detail": "Explore AI services",
       "href": "services/ai-automation.html",
-      "imageUrl": "/assets/images/services/ai.svg",
-      "imageAlt": "Illustrative artificial intelligence artwork"
+      "imageUrl": "/assets/images/sdc-photo-atlas.webp",
+      "imageAlt": "AI-generated illustrative image for AI, LLMs & Automation",
+      "imageIndex": 1
     },
     {
       "id": "blockchain",
@@ -272,8 +286,9 @@
       "description": "Smart contracts, DApps, wallet connections, token utilities and on-chain product integrations.",
       "detail": "Explore Web3 services",
       "href": "services/blockchain-web3.html",
-      "imageUrl": "/assets/images/services/blockchain.svg",
-      "imageAlt": "Illustrative blockchain network artwork"
+      "imageUrl": "/assets/images/sdc-photo-atlas.webp",
+      "imageAlt": "AI-generated illustrative image for Blockchain & Web3",
+      "imageIndex": 2
     },
     {
       "id": "design",
@@ -283,8 +298,9 @@
       "description": "Brand identity, UI/UX, creative assets, copywriting and content operations.",
       "detail": "Explore creative services",
       "href": "services/creative-design.html",
-      "imageUrl": "/assets/images/services/design.svg",
-      "imageAlt": "Illustrative graphic and UI design artwork"
+      "imageUrl": "/assets/images/sdc-photo-atlas.webp",
+      "imageAlt": "AI-generated illustrative image for Graphic Design & Content",
+      "imageIndex": 3
     },
     {
       "id": "growth",
@@ -294,8 +310,9 @@
       "description": "SEO, AEO, GEO, search content, Google Ads, Meta Ads and performance reporting.",
       "detail": "Explore growth services",
       "href": "services/digital-growth.html",
-      "imageUrl": "/assets/images/services/growth.svg",
-      "imageAlt": "Illustrative growth analytics artwork"
+      "imageUrl": "/assets/images/sdc-photo-atlas.webp",
+      "imageAlt": "AI-generated illustrative image for Digital Marketing & Growth",
+      "imageIndex": 4
     },
     {
       "id": "commerce",
@@ -305,8 +322,9 @@
       "description": "Amazon, eBay, Walmart, Shopify and Temu store support, listings and virtual assistance.",
       "detail": "Explore commerce services",
       "href": "services/ecommerce-operations.html",
-      "imageUrl": "/assets/images/services/ecommerce.svg",
-      "imageAlt": "Illustrative e-commerce operations artwork"
+      "imageUrl": "/assets/images/sdc-photo-atlas.webp",
+      "imageAlt": "AI-generated illustrative image for E-commerce & Marketplace Operations",
+      "imageIndex": 5
     }
   ],
   "capabilityRibbon": {
