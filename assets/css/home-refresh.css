@@ -374,7 +374,7 @@
 .sh-service-card:hover .sh-service-detail,.sh-service-card:focus-visible .sh-service-detail{opacity:1;transform:translateY(0)}
 .sh-capability-ribbon{height:140px;min-height:140px;display:flex;align-items:center;overflow:hidden;background:#f4f0ea;color:#171b22;border-bottom:1px solid #d8d2ca}
 .sh-capability-ribbon-window{width:100%;overflow:hidden;border-top:1px solid #bcb6ad;border-bottom:1px solid #bcb6ad}
-.sh-capability-ribbon-track{display:flex;width:max-content;will-change:transform;animation:sh-ribbon-move 44s linear infinite}
+.sh-capability-ribbon-track{display:flex;width:max-content;will-change:transform;animation:sh-ribbon-move var(--sh-ribbon-duration,44s) linear infinite}
 .sh-capability-ribbon-group{display:flex;align-items:center;gap:clamp(26px,4vw,66px);padding:19px clamp(26px,4vw,66px);white-space:nowrap}
 .sh-capability-ribbon-group span{color:#343a42;font:700 12px/1.4 "DM Mono",monospace;letter-spacing:.065em;text-transform:uppercase}
 .sh-capability-ribbon-group strong{color:#b3261e;font-size:15px}
