@@ -339,5 +339,12 @@
         "label": "New project consultations"
       }
     ]
+  },
+  "servicesSection": {
+    "enabled": true,
+    "eyebrow": "01 / WHAT WE DO",
+    "heading": "Connected skills.",
+    "highlight": "Clear delivery.",
+    "intro": "Six connected service areas — built to work independently or combine around your goals, users and operating needs."
   }
 }
