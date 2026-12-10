@@ -232,6 +232,12 @@
     setText(aboutSection.querySelector("[data-home-about-lead]"), config.lead);
     setText(aboutSection.querySelector("[data-home-about-body]"), config.body);
     setText(aboutSection.querySelector("[data-home-about-gallery-note]"), config.galleryNote);
+    const galleryUrl = safeMediaUrl(config.galleryImageUrl || "");
+    if (galleryUrl) {
+      aboutSection.querySelectorAll(".sh-about-photo").forEach(tile => {
+        tile.style.backgroundImage = "url(" + JSON.stringify(galleryUrl) + ")";
+      });
+    }
 
     const principles = aboutSection.querySelector("[data-home-about-principles]");
     if (principles && Array.isArray(config.principles)) {
@@ -264,6 +270,36 @@
         cta.hidden = true;
       }
     }
+  }
+
+  function renderServicesSection(config) {
+    const section = document.querySelector(".sh-home-services");
+    if (!section || !config || typeof config !== "object") return;
+    if (config.enabled === false) {
+      section.hidden = true;
+      return;
+    }
+    section.hidden = false;
+
+    const eyebrow = section.querySelector("[data-home-services-eyebrow]");
+    if (eyebrow && typeof config.eyebrow === "string") {
+      const parts = config.eyebrow.split("/");
+      const number = document.createElement("span");
+      number.textContent = (parts.shift() || "01").trim();
+      eyebrow.replaceChildren(number, document.createTextNode(" " + parts.join("/").trim()));
+    }
+
+    const title = section.querySelector("[data-home-services-heading]");
+    const highlight = section.querySelector("[data-home-services-highlight]");
+    if (title && typeof config.heading === "string") {
+      if (highlight) {
+        highlight.textContent = typeof config.highlight === "string" ? config.highlight : "";
+        title.replaceChildren(document.createTextNode(config.heading.trim() + " "), document.createElement("br"), highlight);
+      } else {
+        setText(title, config.heading);
+      }
+    }
+    setText(section.querySelector("[data-home-services-intro]"), config.intro);
   }
 
   function renderServiceCards(items) {
@@ -357,6 +393,7 @@
 
   function renderHomepageSections(config) {
     renderAboutSection(config?.about);
+    renderServicesSection(config?.servicesSection);
     renderServiceCards(config?.serviceCards);
     renderCapabilityRibbon(config?.capabilityRibbon);
   }
