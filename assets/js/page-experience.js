@@ -54,16 +54,6 @@
       image.alt = content.heroAlt || "";
       image.loading = "eager";
       image.decoding = "async";
-      if (imageUrl.startsWith("/assets/images/sdc-photo-atlas")) {
-        const atlasIndex = Math.max(0, Math.min(9, Number(content.heroImageIndex) || 0));
-        image.style.width = "200%";
-        image.style.height = "500%";
-        image.style.maxWidth = "none";
-        image.style.right = "auto";
-        image.style.bottom = "auto";
-        image.style.objectFit = "fill";
-        image.style.transform = "translate(" + (atlasIndex % 2 ? "-50%" : "0") + ",-" + (Math.floor(atlasIndex / 2) * 20) + "%)";
-      }
       image.addEventListener("load", () => image.classList.add("is-ready"), { once: true });
       host.appendChild(image);
       if (content.heroImageNote) {
