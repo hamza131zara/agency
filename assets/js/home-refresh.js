@@ -15,6 +15,10 @@
   const status = document.querySelector("#sdc-campaign-status");
   const portfolioGrid = document.querySelector("#sh-portfolio-grid");
   const portfolioProgress = document.querySelector("#sh-project-progress");
+  const aboutSection = document.querySelector(".sh-about-section");
+  const serviceGrid = document.querySelector("[data-home-services-grid]");
+  const capabilityRibbon = document.querySelector(".sh-capability-ribbon");
+  const capabilityTrack = document.querySelector("[data-capability-track]");
   const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
   let campaigns = [];
   let dots = [];
@@ -199,6 +203,164 @@
     if (config?.campaignSettings?.showPagination === false && pagination) pagination.hidden = true;
   }
 
+  function renderAboutSection(config) {
+    if (!aboutSection || !config || typeof config !== "object") return;
+    if (config.enabled === false) {
+      aboutSection.hidden = true;
+      return;
+    }
+    aboutSection.hidden = false;
+
+    const eyebrow = aboutSection.querySelector("[data-home-about-eyebrow]");
+    if (eyebrow && typeof config.eyebrow === "string") {
+      const parts = config.eyebrow.split("/");
+      const number = document.createElement("span");
+      number.textContent = (parts.shift() || "00").trim();
+      eyebrow.replaceChildren(number, document.createTextNode(" " + parts.join("/").trim()));
+    }
+
+    const title = aboutSection.querySelector("[data-home-about-heading]");
+    const highlight = aboutSection.querySelector("[data-home-about-highlight]");
+    if (title && typeof config.heading === "string") {
+      if (highlight) {
+        highlight.textContent = typeof config.highlight === "string" ? config.highlight : "";
+        title.replaceChildren(document.createTextNode(config.heading.trim() + " "), highlight);
+      } else {
+        setText(title, config.heading);
+      }
+    }
+    setText(aboutSection.querySelector("[data-home-about-lead]"), config.lead);
+    setText(aboutSection.querySelector("[data-home-about-body]"), config.body);
+    setText(aboutSection.querySelector("[data-home-about-gallery-note]"), config.galleryNote);
+
+    const principles = aboutSection.querySelector("[data-home-about-principles]");
+    if (principles && Array.isArray(config.principles)) {
+      const fragment = document.createDocumentFragment();
+      config.principles.slice(0, 5).forEach((item, index) => {
+        if (!item || typeof item.title !== "string" || typeof item.description !== "string") return;
+        const row = document.createElement("div");
+        const number = document.createElement("span");
+        number.textContent = String(item.number || String(index + 1).padStart(2, "0")).slice(0, 4);
+        const copy = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = item.title.slice(0, 100);
+        const description = document.createElement("small");
+        description.textContent = item.description.slice(0, 220);
+        copy.append(title, description);
+        row.append(number, copy);
+        fragment.appendChild(row);
+      });
+      principles.replaceChildren(fragment);
+    }
+
+    const cta = aboutSection.querySelector("[data-home-about-cta]");
+    if (cta) {
+      const label = typeof config.ctaLabel === "string" ? config.ctaLabel.trim().slice(0, 64) : "";
+      if (label) {
+        cta.hidden = false;
+        cta.textContent = label;
+        cta.href = safeInternalHref(config.ctaHref || "approach.html");
+      } else {
+        cta.hidden = true;
+      }
+    }
+  }
+
+  function renderServiceCards(items) {
+    if (!serviceGrid || !Array.isArray(items)) return;
+    const fragment = document.createDocumentFragment();
+
+    items.slice(0, 12).forEach(item => {
+      if (!item || item.enabled === false || typeof item.title !== "string" ||
+          typeof item.description !== "string" || !item.title.trim()) return;
+
+      const card = document.createElement("a");
+      card.className = "sh-service-card";
+      card.href = safeInternalHref(item.href || "services.html");
+      card.setAttribute("aria-label", item.title.slice(0, 120));
+
+      const imageUrl = safeMediaUrl(item.imageUrl || "");
+      if (imageUrl) {
+        const image = document.createElement("img");
+        image.className = "sh-service-card-image";
+        image.src = imageUrl;
+        image.alt = "";
+        image.setAttribute("aria-hidden", "true");
+        image.loading = "lazy";
+        image.decoding = "async";
+        card.appendChild(image);
+      }
+
+      const eyebrow = document.createElement("small");
+      eyebrow.textContent = String(item.eyebrow || "SDC SERVICE").slice(0, 80);
+
+      const copy = document.createElement("div");
+      copy.className = "sh-service-card-copy";
+      const title = document.createElement("h3");
+      title.textContent = item.title.slice(0, 120);
+      const description = document.createElement("p");
+      description.textContent = item.description.slice(0, 300);
+      const detail = document.createElement("span");
+      detail.className = "sh-service-detail";
+      detail.textContent = String(item.detail || "Explore service").slice(0, 80);
+      copy.append(title, description, detail);
+      card.append(eyebrow, copy);
+      fragment.appendChild(card);
+    });
+
+    serviceGrid.replaceChildren(fragment);
+  }
+
+  function renderCapabilityRibbon(config) {
+    if (!capabilityRibbon || !capabilityTrack || !config || typeof config !== "object") return;
+    if (config.enabled === false) {
+      capabilityRibbon.hidden = true;
+      return;
+    }
+    const items = Array.isArray(config.items)
+      ? config.items.filter(item => item && typeof item.label === "string" && item.label.trim()).slice(0, 16)
+      : [];
+    if (!items.length) {
+      capabilityRibbon.hidden = true;
+      return;
+    }
+    capabilityRibbon.hidden = false;
+
+    const duration = Number(config.durationSeconds);
+    const safeDuration = Number.isFinite(duration) ? Math.min(120, Math.max(20, duration)) : 44;
+    capabilityTrack.style.setProperty("--sh-ribbon-duration", safeDuration + "s");
+
+    const createGroup = (decorative = false) => {
+      const group = document.createElement("div");
+      group.className = "sh-capability-ribbon-group";
+      if (decorative) group.setAttribute("aria-hidden", "true");
+      items.forEach(item => {
+        const text = document.createElement("span");
+        if (typeof item.value === "string" && item.value.trim()) {
+          const value = document.createElement("strong");
+          value.textContent = item.value.slice(0, 8);
+          text.append(value, document.createTextNode(" "));
+        }
+        text.appendChild(document.createTextNode(item.label.slice(0, 110)));
+        group.appendChild(text);
+
+        const flower = document.createElement("i");
+        flower.setAttribute("aria-hidden", "true");
+        flower.textContent = "✳";
+        group.appendChild(flower);
+      });
+      return group;
+    };
+
+    capabilityTrack.replaceChildren(createGroup(false), createGroup(true));
+  }
+
+  function renderHomepageSections(config) {
+    renderAboutSection(config?.about);
+    renderServiceCards(config?.serviceCards);
+    renderCapabilityRibbon(config?.capabilityRibbon);
+  }
+
   function renderPortfolio(items) {
     if (!portfolioGrid || !portfolioProgress || !Array.isArray(items) || !items.length) return;
     const valid = items.slice(0, 5).filter(item =>
@@ -220,7 +382,7 @@
 
     valid.forEach((item, index) => {
       const slug = String(item.id || item.name).toLowerCase().replace(/[^a-z0-9-]+/g, "-");
-      const artwork = projectArtwork[slug] || projectArtwork.strideto;
+      const artwork = safeMediaUrl(item.visualUrl || "") || projectArtwork[slug] || projectArtwork.strideto;
       const stage = document.createElement("section");
       stage.className = "sh-project-stage";
       stage.id = "project-slide-" + slug;
@@ -355,6 +517,7 @@
       const response = await fetch(DATA_URL, { cache: "no-store", credentials: "same-origin" });
       if (!response.ok) throw new Error("Homepage content could not be loaded.");
       const config = await response.json();
+      renderHomepageSections(config);
       initCampaigns(config);
       renderPortfolio(config.portfolio);
     } catch {
