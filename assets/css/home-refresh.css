@@ -324,11 +324,11 @@
 .sh-about-section:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 12% 80%,rgba(179,38,30,.16),transparent 34%),radial-gradient(circle at 86% 12%,rgba(66,133,244,.13),transparent 31%)}
 .sh-about-inner{width:min(1320px,calc(100% - clamp(36px,8vw,112px)));margin:0 auto;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(36px,6vw,86px);align-items:center}
 .sh-about-gallery{position:relative;display:grid;grid-template-columns:1.05fr .95fr;grid-template-rows:repeat(2,minmax(190px,1fr));gap:16px;min-height:560px}
-.sh-about-photo{position:relative;min-width:0;min-height:0;border:1px solid rgba(255,255,255,.24);border-radius:18px;background-image:url("/assets/images/sdc-photo-atlas.webp");background-repeat:no-repeat;background-size:200% 500%;box-shadow:0 22px 55px rgba(0,0,0,.26);transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .3s ease}
-.sh-about-photo--one{background-position:0 0;transform:translateY(0)}
-.sh-about-photo--two{background-position:100% 0;transform:translateY(24px)}
-.sh-about-photo--three{background-position:0 100%;transform:translateY(-10px)}
-.sh-about-photo--four{background-position:100% 100%;transform:translateY(16px)}
+.sh-about-photo{position:relative;min-width:0;min-height:0;border:1px solid rgba(255,255,255,.24);border-radius:18px;background-image:url("/assets/images/about/studio-collage.svg");background-repeat:no-repeat;background-size:cover;background-position:center;box-shadow:0 22px 55px rgba(0,0,0,.26);transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .3s ease}
+.sh-about-photo--one{background-position:center;transform:translateY(0)}
+.sh-about-photo--two{background-position:center;transform:translateY(24px)}
+.sh-about-photo--three{background-position:center;transform:translateY(-10px)}
+.sh-about-photo--four{background-position:center;transform:translateY(16px)}
 .sh-about-gallery:hover .sh-about-photo{border-color:rgba(251,188,4,.62)}
 .sh-about-gallery:hover .sh-about-photo--one{transform:translateY(-5px)}
 .sh-about-gallery:hover .sh-about-photo--two{transform:translateY(15px)}
