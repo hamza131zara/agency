@@ -528,3 +528,32 @@
 @media(prefers-reduced-motion:reduce){
   .sdc-home .button:hover:not(:disabled),.sdc-home .nav-cta:hover,.sdc-home .sh-about-cta:hover,.sdc-home .sh-project-link:hover{transform:none}
 }
+
+
+/* R9.1: keep tablet service cards inside the viewport after the image-led card rules. */
+@media (min-width:561px) and (max-width:900px) {
+  .sdc-home .sh-home-services { overflow-x:clip; }
+  .sdc-home .sh-home-services > .sh-section-inner {
+    width:min(1320px,calc(100vw - 32px));
+    max-width:calc(100vw - 32px);
+    min-width:0;
+    margin-inline:auto;
+  }
+  .sdc-home .sh-service-grid {
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+  .sdc-home .sh-service-card { min-width:0; max-width:100%; aspect-ratio:auto; }
+}
+
+/* Keep the inquiry action's red hover state explicit at the page boundary. */
+body.sdc-home .contact-form button.form-submit.button-dark:hover:not(:disabled),
+body.sdc-home .contact-form button.form-submit.button-dark:focus-visible:not(:disabled) {
+  background-color:#B3261E !important;
+  border-color:#B3261E !important;
+  color:#FFFFFF !important;
+  box-shadow:0 9px 22px #EA43352B !important;
+}
