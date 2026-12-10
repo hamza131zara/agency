@@ -32,9 +32,11 @@
         "mobile-app-development",
         "ui-ux-design"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/7988742/pexels-photo-7988742.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "Website Development campaign image"
+      "heroAlt": "Representative stock photograph illustrating software development and digital product work. Not a client endorsement or proof of delivery.",
+      "heroImageIndex": 0,
+      "heroImageNote": "Representative stock photograph"
     },
     {
       "slug": "mobile-app-development",
@@ -66,9 +68,11 @@
         "ui-ux-design",
         "ai-integration"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/7988742/pexels-photo-7988742.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "Android & iOS Mobile App Development campaign image"
+      "heroAlt": "Representative stock photograph illustrating software development and digital product work. Not a client endorsement or proof of delivery.",
+      "heroImageIndex": 0,
+      "heroImageNote": "Representative stock photograph"
     },
     {
       "slug": "ai-integration",
@@ -100,9 +104,11 @@
         "llm-mcp-development",
         "data-annotation"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/17489163/pexels-photo-17489163.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "AI Integration Services campaign image"
+      "heroAlt": "Representative stock photograph illustrating AI and data infrastructure. Not a client endorsement or proof of delivery.",
+      "heroImageIndex": 1,
+      "heroImageNote": "Representative stock photograph"
     },
     {
       "slug": "ai-agent-development",
@@ -134,9 +140,11 @@
         "llm-mcp-development",
         "data-annotation"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/17489163/pexels-photo-17489163.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "AI Agent Development campaign image"
+      "heroAlt": "Representative stock photograph illustrating AI and data infrastructure. Not a client endorsement or proof of delivery.",
+      "heroImageIndex": 1,
+      "heroImageNote": "Representative stock photograph"
     },
     {
       "slug": "llm-mcp-development",
@@ -168,9 +176,11 @@
         "ai-agent-development",
         "website-development"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/17489163/pexels-photo-17489163.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "LLM & MCP Server Development campaign image"
+      "heroAlt": "Representative stock photograph illustrating AI and data infrastructure. Not a client endorsement or proof of delivery.",
+      "heroImageIndex": 1,
+      "heroImageNote": "Representative stock photograph"
     },
     {
       "slug": "ui-ux-design",
@@ -202,9 +212,11 @@
         "mobile-app-development",
         "graphic-design"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/7147708/pexels-photo-7147708.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "UI / UX Design campaign image"
+      "heroAlt": "Representative stock photograph illustrating graphic and product design. Not a client endorsement or proof of delivery.",
+      "heroImageIndex": 3,
+      "heroImageNote": "Representative stock photograph"
     },
     {
       "slug": "wordpress-development",
@@ -236,9 +248,11 @@
         "shopify-development",
         "woocommerce-development"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/7988742/pexels-photo-7988742.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "WordPress Development campaign image"
+      "heroAlt": "Representative stock photograph illustrating software development and digital product work. Not a client endorsement or proof of delivery.",
+      "heroImageIndex": 0,
+      "heroImageNote": "Representative stock photograph"
     },
     {
       "slug": "shopify-development",
@@ -270,9 +284,11 @@
         "marketplace-virtual-assistant",
         "ads-management"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/34221998/pexels-photo-34221998.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "Shopify Development campaign image"
+      "heroAlt": "Representative stock photograph illustrating ecommerce order fulfilment. Not a client endorsement or proof of delivery.",
+      "heroImageIndex": 5,
+      "heroImageNote": "Representative stock photograph"
     },
     {
       "slug": "woocommerce-development",
@@ -304,9 +320,11 @@
         "shopify-development",
         "marketplace-virtual-assistant"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/34221998/pexels-photo-34221998.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "WooCommerce Development campaign image"
+      "heroAlt": "Representative stock photograph illustrating ecommerce order fulfilment. Not a client endorsement or proof of delivery.",
+      "heroImageIndex": 5,
+      "heroImageNote": "Representative stock photograph"
     },
     {
       "slug": "graphic-design",
@@ -338,9 +356,11 @@
         "content-services",
         "digital-marketing"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/7147708/pexels-photo-7147708.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "Graphic Design campaign image"
+      "heroAlt": "Representative stock photograph illustrating graphic and product design. Not a client endorsement or proof of delivery.",
+      "heroImageIndex": 3,
+      "heroImageNote": "Representative stock photograph"
     },
     {
       "slug": "data-annotation",
@@ -372,9 +392,11 @@
         "ai-agent-development",
         "content-services"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/17489163/pexels-photo-17489163.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "Data Annotation & Evaluation campaign image"
+      "heroAlt": "Representative stock photograph illustrating AI and data infrastructure. Not a client endorsement or proof of delivery.",
+      "heroImageIndex": 1,
+      "heroImageNote": "Representative stock photograph"
     },
     {
       "slug": "content-services",
@@ -406,9 +428,11 @@
         "digital-marketing",
         "wordpress-development"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/7147708/pexels-photo-7147708.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "Content Creation & Management campaign image"
+      "heroAlt": "Representative stock photograph illustrating graphic and product design. Not a client endorsement or proof of delivery.",
+      "heroImageIndex": 3,
+      "heroImageNote": "Representative stock photograph"
     },
     {
       "slug": "digital-marketing",
@@ -440,9 +464,11 @@
         "content-services",
         "marketplace-virtual-assistant"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/6120209/pexels-photo-6120209.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "Digital Marketing, SEO, AEO & GEO campaign image"
+      "heroAlt": "Representative stock photograph illustrating analytics and digital growth. Not a client endorsement or proof of delivery.",
+      "heroImageIndex": 4,
+      "heroImageNote": "Representative stock photograph"
     },
     {
       "slug": "ads-management",
@@ -474,9 +500,11 @@
         "content-services",
         "shopify-development"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/6120209/pexels-photo-6120209.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "Google & Meta Ads Management campaign image"
+      "heroAlt": "Representative stock photograph illustrating analytics and digital growth. Not a client endorsement or proof of delivery.",
+      "heroImageIndex": 4,
+      "heroImageNote": "Representative stock photograph"
     },
     {
       "slug": "marketplace-virtual-assistant",
@@ -508,9 +536,11 @@
         "ecommerce-operations",
         "personal-brand-operations"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/34221998/pexels-photo-34221998.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "Marketplace Virtual Assistant Services campaign image"
+      "heroAlt": "Representative stock photograph illustrating ecommerce order fulfilment. Not a client endorsement or proof of delivery.",
+      "heroImageIndex": 5,
+      "heroImageNote": "Representative stock photograph"
     },
     {
       "slug": "personal-brand-operations",
@@ -542,9 +572,11 @@
         "content-services",
         "ads-management"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/34221998/pexels-photo-34221998.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "Personal Brand & Platform Sales Management campaign image"
+      "heroAlt": "Representative stock photograph illustrating ecommerce order fulfilment. Not a client endorsement or proof of delivery.",
+      "heroImageIndex": 5,
+      "heroImageNote": "Representative stock photograph"
     },
     {
       "slug": "software-engineering",
@@ -571,11 +603,13 @@
         "mobile-app-development",
         "ui-ux-design"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/7988742/pexels-photo-7988742.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "Software development service visual",
+      "heroAlt": "Representative stock photograph illustrating software development and digital product work. Not a client endorsement or proof of delivery.",
       "visibleInDirectory": false,
-      "primaryHref": "../contact.html?service=Software%20%26%20website%20development"
+      "primaryHref": "../contact.html?service=Software%20%26%20website%20development",
+      "heroImageIndex": 0,
+      "heroImageNote": "Representative stock photograph"
     },
     {
       "slug": "ai-automation",
@@ -602,11 +636,13 @@
         "ai-agent-development",
         "llm-mcp-development"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/17489163/pexels-photo-17489163.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "AI and automation service visual",
+      "heroAlt": "Representative stock photograph illustrating AI and data infrastructure. Not a client endorsement or proof of delivery.",
       "visibleInDirectory": false,
-      "primaryHref": "../contact.html?service=AI%2C%20LLM%20%26%20intelligent%20automation"
+      "primaryHref": "../contact.html?service=AI%2C%20LLM%20%26%20intelligent%20automation",
+      "heroImageIndex": 1,
+      "heroImageNote": "Representative stock photograph"
     },
     {
       "slug": "blockchain-web3",
@@ -632,11 +668,13 @@
         "website-development",
         "ai-integration"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/5408005/pexels-photo-5408005.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "Blockchain and Web3 service visual",
+      "heroAlt": "Representative stock photograph illustrating blockchain and network infrastructure. Not a client endorsement or proof of delivery.",
       "visibleInDirectory": false,
-      "primaryHref": "../contact.html?service=Blockchain%20%26%20Web3"
+      "primaryHref": "../contact.html?service=Blockchain%20%26%20Web3",
+      "heroImageIndex": 2,
+      "heroImageNote": "Representative stock photograph"
     },
     {
       "slug": "creative-design",
@@ -663,11 +701,13 @@
         "graphic-design",
         "content-services"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/7147708/pexels-photo-7147708.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "Creative design service visual",
+      "heroAlt": "Representative stock photograph illustrating graphic and product design. Not a client endorsement or proof of delivery.",
       "visibleInDirectory": false,
-      "primaryHref": "../contact.html?service=Graphic%20design%20%26%20creative%20services"
+      "primaryHref": "../contact.html?service=Graphic%20design%20%26%20creative%20services",
+      "heroImageIndex": 3,
+      "heroImageNote": "Representative stock photograph"
     },
     {
       "slug": "digital-growth",
@@ -694,11 +734,13 @@
         "content-services",
         "marketplace-virtual-assistant"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/6120209/pexels-photo-6120209.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "Digital marketing service visual",
+      "heroAlt": "Representative stock photograph illustrating analytics and digital growth. Not a client endorsement or proof of delivery.",
       "visibleInDirectory": false,
-      "primaryHref": "../contact.html?service=Digital%20marketing%20%26%20growth"
+      "primaryHref": "../contact.html?service=Digital%20marketing%20%26%20growth",
+      "heroImageIndex": 4,
+      "heroImageNote": "Representative stock photograph"
     },
     {
       "slug": "ecommerce-operations",
@@ -725,11 +767,13 @@
         "marketplace-virtual-assistant",
         "personal-brand-operations"
       ],
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/34221998/pexels-photo-34221998.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "E-commerce operations service visual",
+      "heroAlt": "Representative stock photograph illustrating ecommerce order fulfilment. Not a client endorsement or proof of delivery.",
       "visibleInDirectory": false,
-      "primaryHref": "../contact.html?service=E-commerce%20%26%20marketplace%20operations"
+      "primaryHref": "../contact.html?service=E-commerce%20%26%20marketplace%20operations",
+      "heroImageIndex": 5,
+      "heroImageNote": "Representative stock photograph"
     }
   ],
   "projects": [
@@ -744,9 +788,11 @@
       "statusNote": "Current public workflows and a fresh set of approved responsive interface captures require re-verification before this page is promoted as a quantified client case study.",
       "technologies": [],
       "responsivePreviews": {},
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/6549856/pexels-photo-6549856.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "STRIDETO project visual"
+      "heroAlt": "Student studying with a laptop and books; illustrative education-themed project visual, not a STRIDETO screenshot",
+      "heroImageIndex": 0,
+      "heroImageNote": "Representative stock photograph · illustrative project visual"
     },
     {
       "slug": "regexlab",
@@ -763,9 +809,11 @@
         "GitHub Pages"
       ],
       "responsivePreviews": {},
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/34804005/pexels-photo-34804005.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "RegexLab project visual"
+      "heroAlt": "Laptop with code and data analysis interface; illustrative developer-tool visual, not a RegexLab screenshot",
+      "heroImageIndex": 0,
+      "heroImageNote": "Representative stock photograph · illustrative project visual"
     },
     {
       "slug": "jotjson",
@@ -786,9 +834,11 @@
         "Playwright"
       ],
       "responsivePreviews": {},
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/17489163/pexels-photo-17489163.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "JotJSON project visual"
+      "heroAlt": "Server and data infrastructure; illustrative structured-data project visual, not a JotJSON screenshot",
+      "heroImageIndex": 1,
+      "heroImageNote": "Representative stock photograph · illustrative project visual"
     },
     {
       "slug": "siteintel-pulse",
@@ -805,9 +855,11 @@
         "SQLite"
       ],
       "responsivePreviews": {},
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/6120209/pexels-photo-6120209.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "SiteIntel Pulse project visual"
+      "heroAlt": "Laptop with data analysis charts; illustrative website-intelligence visual, not a SiteIntel Pulse screenshot",
+      "heroImageIndex": 4,
+      "heroImageNote": "Representative stock photograph · illustrative project visual"
     },
     {
       "slug": "free-ai-mixer",
@@ -820,9 +872,11 @@
       "statusNote": "Reported stack areas include React and TypeScript with provider orchestration and client-side state management. A hosted generation endpoint and outcome metrics are not confirmed.",
       "technologies": [],
       "responsivePreviews": {},
-      "heroImageUrl": "",
+      "heroImageUrl": "https://images.pexels.com/photos/7147708/pexels-photo-7147708.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "heroVideoUrl": "",
-      "heroAlt": "Free AI Mixer project visual"
+      "heroAlt": "Creative designer with a graphics tablet; illustrative creative-tool visual, not a Free AI Mixer screenshot",
+      "heroImageIndex": 3,
+      "heroImageNote": "Representative stock photograph · illustrative project visual"
     }
   ],
   "serviceIndex": {

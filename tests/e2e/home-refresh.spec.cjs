@@ -17,6 +17,7 @@ test.describe('SDC full-screen campaign and page experience', () => {
 
     const hero = page.locator('.sdc-campaign-hero');
     await expect(hero).toBeVisible();
+    await expect(page.locator('.sdc-disciplines-section, #service-atlas')).toHaveCount(0);
     await expect(hero.locator('#sdc-campaign-heading')).toContainText('Technology that moves your business forward');
     await expect(hero.locator('.sdc-campaign-fallback')).toBeVisible();
     await expect(hero.locator('.sdc-mesh-wrap, #sdc-mesh-canvas')).toHaveCount(0);
@@ -34,6 +35,8 @@ test.describe('SDC full-screen campaign and page experience', () => {
 
     const size = await hero.evaluate(el => Math.round(el.getBoundingClientRect().height));
     expect(size).toBeGreaterThanOrEqual(990);
+    const countersFollowHero = await hero.evaluate(el => el.nextElementSibling?.matches('.sdc-metrics-band') === true);
+    expect(countersFollowHero, 'the counter strip must be the first section after the hero').toBe(true);
     const heroMetricsGap = await hero.evaluate(el => {
       const next = el.nextElementSibling;
       return next ? Math.round(next.getBoundingClientRect().top - el.getBoundingClientRect().bottom) : 999;
@@ -100,6 +103,139 @@ test.describe('SDC full-screen campaign and page experience', () => {
     expect(mobile.brandImageWidth).toBeLessThanOrEqual(62);
   });
 
+  test('directional decoration is removed from public copy while FAQ content stays untouched', async ({ page }) => {
+    await page.goto('/');
+    const faq = page.locator('.faq-list').first();
+    await faq.evaluate(el => {
+      const probe = document.createElement('span');
+      probe.dataset.faqArrowProbe = 'true';
+      probe.textContent = 'FAQ arrow ↗';
+      el.appendChild(probe);
+    });
+    await expect(faq.locator('[data-faq-arrow-probe]')).toHaveText('FAQ arrow ↗');
+
+    for (const route of ['/', '/services/website-development.html', '/work/strideto.html', '/products/strideto.html', '/automation.html', '/contact.html']) {
+      await page.goto(route);
+      const outsideFaq = await page.evaluate(() => {
+        const copy = document.body.cloneNode(true);
+        copy.querySelectorAll('.faq-list, .faq-section, [data-faq-section]').forEach(node => node.remove());
+        return copy.textContent || '';
+      });
+      expect(outsideFaq, 'decorative arrows should not appear outside FAQs on ' + route).not.toMatch(/[↗↘↑→←↓]/u);
+    }
+  });
+
+  test('homepage about, service cards, capabilities ribbon and scroll portfolio render as designed', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto('/');
+
+    const about = page.locator('.sh-about-section');
+    const services = page.locator('.sh-home-services');
+    const ribbon = page.locator('.sh-capability-ribbon');
+    const portfolio = page.locator('#sh-portfolio-grid');
+
+    await expect(about).toBeVisible();
+    await expect(about.locator('.sh-about-photo')).toHaveCount(4);
+    await expect(about).toContainText('Representative stock photography from Pexels');
+    await expect(services).toBeVisible();
+    expect(await about.evaluate(el => el.compareDocumentPosition(services) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
+
+    const serviceCards = services.locator('.sh-service-card');
+    await expect(serviceCards).toHaveCount(6);
+    for (let i = 0; i < 6; i += 1) {
+      await expect(serviceCards.nth(i).locator('.sh-service-card-image')).toHaveCSS('background-size', 'cover');
+      await expect.poll(() => serviceCards.nth(i).locator('.sh-service-card-image').evaluate(el => getComputedStyle(el).backgroundImage)).not.toBe('none');
+      await expect(serviceCards.nth(i).locator('h3')).toBeVisible();
+    }
+
+    const firstDescription = serviceCards.first().locator('p');
+    expect(Number.parseFloat(await firstDescription.evaluate(el => getComputedStyle(el).opacity))).toBe(0);
+    await serviceCards.first().hover();
+    await expect.poll(() => firstDescription.evaluate(el => getComputedStyle(el).opacity)).toBe('1');
+
+    await expect(ribbon).toBeVisible();
+    const ribbonHeight = Math.round((await ribbon.boundingBox()).height);
+    expect(ribbonHeight).toBe(140);
+
+    await expect(portfolio.locator('[data-project-slide]')).toHaveCount(5);
+    await expect(portfolio.locator('[data-project-slide="strideto"]')).toContainText('STRIDETO');
+    await expect(portfolio.locator('[data-project-slide="regexlab"]')).toContainText('RegexLab');
+    await expect(portfolio.locator('[data-project-slide="jotjson"]')).toContainText('JotJSON');
+    await expect(portfolio.locator('[data-project-slide="siteintel-pulse"]')).toContainText('SiteIntel Pulse');
+    await expect(portfolio.locator('[data-project-slide="free-ai-mixer"]')).toContainText('Free AI Mixer');
+
+    const firstPanel = portfolio.locator('[data-project-slide="strideto"] .sh-project-panel');
+    const panelBox = await firstPanel.boundingBox();
+    expect(panelBox.width / 1440).toBeGreaterThanOrEqual(0.79);
+    expect(panelBox.width / 1440).toBeLessThanOrEqual(0.81);
+    expect(panelBox.height / 1000).toBeGreaterThanOrEqual(0.79);
+    expect(panelBox.height / 1000).toBeLessThanOrEqual(0.81);
+
+    const viewer = page.locator('.sh-portfolio-viewer');
+    expect(Math.round((await viewer.boundingBox()).height)).toBe(1000);
+    await viewer.scrollIntoViewIfNeeded();
+    const pageScrollBefore = await page.evaluate(() => window.scrollY);
+    await page.locator('#sh-project-progress button[data-project-target="regexlab"]').click();
+    await expect(portfolio.locator('[data-project-slide="regexlab"]')).toHaveClass(/is-active/);
+    await expect(page.locator('#sh-project-progress button[data-project-target="regexlab"]')).toHaveAttribute('aria-current', 'true');
+    await expect.poll(() => portfolio.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+    expect(await page.evaluate(() => window.scrollY)).toBe(pageScrollBefore);
+    await expect(page.locator('#sh-project-progress button')).toHaveCount(5);
+    await expect(portfolio.locator('[data-project-slide="jotjson"] .sh-project-tech')).toContainText('CodeMirror');
+    await expect(portfolio.locator('[data-project-slide="siteintel-pulse"] .sh-project-tech')).toContainText('SQLite');
+    await expect(portfolio.locator('[data-project-slide="strideto"] .sh-project-tech')).toHaveCount(0);
+  });
+
+  test('mobile service cards reveal their copy without hover and portfolio panels fit the screen', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+
+    const services = page.locator('.sh-home-services');
+    const cards = services.locator('.sh-service-card');
+    await expect(cards).toHaveCount(6);
+    await expect(cards.first().locator('p')).toBeVisible();
+    expect(Number.parseFloat(await cards.first().locator('p').evaluate(el => getComputedStyle(el).opacity))).toBe(1);
+
+    const ribbon = page.locator('.sh-capability-ribbon');
+    expect(Math.round((await ribbon.boundingBox()).height)).toBe(110);
+
+    const stage = page.locator('#sh-portfolio-grid [data-project-slide="strideto"]');
+    await expect(stage).toBeVisible();
+    const panel = await stage.locator('.sh-project-panel').boundingBox();
+    expect(panel.width).toBeLessThanOrEqual(390 * .94);
+    expect(panel.width).toBeGreaterThan(320);
+    await expect(page.locator('#sh-project-progress button')).toHaveCount(5);
+  });
+
+  test('tablet navigation collapses cleanly and opens with the menu toggle', async ({ page }) => {
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.goto('/');
+    const toggle = page.locator('.menu-toggle');
+    const navigation = page.locator('.primary-nav');
+    await expect(toggle).toBeVisible();
+    await expect(navigation).toBeHidden();
+    await toggle.click();
+    await expect(navigation).toBeVisible();
+    await expect(navigation.locator('a[href="index.html"]')).toHaveCount(1);
+    await expect(navigation.locator('a[href="services.html"]')).toHaveCount(1);
+    await expect(navigation.locator('a[href="contact.html"]')).toBeVisible();
+    const dimensions = await page.evaluate(() => ({
+      viewport: window.innerWidth,
+      document: document.documentElement.scrollWidth
+    }));
+    expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport + 1);
+  });
+
+  test('capability ribbon flower separators enlarge and rotate only on hover', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.addStyleTag({ content: '.sh-capability-ribbon-track{animation-play-state:paused!important;transform:none!important}' });
+    const flower = page.locator('.sh-capability-ribbon-group').first().locator('i').first();
+    await flower.hover({ force: true });
+    await expect.poll(() => flower.evaluate(el => getComputedStyle(el).fontSize)).toBe('21px');
+    await expect.poll(() => flower.evaluate(el => getComputedStyle(el).animationName)).toBe('sh-flower-spin');
+  });
+
   test('campaign dots switch content and CTA destinations without arrow or playback controls', async ({ page }) => {
     await page.goto('/');
     const dots = page.locator('.sdc-campaign-dot');
@@ -163,9 +299,14 @@ test.describe('SDC full-screen campaign and page experience', () => {
       const dimensions = await page.evaluate(() => ({
         viewport: document.documentElement.clientWidth,
         scroll: document.documentElement.scrollWidth,
-        hero: Math.round(document.querySelector('.sdc-campaign-hero').getBoundingClientRect().height)
+        hero: Math.round(document.querySelector('.sdc-campaign-hero').getBoundingClientRect().height),
+        overflowElements: Array.from(document.querySelectorAll("body *")).map(el => {
+          const r = el.getBoundingClientRect();
+          const style = getComputedStyle(el);
+          return { tag: el.tagName, className: typeof el.className === "string" ? el.className.slice(0,100) : "", id: el.id, left: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width), position: style.position, display: style.display, overflow: style.overflow };
+        }).filter(x => x.display !== "none" && (x.right > window.innerWidth + 1 || x.left < -1)).slice(0,12)
       }));
-      expect(dimensions.scroll, 'horizontal overflow at ' + width + 'px').toBeLessThanOrEqual(dimensions.viewport + 1);
+      expect(dimensions.scroll, 'horizontal overflow at ' + width + 'px: ' + JSON.stringify(dimensions)).toBeLessThanOrEqual(dimensions.viewport + 1);
       expect(dimensions.hero).toBeGreaterThanOrEqual(height - 2);
     }
   });

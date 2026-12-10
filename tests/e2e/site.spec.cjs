@@ -288,27 +288,14 @@ test.describe('Phase I route and content checks', () => {
     await expect(page.locator('.team-profile-note')).toContainText(/consent and owner approval/i);
   });
 
-  test('homepage 3D service map links to all six dedicated service pages', async ({ page }) => {
+  test('homepage primary button follows the approved hover palette', async ({ page }) => {
     await page.goto('/');
-    const atlas=page.locator('#service-atlas');
-    await expect(atlas).toBeVisible();
-    for (const href of ['services/software-engineering.html','services/ai-automation.html','services/blockchain-web3.html','services/creative-design.html','services/digital-growth.html','services/ecommerce-operations.html']) await expect(atlas.locator('a[href="'+href+'"]')).toHaveCount(1);
-    await expect(atlas).toContainText('INTERACTIVE CSS 3D MAP');
-  });
-
-  test('SDC 3D hub uses the official shield and the primary button follows the approved hover palette', async ({ page }) => {
-    await page.goto('/');
-    const atlasLogo = page.locator('#service-atlas .atlas-hub-logo');
-    await expect(atlasLogo).toHaveAttribute('src', '/assets/brand/sdc-logo.webp');
-    await expect(atlasLogo).toHaveAttribute('alt', 'Software Damage Control shield');
-    expect(await atlasLogo.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
-    await expect(page.locator('#service-atlas .atlas-hub-mark')).toHaveCount(0);
-
     const primary = page.locator('.button-light').first();
     await primary.hover();
     await expect.poll(() => primary.evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(66, 133, 244)');
     await expect.poll(() => primary.evaluate(el => getComputedStyle(el).color)).toBe('rgb(23, 27, 34)');
     const dark = page.locator('.button-dark').first();
+    await expect(dark).toBeEnabled();
     await dark.hover();
     await expect.poll(() => dark.evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(179, 38, 30)');
     await expect.poll(() => dark.evaluate(el => getComputedStyle(el).color)).toBe('rgb(255, 255, 255)');
@@ -323,96 +310,21 @@ test.describe('Phase I route and content checks', () => {
     await expect.poll(() => filter.evaluate(el => getComputedStyle(el).color)).toBe('rgb(23, 27, 34)');
   });
 
-  test('service atlas keeps skill cards fixed while orbital lines animate and respects reduced motion', async ({ page }) => {
+  test('homepage navigation labels are readable and underline animates on hover', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
-    const atlas = page.locator('#service-atlas');
-    const orbit = atlas.locator('.atlas-orbit');
-    const ring = atlas.locator('.atlas-ring-one');
-    const globe = atlas.locator('.atlas-globe');
-    const cardPosition = atlas.locator('.atlas-design');
+    const services = page.locator('.primary-nav .nav-services-overview-link');
+    await expect(services).toBeVisible();
+    expect(Number.parseFloat(await services.evaluate(el => getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(14);
+    await services.hover();
+    await expect.poll(() => services.evaluate(el => getComputedStyle(el, '::after').transform)).toMatch(/^matrix\(1,/);
 
-    await expect(orbit).toBeVisible();
-    await expect(globe).toHaveAttribute('aria-hidden', 'true');
-    expect(await orbit.evaluate(el => getComputedStyle(el).animationName)).toBe('none');
-    expect(await ring.evaluate(el => getComputedStyle(el).animationName)).toBe('atlas-ring-spin');
-    expect(await cardPosition.evaluate(el => getComputedStyle(el).animationName)).toBe('atlas-card-float');
-    expect(await globe.evaluate(el => getComputedStyle(el, '::before').animationName)).toBe('atlas-globe-drift');
-
-    await atlas.hover();
-    expect(await ring.evaluate(el => getComputedStyle(el).animationPlayState)).toBe('paused');
-    expect(await cardPosition.evaluate(el => getComputedStyle(el).animationPlayState)).toBe('paused');
-
-    await page.mouse.move(0, 0);
-    const firstLink = atlas.locator('.atlas-node').first();
-    await firstLink.focus();
-    expect(await ring.evaluate(el => getComputedStyle(el).animationPlayState)).toBe('paused');
-
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    expect(await ring.evaluate(el => getComputedStyle(el).animationName)).toBe('none');
-    expect(await globe.evaluate(el => getComputedStyle(el, '::before').animationName)).toBe('none');
-    expect(await cardPosition.evaluate(el => getComputedStyle(el).animationName)).toBe('none');
-  });
-
-  test('all six service cards stay inside the map without overlapping one another or the hub', async ({ page }) => {
-    const nodes = ['.atlas-software', '.atlas-ai', '.atlas-web3', '.atlas-ecommerce', '.atlas-design', '.atlas-growth'];
-    const intersects = (a, b) =>
-      a.x < b.x + b.width - 1 &&
-      a.x + a.width > b.x + 1 &&
-      a.y < b.y + b.height - 1 &&
-      a.y + a.height > b.y + 1;
-
-    for (const width of [320, 360, 390, 500, 501, 768, 1024, 1440]) {
-      await page.setViewportSize({ width, height: 1000 });
-      await page.goto('/');
-      const atlas = page.locator('#service-atlas');
-      const frame = await atlas.boundingBox();
-      const hub = await atlas.locator('.atlas-hub').boundingBox();
-      expect(frame, 'map frame should be measurable at ' + width + 'px').not.toBeNull();
-      expect(hub, 'central hub should be measurable at ' + width + 'px').not.toBeNull();
-
-      const cards = [];
-      for (const selector of nodes) {
-        const card = await atlas.locator(selector).boundingBox();
-        expect(card, selector + ' should have a visible layout box at ' + width + 'px').not.toBeNull();
-        expect(card.x, selector + ' should not be clipped on the left at ' + width + 'px').toBeGreaterThanOrEqual(frame.x - 1);
-        expect(card.x + card.width, selector + ' should not be clipped on the right at ' + width + 'px').toBeLessThanOrEqual(frame.x + frame.width + 1);
-        expect(card.y, selector + ' should not be clipped at the top at ' + width + 'px').toBeGreaterThan(frame.y);
-        expect(card.y + card.height, selector + ' should not be clipped at the bottom at ' + width + 'px').toBeLessThan(frame.y + frame.height - 1);
-        expect(intersects(card, hub), selector + ' should not overlap the central hub at ' + width + 'px').toBe(false);
-        cards.push({selector, box:card});
-      }
-
-      for (let i = 0; i < cards.length; i++) {
-        for (let j = i + 1; j < cards.length; j++) {
-          expect(
-            intersects(cards[i].box, cards[j].box),
-            cards[i].selector + ' must not overlap ' + cards[j].selector + ' at ' + width + 'px'
-          ).toBe(false);
-        }
-      }
-    }
-  });
-
-  test('service atlas skill cards stay spatially stable while orbit paths animate', async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 1000 });
-    await page.goto('/');
-    const atlas = page.locator('#service-atlas');
-    const selectors = ['.atlas-software', '.atlas-ai', '.atlas-web3', '.atlas-ecommerce', '.atlas-design', '.atlas-growth'];
-    const initial = {};
-    for (const selector of selectors) {
-      const card = atlas.locator(selector);
-      const box = await card.boundingBox();
-      initial[selector] = box;
-      expect(await card.evaluate(el => getComputedStyle(el).opacity)).toBe('1');
-      expect(await card.evaluate(el => getComputedStyle(el).filter)).toBe('none');
-    }
-
-    await page.waitForTimeout(1400);
-    for (const selector of selectors) {
-      const current = await atlas.locator(selector).boundingBox();
-      expect(Math.abs(current.x - initial[selector].x), selector + ' horizontal position must remain fixed').toBeLessThan(2);
-      expect(Math.abs(current.y - initial[selector].y), selector + ' must not orbit around the hub').toBeLessThan(6);
-    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.reload();
+    await page.locator('.menu-toggle').click();
+    const mobileServices = page.locator('.primary-nav .nav-services-overview-link');
+    await expect(mobileServices).toBeVisible();
+    expect(Number.parseFloat(await mobileServices.evaluate(el => getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(14);
   });
 
   test('tablet navigation collapses cleanly and remains usable at 768px', async ({ page }) => {
@@ -726,21 +638,6 @@ test.describe('Phase I route and content checks', () => {
     }
   });
 
-  test('3D service map links are keyboard reachable and respect reduced motion', async ({ page }) => {
-    await page.goto('/');
-    await page.locator('.hero-actions a').last().focus();
-    await page.keyboard.press('Tab');
-    const links = page.locator('#service-atlas .atlas-node');
-    await expect(links).toHaveCount(6);
-    for (let i=0;i<6;i++) {
-      await expect(links.nth(i)).toBeFocused();
-      if (i<5) await page.keyboard.press('Tab');
-    }
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    const transition = await links.first().evaluate(el => getComputedStyle(el).transitionDuration);
-    expect(Number.parseFloat(transition)).toBeLessThanOrEqual(0.00001);
-  });
-
   test('each service detail enquiry CTA preselects the matching contact category', async ({ page }) => {
     const services = [
       ['/services/software-engineering.html','Software & website development'],
@@ -766,23 +663,6 @@ test.describe('Phase I route and content checks', () => {
     expect(xml).not.toContain('/privacy.html');
     expect(xml).not.toContain('/terms.html');
     expect(xml).not.toContain('/disclaimer.html');
-  });
-
-  test('mobile visitors can tap a service-map node and reach its detail page', async ({ page }) => {
-    const context = await page.context().browser().newContext({
-      viewport: { width: 390, height: 844 },
-      isMobile: true,
-      hasTouch: true
-    });
-    const mobilePage = await context.newPage();
-    await mobilePage.goto('/');
-    // Keep pointer-action checks deterministic while the separate orbit tests cover motion.
-    await mobilePage.emulateMedia({ reducedMotion: 'reduce' });
-    await mobilePage.locator('#service-atlas .atlas-software .atlas-node').tap();
-    await mobilePage.waitForURL(url => url.pathname === '/services/software-engineering.html');
-    expect(new URL(mobilePage.url()).pathname).toBe('/services/software-engineering.html');
-    await expect(mobilePage.locator('h1')).toContainText('Build a digital product around how your business works.');
-    await context.close();
   });
 
   test('service and project detail pages provide working breadcrumbs', async ({ page }) => {

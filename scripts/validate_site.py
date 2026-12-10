@@ -105,7 +105,7 @@ if 'id="service-finder-form"' not in (ROOT/"services.html").read_text(encoding="
 if "serviceRecommendations" not in (ROOT/"assets/js/main.js").read_text(encoding="utf-8"): errors.append("service finder recommendation logic missing")
 if "requestedBriefService" not in (ROOT/"assets/js/main.js").read_text(encoding="utf-8"): errors.append("project brief service prefill is missing")
 if "URL.createObjectURL" not in (ROOT/"assets/js/main.js").read_text(encoding="utf-8"): errors.append("brief download behavior missing")
-# Validate the owner-managed homepage campaign, retained service map and portfolio configuration.
+# Validate the owner-managed campaign, homepage section sequence and portfolio configuration.
 home_markup=(ROOT/"index.html").read_text(encoding="utf-8")
 home_script=(ROOT/"assets/js/home-refresh.js").read_text(encoding="utf-8")
 site_script=(ROOT/"assets/js/main.js").read_text(encoding="utf-8")
@@ -113,7 +113,7 @@ if 'class="sdc-campaign-hero"' not in home_markup: errors.append("homepage full-
 if 'class="sdc-campaign-fallback"' not in home_markup: errors.append("homepage branded campaign fallback is missing")
 if 'class="sdc-metrics-band"' not in home_markup or "initCounters" not in home_script: errors.append("homepage animated metrics band is missing")
 if "fibonacciPoints" in home_script or 'id="sdc-mesh-canvas"' in home_markup: errors.append("superseded homepage mesh animation remains in the campaign hero")
-if 'id="service-atlas"' not in home_markup: errors.append("homepage interactive six-discipline service map is missing")
+if 'id="service-atlas"' in home_markup or 'class="sdc-disciplines-section"' in home_markup: errors.append("retired six-discipline map section must not appear on the homepage")
 if "sdc-topline-control" in site_script or "sdc-topline-control" in home_markup: errors.append("top announcement ticker must not expose playback controls")
 if any(control in home_markup for control in ('id="sh-carousel-previous"','id="sh-carousel-next"','id="sh-carousel-pause"')):
  errors.append("hero must not expose previous/next or play/pause controls")
@@ -134,7 +134,11 @@ try:
    if not isinstance(media,dict): errors.append(f"homepage campaign {index+1}: media must be an object"); continue
    for field in ("imageUrl","videoUrl"):
     url=media.get(field,"")
-    if url and (not isinstance(url,str) or not url.startswith("https://")): errors.append(f"homepage campaign {index+1}: {field} must use HTTPS")
+    if url:
+     is_https=isinstance(url,str) and url.startswith("https://")
+     local_path=url.lstrip("/") if isinstance(url,str) else ""
+     is_local_image=field=="imageUrl" and local_path.startswith("assets/") and (ROOT/local_path).is_file()
+     if not (is_https or is_local_image): errors.append(f"homepage campaign {index+1}: {field} must use HTTPS or an existing local image asset")
    if media.get("videoUrl") and not media.get("imageUrl") and not media.get("posterUrl"):
     errors.append(f"homepage campaign {index+1}: a video must have an imageUrl or posterUrl fallback")
    for field in ("primaryCta","secondaryCta"):
@@ -147,6 +151,73 @@ try:
       errors.append(f"homepage campaign {index+1}: {field} must use a same-site destination")
      elif not (ROOT/destination.path).is_file():
       errors.append(f"homepage campaign {index+1}: {field} destination does not exist ({destination.path})")
+ about=home_data.get("about")
+ if not isinstance(about,dict): errors.append("homepage about content must be an object")
+ else:
+  for field in ("eyebrow","heading","highlight","lead","body","ctaLabel","ctaHref"):
+   if not isinstance(about.get(field),str) or not about[field].strip(): errors.append(f"homepage about: {field} is required")
+  about_cta=urlsplit(about.get("ctaHref",""))
+  if about_cta.scheme or about_cta.netloc or not about_cta.path or not (ROOT/about_cta.path).is_file():
+   errors.append("homepage about ctaHref must reference an existing local page")
+  gallery=about.get("galleryImageUrl","")
+  if gallery:
+   gallery_path=urlsplit(gallery).path.lstrip("/")
+   if urlsplit(gallery).scheme or urlsplit(gallery).netloc or not gallery_path.startswith("assets/") or not (ROOT/gallery_path).is_file():
+    errors.append("homepage about galleryImageUrl must reference an existing local asset")
+  principles=about.get("principles")
+  if not isinstance(principles,list) or not 1 <= len(principles) <= 5: errors.append("homepage about principles must contain 1–5 entries")
+  else:
+   for principle in principles:
+    if not isinstance(principle,dict) or not all(isinstance(principle.get(key),str) and principle[key].strip() for key in ("title","description")):
+     errors.append("homepage about principles require title and description")
+     break
+ services_section=home_data.get("servicesSection")
+ if not isinstance(services_section,dict): errors.append("homepage servicesSection must be an object")
+ else:
+  for field in ("eyebrow","heading","highlight","intro"):
+   if not isinstance(services_section.get(field),str) or not services_section[field].strip(): errors.append(f"homepage servicesSection: {field} is required")
+ service_cards=home_data.get("serviceCards")
+ if not isinstance(service_cards,list) or not 1 <= len(service_cards) <= 12: errors.append("homepage serviceCards must contain 1–12 entries")
+ else:
+  service_ids=[item.get("id") for item in service_cards if isinstance(item,dict)]
+  if len(service_ids) != len(service_cards) or len(set(service_ids)) != len(service_ids): errors.append("homepage service card IDs must be unique")
+  for item in service_cards:
+   if not isinstance(item.get("title"),str) or not item["title"].strip() or not isinstance(item.get("description"),str) or not item["description"].strip():
+    errors.append(f"homepage service card {item.get('id','unknown')}: title and description are required")
+   href=item.get("href","")
+   if not isinstance(href,str) or not href.endswith(".html") or not (ROOT/href).is_file():
+    errors.append(f"homepage service card {item.get('id','unknown')}: href must point to an existing local page")
+   image_url=item.get("imageUrl","")
+   if image_url:
+    image_parts=urlsplit(image_url)
+    image_path=image_parts.path.lstrip("/")
+    local_image=not image_parts.scheme and not image_parts.netloc and image_path.startswith("assets/") and (ROOT/image_path).is_file()
+    service_fallbacks={
+     "software":"assets/images/services/software.svg",
+     "ai":"assets/images/services/ai.svg",
+     "blockchain":"assets/images/services/blockchain.svg",
+     "design":"assets/images/services/design.svg",
+     "growth":"assets/images/services/growth.svg",
+     "commerce":"assets/images/services/ecommerce.svg"
+    }
+    fallback=service_fallbacks.get(item.get("id",""))
+    has_fallback=bool(fallback and (ROOT/fallback).is_file())
+    approved_remote=(image_parts.scheme=="https" and image_parts.hostname=="images.pexels.com" and item.get("imageCredit")=="Pexels")
+    if not (local_image or (approved_remote and has_fallback)):
+     errors.append(f"homepage service card {item.get('id','unknown')}: imageUrl must be local or a credited HTTPS Pexels image with a local fallback")
+ ribbon=home_data.get("capabilityRibbon")
+ if not isinstance(ribbon,dict): errors.append("homepage capabilityRibbon must be an object")
+ else:
+  items=ribbon.get("items")
+  if not isinstance(items,list) or not 1 <= len(items) <= 16: errors.append("homepage capabilityRibbon items must contain 1–16 entries")
+  else:
+   for item in items:
+    if not isinstance(item,dict) or not isinstance(item.get("label"),str) or not item["label"].strip():
+     errors.append("homepage capabilityRibbon items require a label")
+     break
+  duration=ribbon.get("durationSeconds",44)
+  if not isinstance(duration,(int,float)) or not 20 <= duration <= 120:
+   errors.append("homepage capabilityRibbon durationSeconds must be between 20 and 120")
  projects=home_data.get("portfolio")
  if not isinstance(projects,list) or not 1 <= len(projects) <= 12: errors.append("homepage portfolio must contain 1–12 entries")
  else:
@@ -158,6 +229,24 @@ try:
     errors.append(f"homepage portfolio item {item.get('id','unknown')}: href must be a local Work/Product detail route")
    elif not (ROOT/href).is_file():
     errors.append(f"homepage portfolio item {item.get('id','unknown')}: local detail route does not exist ({href})")
+   visual=item.get("visualUrl","")
+   if visual:
+    visual_parts=urlsplit(visual)
+    visual_path=visual_parts.path.lstrip("/")
+    local_visual=not visual_parts.scheme and not visual_parts.netloc and visual_path.startswith("assets/") and (ROOT/visual_path).is_file()
+    portfolio_fallbacks={
+     "strideto":"assets/images/portfolio/strideto.svg",
+     "regexlab":"assets/images/portfolio/regexlab.svg",
+     "jotjson":"assets/images/portfolio/jotjson.svg",
+     "siteintel-pulse":"assets/images/portfolio/siteintel.svg",
+     "free-ai-mixer":"assets/images/portfolio/freeaimixer.svg"
+    }
+    fallback=portfolio_fallbacks.get(item.get("id",""))
+    has_fallback=bool(fallback and (ROOT/fallback).is_file())
+    approved_remote=(visual_parts.scheme=="https" and visual_parts.hostname=="images.pexels.com" and item.get("visualCredit")=="Pexels")
+    clearly_illustrative=isinstance(item.get("visualType"),str) and item["visualType"].startswith("representative stock photograph")
+    if not (local_visual or (approved_remote and has_fallback and clearly_illustrative)):
+     errors.append(f"homepage portfolio item {item.get('id','unknown')}: visualUrl must be local or a credited HTTPS Pexels image with a local fallback and illustrative disclosure")
 except Exception as exc:
  errors.append(f"homepage content JSON could not be validated: {exc}")
 # Validate the managed service and project page registry.
@@ -176,8 +265,12 @@ try:
     errors.append(f"service page registry route is missing: services/{slug}.html")
    for field in ("heroImageUrl","heroVideoUrl"):
     url=item.get(field,"")
-    if url and (not isinstance(url,str) or not url.startswith("https://")):
-     errors.append(f"service page {slug}: {field} must use HTTPS")
+    if url:
+     is_https=isinstance(url,str) and url.startswith("https://")
+     local_path=url.lstrip("/") if isinstance(url,str) else ""
+     is_local_image=field=="heroImageUrl" and local_path.startswith("assets/") and (ROOT/local_path).is_file()
+     if not (is_https or is_local_image):
+      errors.append(f"service page {slug}: {field} must use HTTPS or an existing local image asset")
    if not isinstance(item.get("category"),str) or not item["category"].strip():
     errors.append(f"service page {slug}: category is required for service filters")
  projects=page_content.get("projects")
@@ -192,8 +285,12 @@ try:
     errors.append(f"project page registry route is missing: work/{slug}.html")
    for field in ("heroImageUrl","heroVideoUrl"):
     url=item.get(field,"")
-    if url and (not isinstance(url,str) or not url.startswith("https://")):
-     errors.append(f"project page {slug}: {field} must use HTTPS")
+    if url:
+     is_https=isinstance(url,str) and url.startswith("https://")
+     local_path=url.lstrip("/") if isinstance(url,str) else ""
+     is_local_image=field=="heroImageUrl" and local_path.startswith("assets/") and (ROOT/local_path).is_file()
+     if not (is_https or is_local_image):
+      errors.append(f"project page {slug}: {field} must use HTTPS or an existing local image asset")
    previews=item.get("responsivePreviews",{})
    if not isinstance(previews,dict): errors.append(f"project page {slug}: responsivePreviews must be an object")
    else:

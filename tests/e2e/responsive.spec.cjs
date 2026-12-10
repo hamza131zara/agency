@@ -46,7 +46,12 @@ test('key pages do not create document-level horizontal overflow', async ({ page
       const dimensions = await page.evaluate(() => ({
         viewport: window.innerWidth,
         document: document.documentElement.scrollWidth,
-        body: document.body.scrollWidth
+        body: document.body.scrollWidth,
+        overflowElements: Array.from(document.querySelectorAll("body *")).map(el => {
+          const r = el.getBoundingClientRect();
+          const style = getComputedStyle(el);
+          return { tag: el.tagName, className: typeof el.className === "string" ? el.className.slice(0,100) : "", id: el.id, left: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width), position: style.position, display: style.display, overflow: style.overflow };
+        }).filter(x => x.display !== "none" && (x.right > window.innerWidth + 1 || x.left < -1)).slice(0, 12)
       }));
       expect(
         dimensions.document,

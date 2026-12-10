@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-12-09",
+  "lastUpdated": "2026-12-10",
   "campaignSettings": {
     "autoplayMs": 8500,
     "showPagination": true,
@@ -14,12 +14,18 @@
       "heading": "Technology that moves your business forward.",
       "subheading": "Websites. Digital platforms. Android & iOS applications.",
       "description": "We design and build business websites, e-commerce stores, marketplaces, portals, SaaS products and custom applications around your users and operating needs.",
-      "primaryCta": { "label": "Explore software services", "href": "services/software-engineering.html" },
-      "secondaryCta": { "label": "Discuss a project", "href": "contact.html" },
+      "primaryCta": {
+        "label": "Explore software services",
+        "href": "services/software-engineering.html"
+      },
+      "secondaryCta": {
+        "label": "Discuss a project",
+        "href": "contact.html"
+      },
       "media": {
-        "imageUrl": "",
+        "imageUrl": "https://images.pexels.com/photos/7988742/pexels-photo-7988742.jpeg?auto=compress&cs=tinysrgb&w=1600",
         "videoUrl": "",
-        "alt": "Software and mobile product campaign media"
+        "alt": "Stock photograph of a software engineer working with a laptop and code"
       }
     },
     {
@@ -29,12 +35,18 @@
       "heading": "Make intelligent systems useful.",
       "subheading": "AI models. Chatbots. Agents. Connected workflows.",
       "description": "We develop and integrate AI and LLM capabilities, build chatbots and agents, support data annotation and evaluation, and automate well-defined business processes.",
-      "primaryCta": { "label": "Explore AI services", "href": "services/ai-automation.html" },
-      "secondaryCta": { "label": "Discuss an AI project", "href": "contact.html?service=AI%2C%20LLM%20%26%20intelligent%20automation" },
+      "primaryCta": {
+        "label": "Explore AI services",
+        "href": "services/ai-automation.html"
+      },
+      "secondaryCta": {
+        "label": "Discuss an AI project",
+        "href": "contact.html?service=AI%2C%20LLM%20%26%20intelligent%20automation"
+      },
       "media": {
-        "imageUrl": "",
+        "imageUrl": "https://images.pexels.com/photos/17489163/pexels-photo-17489163.jpeg?auto=compress&cs=tinysrgb&w=1600",
         "videoUrl": "",
-        "alt": "AI and intelligent automation campaign media"
+        "alt": "Stock photograph of server infrastructure representing AI and data systems"
       }
     },
     {
@@ -44,12 +56,18 @@
       "heading": "Give your ideas a clear identity.",
       "subheading": "Visual design. Content writing. Content management.",
       "description": "From brand identity and campaign graphics to website copy, product descriptions, editorial planning and content operations, we help keep your communication consistent.",
-      "primaryCta": { "label": "Explore creative services", "href": "services/creative-design.html" },
-      "secondaryCta": { "label": "Discuss a design project", "href": "contact.html?service=Graphic%20design%20%26%20creative%20services" },
+      "primaryCta": {
+        "label": "Explore creative services",
+        "href": "services/creative-design.html"
+      },
+      "secondaryCta": {
+        "label": "Discuss a design project",
+        "href": "contact.html?service=Graphic%20design%20%26%20creative%20services"
+      },
       "media": {
-        "imageUrl": "",
+        "imageUrl": "https://images.pexels.com/photos/7147708/pexels-photo-7147708.jpeg?auto=compress&cs=tinysrgb&w=1600",
         "videoUrl": "",
-        "alt": "Graphic design and content campaign media"
+        "alt": "Stock photograph of a digital designer working with a graphics tablet"
       }
     },
     {
@@ -59,12 +77,18 @@
       "heading": "Help the right audience find you.",
       "subheading": "SEO. AEO. GEO. Google Ads. Meta Ads.",
       "description": "We bring search optimization, useful content, paid campaign management, analytics and conversion improvements into a coordinated growth approach.",
-      "primaryCta": { "label": "Explore digital growth", "href": "services/digital-growth.html" },
-      "secondaryCta": { "label": "Discuss marketing", "href": "contact.html?service=Digital%20marketing%20%26%20growth" },
+      "primaryCta": {
+        "label": "Explore digital growth",
+        "href": "services/digital-growth.html"
+      },
+      "secondaryCta": {
+        "label": "Discuss marketing",
+        "href": "contact.html?service=Digital%20marketing%20%26%20growth"
+      },
       "media": {
-        "imageUrl": "",
+        "imageUrl": "https://images.pexels.com/photos/6120209/pexels-photo-6120209.jpeg?auto=compress&cs=tinysrgb&w=1600",
         "videoUrl": "",
-        "alt": "Digital marketing and search campaign media"
+        "alt": "Stock photograph of a laptop with analytics charts on a desk"
       }
     },
     {
@@ -74,12 +98,18 @@
       "heading": "Make every store operation count.",
       "subheading": "Store management. Product research. Virtual assistance.",
       "description": "We support e-commerce stores and marketplace teams with product hunting, catalogue management, listings, advertising coordination and day-to-day virtual assistant services.",
-      "primaryCta": { "label": "Explore commerce services", "href": "services/ecommerce-operations.html" },
-      "secondaryCta": { "label": "Discuss store operations", "href": "contact.html?service=E-commerce%20%26%20marketplace%20operations" },
+      "primaryCta": {
+        "label": "Explore commerce services",
+        "href": "services/ecommerce-operations.html"
+      },
+      "secondaryCta": {
+        "label": "Discuss store operations",
+        "href": "contact.html?service=E-commerce%20%26%20marketplace%20operations"
+      },
       "media": {
-        "imageUrl": "",
+        "imageUrl": "https://images.pexels.com/photos/34221998/pexels-photo-34221998.jpeg?auto=compress&cs=tinysrgb&w=1600",
         "videoUrl": "",
-        "alt": "E-commerce and marketplace operations campaign media"
+        "alt": "Stock photograph of a warehouse and ecommerce fulfilment boxes"
       }
     },
     {
@@ -89,12 +119,18 @@
       "heading": "Build connected decentralized products.",
       "subheading": "Smart contracts. DApps. On-chain integrations.",
       "description": "We engineer blockchain applications, smart contracts, decentralized governance and wallet-connected product experiences with careful testing and clear delivery boundaries.",
-      "primaryCta": { "label": "Explore blockchain services", "href": "services/blockchain-web3.html" },
-      "secondaryCta": { "label": "Discuss a Web3 project", "href": "contact.html?service=Blockchain%20%26%20Web3" },
+      "primaryCta": {
+        "label": "Explore blockchain services",
+        "href": "services/blockchain-web3.html"
+      },
+      "secondaryCta": {
+        "label": "Discuss a Web3 project",
+        "href": "contact.html?service=Blockchain%20%26%20Web3"
+      },
       "media": {
-        "imageUrl": "",
+        "imageUrl": "https://images.pexels.com/photos/5408005/pexels-photo-5408005.jpeg?auto=compress&cs=tinysrgb&w=1600",
         "videoUrl": "",
-        "alt": "Blockchain and Web3 campaign media"
+        "alt": "Stock photograph of modern server infrastructure representing blockchain and Web3"
       }
     }
   ],
@@ -107,7 +143,12 @@
       "statusTone": "owner",
       "summary": "A career and education opportunity platform connecting jobs, scholarships, admissions and career resources.",
       "evidence": "Current workflow smoke testing and fresh current-brand interface captures remain pending.",
-      "href": "work/strideto.html"
+      "href": "work/strideto.html",
+      "technologies": [],
+      "visualUrl": "https://images.pexels.com/photos/6549856/pexels-photo-6549856.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "visualAlt": "Representative Pexels stock photograph illustrating the STRIDETO project category; not a screenshot of the product or proof of delivery.",
+      "visualCredit": "Pexels",
+      "visualType": "representative stock photograph; not a product screenshot or client evidence"
     },
     {
       "id": "regexlab",
@@ -117,7 +158,16 @@
       "statusTone": "pending",
       "summary": "A browser-based regular-expression testing and learning tool for inspecting matches and iterating on patterns.",
       "evidence": "A public browser-tool reference exists in the source records; the current release and monetization model remains an owner decision.",
-      "href": "work/regexlab.html"
+      "href": "work/regexlab.html",
+      "technologies": [
+        "TypeScript",
+        "Playwright",
+        "GitHub Pages"
+      ],
+      "visualUrl": "https://images.pexels.com/photos/34804005/pexels-photo-34804005.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "visualAlt": "Representative Pexels stock photograph illustrating the RegexLab project category; not a screenshot of the product or proof of delivery.",
+      "visualCredit": "Pexels",
+      "visualType": "representative stock photograph; not a product screenshot or client evidence"
     },
     {
       "id": "jotjson",
@@ -127,7 +177,20 @@
       "statusTone": "pending",
       "summary": "A local-first JSON toolkit and learning playground for working with structured data in the browser.",
       "evidence": "A public browser-tool reference exists in the source records; the current release and monetization model remains an owner decision.",
-      "href": "work/jotjson.html"
+      "href": "work/jotjson.html",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "CodeMirror",
+        "Vitest",
+        "Playwright"
+      ],
+      "visualUrl": "https://images.pexels.com/photos/17489163/pexels-photo-17489163.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "visualAlt": "Representative Pexels stock photograph illustrating the JotJSON project category; not a screenshot of the product or proof of delivery.",
+      "visualCredit": "Pexels",
+      "visualType": "representative stock photograph; not a product screenshot or client evidence"
     },
     {
       "id": "siteintel-pulse",
@@ -137,7 +200,16 @@
       "statusTone": "development",
       "summary": "An evidence-driven website intelligence and growth-audit platform under development.",
       "evidence": "The public static showcase is not the full interactive scanner. The complete scanner requires a separate Node.js host.",
-      "href": "work/siteintel-pulse.html"
+      "href": "work/siteintel-pulse.html",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "SQLite"
+      ],
+      "visualUrl": "https://images.pexels.com/photos/6120209/pexels-photo-6120209.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "visualAlt": "Representative Pexels stock photograph illustrating the SiteIntel Pulse project category; not a screenshot of the product or proof of delivery.",
+      "visualCredit": "Pexels",
+      "visualType": "representative stock photograph; not a product screenshot or client evidence"
     },
     {
       "id": "free-ai-mixer",
@@ -147,7 +219,176 @@
       "statusTone": "development",
       "summary": "A creative AI workflow concept for provider integrations, media-generation jobs and transparent workflow states.",
       "evidence": "A hosted public application and working generation endpoint are not confirmed.",
-      "href": "work/free-ai-mixer.html"
+      "href": "work/free-ai-mixer.html",
+      "technologies": [],
+      "visualUrl": "https://images.pexels.com/photos/7147708/pexels-photo-7147708.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "visualAlt": "Representative Pexels stock photograph illustrating the Free AI Mixer project category; not a screenshot of the product or proof of delivery.",
+      "visualCredit": "Pexels",
+      "visualType": "representative stock photograph; not a product screenshot or client evidence"
     }
-  ]
+  ],
+  "about": {
+    "enabled": true,
+    "eyebrow": "00 / ABOUT US",
+    "heading": "Technology should move the work",
+    "highlight": "forward.",
+    "lead": "Software Damage Control (SDC) brings engineering, AI, design, digital growth and commerce capabilities together to solve practical business problems.",
+    "body": "From a first website or mobile app to connected workflows and ongoing platform improvements, we shape each engagement around its goals, users, constraints and operating context.",
+    "galleryNote": "Representative stock photography from Pexels — these are not portraits of SDC employees.",
+    "ctaLabel": "How we work",
+    "ctaHref": "approach.html",
+    "principles": [
+      {
+        "number": "01",
+        "title": "Understand the goal",
+        "description": "Start with the problem and the people using the solution."
+      },
+      {
+        "number": "02",
+        "title": "Connect the right skills",
+        "description": "Bring engineering, intelligence, creative and growth work together."
+      },
+      {
+        "number": "03",
+        "title": "Deliver with clarity",
+        "description": "Keep scope, decisions, progress and evidence visible."
+      }
+    ],
+    "galleryImages": [
+      {
+        "url": "https://images.pexels.com/photos/7674640/pexels-photo-7674640.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "alt": "Representative stock photograph of colleagues discussing a project in an office"
+      },
+      {
+        "url": "https://images.pexels.com/photos/7889241/pexels-photo-7889241.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "alt": "Representative stock photograph of a small team collaborating around a laptop"
+      },
+      {
+        "url": "https://images.pexels.com/photos/8636606/pexels-photo-8636606.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "alt": "Representative stock photograph of a collaborative planning session"
+      },
+      {
+        "url": "https://images.pexels.com/photos/6340615/pexels-photo-6340615.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "alt": "Representative stock photograph of colleagues reviewing digital work together"
+      }
+    ]
+  },
+  "serviceCards": [
+    {
+      "id": "software",
+      "enabled": true,
+      "eyebrow": "S / 01 · BUILD",
+      "title": "Software, Websites & Mobile Apps",
+      "description": "Business websites, e-commerce, SaaS, portals, APIs and Android or iOS applications.",
+      "detail": "Explore software services",
+      "href": "services/software-engineering.html",
+      "imageUrl": "https://images.pexels.com/photos/7988742/pexels-photo-7988742.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "imageAlt": "Representative Pexels stock photograph illustrating Software, Websites & Mobile Apps; not a client endorsement or delivery photograph.",
+      "imageCredit": "Pexels"
+    },
+    {
+      "id": "ai",
+      "enabled": true,
+      "eyebrow": "S / 02 · INTELLIGENCE",
+      "title": "AI, LLMs & Automation",
+      "description": "AI integrations, chatbots, agents, RAG, model evaluation and practical business workflows.",
+      "detail": "Explore AI services",
+      "href": "services/ai-automation.html",
+      "imageUrl": "https://images.pexels.com/photos/17489163/pexels-photo-17489163.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "imageAlt": "Representative Pexels stock photograph illustrating AI, LLMs & Automation; not a client endorsement or delivery photograph.",
+      "imageCredit": "Pexels"
+    },
+    {
+      "id": "blockchain",
+      "enabled": true,
+      "eyebrow": "S / 03 · DECENTRALIZED",
+      "title": "Blockchain & Web3",
+      "description": "Smart contracts, DApps, wallet connections, token utilities and on-chain product integrations.",
+      "detail": "Explore Web3 services",
+      "href": "services/blockchain-web3.html",
+      "imageUrl": "https://images.pexels.com/photos/5408005/pexels-photo-5408005.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "imageAlt": "Representative Pexels stock photograph illustrating Blockchain & Web3; not a client endorsement or delivery photograph.",
+      "imageCredit": "Pexels"
+    },
+    {
+      "id": "design",
+      "enabled": true,
+      "eyebrow": "S / 04 · CREATIVE",
+      "title": "Graphic Design & Content",
+      "description": "Brand identity, UI/UX, creative assets, copywriting and content operations.",
+      "detail": "Explore creative services",
+      "href": "services/creative-design.html",
+      "imageUrl": "https://images.pexels.com/photos/7147708/pexels-photo-7147708.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "imageAlt": "Representative Pexels stock photograph illustrating Graphic Design & Content; not a client endorsement or delivery photograph.",
+      "imageCredit": "Pexels"
+    },
+    {
+      "id": "growth",
+      "enabled": true,
+      "eyebrow": "S / 05 · GROWTH",
+      "title": "Digital Marketing & Growth",
+      "description": "SEO, AEO, GEO, search content, Google Ads, Meta Ads and performance reporting.",
+      "detail": "Explore growth services",
+      "href": "services/digital-growth.html",
+      "imageUrl": "https://images.pexels.com/photos/6120209/pexels-photo-6120209.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "imageAlt": "Representative Pexels stock photograph illustrating Digital Marketing & Growth; not a client endorsement or delivery photograph.",
+      "imageCredit": "Pexels"
+    },
+    {
+      "id": "commerce",
+      "enabled": true,
+      "eyebrow": "S / 06 · COMMERCE",
+      "title": "E-commerce & Marketplace Operations",
+      "description": "Amazon, eBay, Walmart, Shopify and Temu store support, listings and virtual assistance.",
+      "detail": "Explore commerce services",
+      "href": "services/ecommerce-operations.html",
+      "imageUrl": "https://images.pexels.com/photos/34221998/pexels-photo-34221998.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "imageAlt": "Representative Pexels stock photograph illustrating E-commerce & Marketplace Operations; not a client endorsement or delivery photograph.",
+      "imageCredit": "Pexels"
+    }
+  ],
+  "capabilityRibbon": {
+    "enabled": true,
+    "durationSeconds": 44,
+    "items": [
+      {
+        "value": "06",
+        "label": "Core service areas"
+      },
+      {
+        "label": "Web · Android · iOS"
+      },
+      {
+        "label": "AI · LLM · Agents · MCP"
+      },
+      {
+        "label": "UI/UX · Design · Content"
+      },
+      {
+        "label": "SEO · AEO · GEO · Ads"
+      },
+      {
+        "label": "Amazon · eBay · Walmart · Temu"
+      },
+      {
+        "value": "05",
+        "label": "Portfolio records"
+      },
+      {
+        "label": "New project consultations"
+      }
+    ]
+  },
+  "servicesSection": {
+    "enabled": true,
+    "eyebrow": "01 / WHAT WE DO",
+    "heading": "Connected skills.",
+    "highlight": "Clear delivery.",
+    "intro": "Six connected service areas — built to work independently or combine around your goals, users and operating needs."
+  },
+  "imageSourceNotes": {
+    "provider": "Pexels",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "Photographs are representative stock imagery, not SDC staff portraits, client endorsements, delivery evidence or product screenshots. Replace with approved original SDC/team/product photography when supplied."
+  }
 }

@@ -69,3 +69,13 @@ R7 is not merged or production deployed. Production domain/DNS, backend credenti
 - Extended the existing Playwright homepage suite to assert computed campaign background/display, metric-band background, desktop four-column counters, mobile two-column counters, viewport-height hero sizing and bounded fallback brand-art dimensions.
 - Production remains unchanged until the repair PR is reviewed, merged and the main deployment is verified.
 - The Playwright suite then exposed a pre-existing 320px service-map collision after the styles were restored. Increased the mobile map stage to 470px and spread its three card rows to 42%, 63% and 84% so the Graphic Design, E-commerce and Web3 cards clear the hub and neighboring cards.
+
+
+## Homepage cleanup and navigation refinement (10 December 2026)
+
+- Removed the post-counter `Six connected disciplines / One coordinated team` 3D map section from the homepage. The page sequence is now full-screen campaign hero, animated counter band, then the primary Services section.
+- Increased top-navigation labels to 14px on desktop and 14px in the expanded mobile menu (12px at compact desktop/tablet widths).
+- Added a short animated blue underline for hover, keyboard focus and current-page navigation states.
+- Removed decorative directional glyphs from public copy, links, cards and buttons using the site-wide copy cleanup. FAQ blocks are explicitly excluded so their existing disclosure indicators/content remain intact.
+- Changed the chatbot send control to a readable `Send` label and removed arrows from its brief action.
+- Removed obsolete Playwright tests for the retired homepage map and added regression coverage for section removal, hero-to-counter adjacency, navigation sizing/hover and arrow cleanup with an FAQ-preservation probe.
