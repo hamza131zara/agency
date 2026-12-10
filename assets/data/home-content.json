@@ -206,5 +206,133 @@
       "href": "work/free-ai-mixer.html",
       "technologies": []
     }
-  ]
+  ],
+  "about": {
+    "enabled": true,
+    "eyebrow": "00 / ABOUT US",
+    "heading": "Technology should move the work",
+    "highlight": "forward.",
+    "lead": "Software Damage Control (SDC) brings engineering, AI, design, digital growth and commerce capabilities together to solve practical business problems.",
+    "body": "From a first website or mobile app to connected workflows and ongoing platform improvements, we shape each engagement around its goals, users, constraints and operating context.",
+    "galleryNote": "Illustrative collaboration artwork",
+    "ctaLabel": "How we work",
+    "ctaHref": "approach.html",
+    "principles": [
+      {
+        "number": "01",
+        "title": "Understand the goal",
+        "description": "Start with the problem and the people using the solution."
+      },
+      {
+        "number": "02",
+        "title": "Connect the right skills",
+        "description": "Bring engineering, intelligence, creative and growth work together."
+      },
+      {
+        "number": "03",
+        "title": "Deliver with clarity",
+        "description": "Keep scope, decisions, progress and evidence visible."
+      }
+    ]
+  },
+  "serviceCards": [
+    {
+      "id": "software",
+      "enabled": true,
+      "eyebrow": "S / 01 · BUILD",
+      "title": "Software, Websites & Mobile Apps",
+      "description": "Business websites, e-commerce, SaaS, portals, APIs and Android or iOS applications.",
+      "detail": "Explore software services",
+      "href": "services/software-engineering.html",
+      "imageUrl": "/assets/images/services/software.svg",
+      "imageAlt": "Illustrative software engineering artwork"
+    },
+    {
+      "id": "ai",
+      "enabled": true,
+      "eyebrow": "S / 02 · INTELLIGENCE",
+      "title": "AI, LLMs & Automation",
+      "description": "AI integrations, chatbots, agents, RAG, model evaluation and practical business workflows.",
+      "detail": "Explore AI services",
+      "href": "services/ai-automation.html",
+      "imageUrl": "/assets/images/services/ai.svg",
+      "imageAlt": "Illustrative artificial intelligence artwork"
+    },
+    {
+      "id": "blockchain",
+      "enabled": true,
+      "eyebrow": "S / 03 · DECENTRALIZED",
+      "title": "Blockchain & Web3",
+      "description": "Smart contracts, DApps, wallet connections, token utilities and on-chain product integrations.",
+      "detail": "Explore Web3 services",
+      "href": "services/blockchain-web3.html",
+      "imageUrl": "/assets/images/services/blockchain.svg",
+      "imageAlt": "Illustrative blockchain network artwork"
+    },
+    {
+      "id": "design",
+      "enabled": true,
+      "eyebrow": "S / 04 · CREATIVE",
+      "title": "Graphic Design & Content",
+      "description": "Brand identity, UI/UX, creative assets, copywriting and content operations.",
+      "detail": "Explore creative services",
+      "href": "services/creative-design.html",
+      "imageUrl": "/assets/images/services/design.svg",
+      "imageAlt": "Illustrative graphic and UI design artwork"
+    },
+    {
+      "id": "growth",
+      "enabled": true,
+      "eyebrow": "S / 05 · GROWTH",
+      "title": "Digital Marketing & Growth",
+      "description": "SEO, AEO, GEO, search content, Google Ads, Meta Ads and performance reporting.",
+      "detail": "Explore growth services",
+      "href": "services/digital-growth.html",
+      "imageUrl": "/assets/images/services/growth.svg",
+      "imageAlt": "Illustrative growth analytics artwork"
+    },
+    {
+      "id": "commerce",
+      "enabled": true,
+      "eyebrow": "S / 06 · COMMERCE",
+      "title": "E-commerce & Marketplace Operations",
+      "description": "Amazon, eBay, Walmart, Shopify and Temu store support, listings and virtual assistance.",
+      "detail": "Explore commerce services",
+      "href": "services/ecommerce-operations.html",
+      "imageUrl": "/assets/images/services/ecommerce.svg",
+      "imageAlt": "Illustrative e-commerce operations artwork"
+    }
+  ],
+  "capabilityRibbon": {
+    "enabled": true,
+    "durationSeconds": 44,
+    "items": [
+      {
+        "value": "06",
+        "label": "Core service areas"
+      },
+      {
+        "label": "Web · Android · iOS"
+      },
+      {
+        "label": "AI · LLM · Agents · MCP"
+      },
+      {
+        "label": "UI/UX · Design · Content"
+      },
+      {
+        "label": "SEO · AEO · GEO · Ads"
+      },
+      {
+        "label": "Amazon · eBay · Walmart · Temu"
+      },
+      {
+        "value": "05",
+        "label": "Portfolio records"
+      },
+      {
+        "label": "New project consultations"
+      }
+    ]
+  }
 }
