@@ -41,8 +41,10 @@
     const videoUrl = typeof content.heroVideoUrl === "string" ? content.heroVideoUrl.trim() : "";
     const safe = value => {
       try {
-        const url = new URL(value);
-        return url.protocol === "https:" && !url.username && !url.password ? url.href : "";
+        const url = new URL(value, window.location.origin);
+        const localAsset = url.origin === window.location.origin && url.pathname.startsWith("/assets/");
+        const remoteAsset = url.protocol === "https:" && !url.username && !url.password;
+        return localAsset || remoteAsset ? url.href : "";
       } catch { return ""; }
     };
     if (safe(imageUrl)) {
@@ -52,6 +54,16 @@
       image.alt = content.heroAlt || "";
       image.loading = "eager";
       image.decoding = "async";
+      if (imageUrl.startsWith("/assets/images/sdc-photo-atlas")) {
+        const atlasIndex = Math.max(0, Math.min(9, Number(content.heroImageIndex) || 0));
+        image.style.width = "200%";
+        image.style.height = "500%";
+        image.style.maxWidth = "none";
+        image.style.right = "auto";
+        image.style.bottom = "auto";
+        image.style.objectFit = "fill";
+        image.style.transform = "translate(" + (atlasIndex % 2 ? "-50%" : "0") + ",-" + (Math.floor(atlasIndex / 2) * 20) + "%)";
+      }
       image.addEventListener("load", () => image.classList.add("is-ready"), { once: true });
       host.appendChild(image);
       if (safe(videoUrl) && !reduceMotion) {
