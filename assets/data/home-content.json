@@ -23,9 +23,9 @@
         "href": "contact.html"
       },
       "media": {
-        "imageUrl": "/assets/images/sdc-photo-atlas.webp",
+        "imageUrl": "https://images.pexels.com/photos/7988742/pexels-photo-7988742.jpeg?auto=compress&cs=tinysrgb&w=1600",
         "videoUrl": "",
-        "alt": "Photorealistic software development workspace",
+        "alt": "Stock photograph of a software engineer working with a laptop and code",
         "imageIndex": 0
       }
     },
@@ -45,9 +45,9 @@
         "href": "contact.html?service=AI%2C%20LLM%20%26%20intelligent%20automation"
       },
       "media": {
-        "imageUrl": "/assets/images/sdc-photo-atlas.webp",
+        "imageUrl": "https://images.pexels.com/photos/17489163/pexels-photo-17489163.jpeg?auto=compress&cs=tinysrgb&w=1600",
         "videoUrl": "",
-        "alt": "Photorealistic AI and data engineering workspace",
+        "alt": "Stock photograph of server infrastructure representing AI and data systems",
         "imageIndex": 1
       }
     },
@@ -67,9 +67,9 @@
         "href": "contact.html?service=Graphic%20design%20%26%20creative%20services"
       },
       "media": {
-        "imageUrl": "/assets/images/sdc-photo-atlas.webp",
+        "imageUrl": "https://images.pexels.com/photos/7147708/pexels-photo-7147708.jpeg?auto=compress&cs=tinysrgb&w=1600",
         "videoUrl": "",
-        "alt": "Photorealistic creative design studio desk",
+        "alt": "Stock photograph of a digital designer working with a graphics tablet",
         "imageIndex": 3
       }
     },
@@ -89,9 +89,9 @@
         "href": "contact.html?service=Digital%20marketing%20%26%20growth"
       },
       "media": {
-        "imageUrl": "/assets/images/sdc-photo-atlas.webp",
+        "imageUrl": "https://images.pexels.com/photos/6120209/pexels-photo-6120209.jpeg?auto=compress&cs=tinysrgb&w=1600",
         "videoUrl": "",
-        "alt": "Photorealistic marketing analytics workspace",
+        "alt": "Stock photograph of a laptop with analytics charts on a desk",
         "imageIndex": 4
       }
     },
@@ -111,9 +111,9 @@
         "href": "contact.html?service=E-commerce%20%26%20marketplace%20operations"
       },
       "media": {
-        "imageUrl": "/assets/images/sdc-photo-atlas.webp",
+        "imageUrl": "https://images.pexels.com/photos/34221998/pexels-photo-34221998.jpeg?auto=compress&cs=tinysrgb&w=1600",
         "videoUrl": "",
-        "alt": "Photorealistic ecommerce fulfilment workspace",
+        "alt": "Stock photograph of a warehouse and ecommerce fulfilment boxes",
         "imageIndex": 5
       }
     },
@@ -133,9 +133,9 @@
         "href": "contact.html?service=Blockchain%20%26%20Web3"
       },
       "media": {
-        "imageUrl": "/assets/images/sdc-photo-atlas.webp",
+        "imageUrl": "https://images.pexels.com/photos/5408005/pexels-photo-5408005.jpeg?auto=compress&cs=tinysrgb&w=1600",
         "videoUrl": "",
-        "alt": "Photorealistic technology infrastructure workspace",
+        "alt": "Stock photograph of modern server infrastructure representing blockchain and Web3",
         "imageIndex": 2
       }
     }
@@ -151,8 +151,11 @@
       "evidence": "Current workflow smoke testing and fresh current-brand interface captures remain pending.",
       "href": "work/strideto.html",
       "technologies": [],
-      "visualUrl": "/assets/images/sdc-photo-atlas.webp",
-      "visualIndex": 0
+      "visualUrl": "https://images.pexels.com/photos/6549856/pexels-photo-6549856.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "visualIndex": 0,
+      "visualAlt": "Student using a laptop and books, representing education and career discovery",
+      "visualCredit": "Pexels",
+      "visualType": "representative stock photograph; not a product screenshot"
     },
     {
       "id": "regexlab",
@@ -168,8 +171,11 @@
         "Playwright",
         "GitHub Pages"
       ],
-      "visualUrl": "/assets/images/sdc-photo-atlas.webp",
-      "visualIndex": 0
+      "visualUrl": "https://images.pexels.com/photos/34804005/pexels-photo-34804005.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "visualIndex": 0,
+      "visualAlt": "Close-up of a laptop displaying code and data analysis software, not a RegexLab screenshot",
+      "visualCredit": "Pexels",
+      "visualType": "representative stock photograph; not a product screenshot"
     },
     {
       "id": "jotjson",
@@ -189,8 +195,11 @@
         "Vitest",
         "Playwright"
       ],
-      "visualUrl": "/assets/images/sdc-photo-atlas.webp",
-      "visualIndex": 1
+      "visualUrl": "https://images.pexels.com/photos/17489163/pexels-photo-17489163.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "visualIndex": 1,
+      "visualAlt": "Server and data infrastructure representing structured data tooling, not a JotJSON screenshot",
+      "visualCredit": "Pexels",
+      "visualType": "representative stock photograph; not a product screenshot"
     },
     {
       "id": "siteintel-pulse",
@@ -206,8 +215,11 @@
         "TypeScript",
         "SQLite"
       ],
-      "visualUrl": "/assets/images/sdc-photo-atlas.webp",
-      "visualIndex": 4
+      "visualUrl": "https://images.pexels.com/photos/6120209/pexels-photo-6120209.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "visualIndex": 4,
+      "visualAlt": "Laptop with data analysis charts representing website intelligence, not a SiteIntel Pulse screenshot",
+      "visualCredit": "Pexels",
+      "visualType": "representative stock photograph; not a product screenshot"
     },
     {
       "id": "free-ai-mixer",
@@ -219,8 +231,11 @@
       "evidence": "A hosted public application and working generation endpoint are not confirmed.",
       "href": "work/free-ai-mixer.html",
       "technologies": [],
-      "visualUrl": "/assets/images/sdc-photo-atlas.webp",
-      "visualIndex": 3
+      "visualUrl": "https://images.pexels.com/photos/7147708/pexels-photo-7147708.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "visualIndex": 3,
+      "visualAlt": "Designer working with a graphics tablet representing creative AI tools, not a Free AI Mixer screenshot",
+      "visualCredit": "Pexels",
+      "visualType": "representative stock photograph; not a product screenshot"
     }
   ],
   "about": {
@@ -230,7 +245,7 @@
     "highlight": "forward.",
     "lead": "Software Damage Control (SDC) brings engineering, AI, design, digital growth and commerce capabilities together to solve practical business problems.",
     "body": "From a first website or mobile app to connected workflows and ongoing platform improvements, we shape each engagement around its goals, users, constraints and operating context.",
-    "galleryNote": "AI-generated illustrative studio imagery — the people shown are not presented as SDC employees.",
+    "galleryNote": "Representative stock photography from Pexels — these are not portraits of SDC employees.",
     "ctaLabel": "How we work",
     "ctaHref": "approach.html",
     "principles": [
@@ -250,8 +265,24 @@
         "description": "Keep scope, decisions, progress and evidence visible."
       }
     ],
-    "galleryImageUrl": "/assets/images/sdc-photo-atlas.webp",
-    "galleryImageStartIndex": 6
+    "galleryImages": [
+      {
+        "url": "https://images.pexels.com/photos/7674640/pexels-photo-7674640.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "alt": "Representative stock photograph of colleagues discussing a project in an office"
+      },
+      {
+        "url": "https://images.pexels.com/photos/7889241/pexels-photo-7889241.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "alt": "Representative stock photograph of a small team collaborating around a laptop"
+      },
+      {
+        "url": "https://images.pexels.com/photos/8636606/pexels-photo-8636606.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "alt": "Representative stock photograph of a collaborative planning session"
+      },
+      {
+        "url": "https://images.pexels.com/photos/6340615/pexels-photo-6340615.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "alt": "Representative stock photograph of colleagues reviewing digital work together"
+      }
+    ]
   },
   "serviceCards": [
     {
@@ -262,9 +293,10 @@
       "description": "Business websites, e-commerce, SaaS, portals, APIs and Android or iOS applications.",
       "detail": "Explore software services",
       "href": "services/software-engineering.html",
-      "imageUrl": "/assets/images/sdc-photo-atlas.webp",
-      "imageAlt": "AI-generated illustrative image for Software, Websites & Mobile Apps",
-      "imageIndex": 0
+      "imageUrl": "https://images.pexels.com/photos/7988742/pexels-photo-7988742.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "imageAlt": "Representative stock photograph illustrating Software, Websites & Mobile Apps",
+      "imageIndex": 0,
+      "imageCredit": "Pexels"
     },
     {
       "id": "ai",
@@ -274,9 +306,10 @@
       "description": "AI integrations, chatbots, agents, RAG, model evaluation and practical business workflows.",
       "detail": "Explore AI services",
       "href": "services/ai-automation.html",
-      "imageUrl": "/assets/images/sdc-photo-atlas.webp",
-      "imageAlt": "AI-generated illustrative image for AI, LLMs & Automation",
-      "imageIndex": 1
+      "imageUrl": "https://images.pexels.com/photos/17489163/pexels-photo-17489163.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "imageAlt": "Representative stock photograph illustrating AI, LLMs & Automation",
+      "imageIndex": 1,
+      "imageCredit": "Pexels"
     },
     {
       "id": "blockchain",
@@ -286,9 +319,10 @@
       "description": "Smart contracts, DApps, wallet connections, token utilities and on-chain product integrations.",
       "detail": "Explore Web3 services",
       "href": "services/blockchain-web3.html",
-      "imageUrl": "/assets/images/sdc-photo-atlas.webp",
-      "imageAlt": "AI-generated illustrative image for Blockchain & Web3",
-      "imageIndex": 2
+      "imageUrl": "https://images.pexels.com/photos/5408005/pexels-photo-5408005.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "imageAlt": "Representative stock photograph illustrating Blockchain & Web3",
+      "imageIndex": 2,
+      "imageCredit": "Pexels"
     },
     {
       "id": "design",
@@ -298,9 +332,10 @@
       "description": "Brand identity, UI/UX, creative assets, copywriting and content operations.",
       "detail": "Explore creative services",
       "href": "services/creative-design.html",
-      "imageUrl": "/assets/images/sdc-photo-atlas.webp",
-      "imageAlt": "AI-generated illustrative image for Graphic Design & Content",
-      "imageIndex": 3
+      "imageUrl": "https://images.pexels.com/photos/7147708/pexels-photo-7147708.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "imageAlt": "Representative stock photograph illustrating Graphic Design & Content",
+      "imageIndex": 3,
+      "imageCredit": "Pexels"
     },
     {
       "id": "growth",
@@ -310,9 +345,10 @@
       "description": "SEO, AEO, GEO, search content, Google Ads, Meta Ads and performance reporting.",
       "detail": "Explore growth services",
       "href": "services/digital-growth.html",
-      "imageUrl": "/assets/images/sdc-photo-atlas.webp",
-      "imageAlt": "AI-generated illustrative image for Digital Marketing & Growth",
-      "imageIndex": 4
+      "imageUrl": "https://images.pexels.com/photos/6120209/pexels-photo-6120209.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "imageAlt": "Representative stock photograph illustrating Digital Marketing & Growth",
+      "imageIndex": 4,
+      "imageCredit": "Pexels"
     },
     {
       "id": "commerce",
@@ -322,9 +358,10 @@
       "description": "Amazon, eBay, Walmart, Shopify and Temu store support, listings and virtual assistance.",
       "detail": "Explore commerce services",
       "href": "services/ecommerce-operations.html",
-      "imageUrl": "/assets/images/sdc-photo-atlas.webp",
-      "imageAlt": "AI-generated illustrative image for E-commerce & Marketplace Operations",
-      "imageIndex": 5
+      "imageUrl": "https://images.pexels.com/photos/34221998/pexels-photo-34221998.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "imageAlt": "Representative stock photograph illustrating E-commerce & Marketplace Operations",
+      "imageIndex": 5,
+      "imageCredit": "Pexels"
     }
   ],
   "capabilityRibbon": {
@@ -365,5 +402,10 @@
     "heading": "Connected skills.",
     "highlight": "Clear delivery.",
     "intro": "Six connected service areas — built to work independently or combine around your goals, users and operating needs."
+  },
+  "imageSourceNotes": {
+    "provider": "Pexels",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "Photographs are representative stock imagery, not SDC staff portraits, client endorsements, delivery evidence or product screenshots. Replace with approved original SDC/team/product photography when supplied."
   }
 }
