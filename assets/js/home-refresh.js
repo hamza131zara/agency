@@ -14,6 +14,7 @@
   const secondary = document.querySelector("#sdc-campaign-secondary");
   const status = document.querySelector("#sdc-campaign-status");
   const portfolioGrid = document.querySelector("#sh-portfolio-grid");
+  const portfolioProgress = document.querySelector("#sh-project-progress");
   const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
   let campaigns = [];
   let dots = [];
@@ -199,7 +200,7 @@
   }
 
   function renderPortfolio(items) {
-    if (!portfolioGrid || !Array.isArray(items) || !items.length) return;
+    if (!portfolioGrid || !portfolioProgress || !Array.isArray(items) || !items.length) return;
     const valid = items.slice(0, 5).filter(item =>
       item && typeof item.name === "string" &&
       typeof item.summary === "string" &&
@@ -215,6 +216,7 @@
       "siteintel-pulse": "/assets/images/portfolio/siteintel.svg",
       "free-ai-mixer": "/assets/images/portfolio/freeaimixer.svg"
     };
+    const progressFragment = document.createDocumentFragment();
 
     valid.forEach((item, index) => {
       const slug = String(item.id || item.name).toLowerCase().replace(/[^a-z0-9-]+/g, "-");
@@ -283,37 +285,35 @@
       const art = document.createElement("img");
       art.src = artwork;
       art.alt = "Illustrative artwork for " + String(item.name).slice(0, 80);
-      art.loading = "lazy";
+      art.loading = index === 0 ? "eager" : "lazy";
       art.decoding = "async";
       visual.appendChild(art);
 
       panel.append(copy, visual);
 
-      const progress = document.createElement("nav");
-      progress.className = "sh-project-progress";
-      progress.setAttribute("aria-label", "Choose a featured project");
-      valid.forEach((candidate, targetIndex) => {
-        const targetSlug = String(candidate.id || candidate.name).toLowerCase().replace(/[^a-z0-9-]+/g, "-");
-        const button = document.createElement("button");
-        button.type = "button";
-        button.dataset.projectTarget = targetSlug;
-        button.textContent = String(targetIndex + 1).padStart(2, "0");
-        button.setAttribute("aria-label", "Show project " + (targetIndex + 1) + ": " + candidate.name);
-        button.setAttribute("aria-current", targetIndex === 0 ? "true" : "false");
-        progress.appendChild(button);
-      });
-
       const count = document.createElement("span");
       count.className = "sh-project-count";
       count.textContent = String(index + 1).padStart(2, "0") + " / " + String(valid.length).padStart(2, "0");
-      stage.append(count, panel, progress);
+      stage.append(count, panel);
       fragment.appendChild(stage);
+
+      const progressButton = document.createElement("button");
+      progressButton.type = "button";
+      progressButton.dataset.projectTarget = slug;
+      progressButton.dataset.projectIndex = String(index);
+      const number = String(index + 1).padStart(2, "0");
+      progressButton.textContent = number;
+      progressButton.setAttribute("aria-label", number + " " + String(item.name).slice(0, 80));
+      progressButton.setAttribute("aria-controls", stage.id);
+      progressButton.setAttribute("aria-current", index === 0 ? "true" : "false");
+      progressFragment.appendChild(progressButton);
     });
 
     portfolioGrid.replaceChildren(fragment);
+    portfolioProgress.replaceChildren(progressFragment);
 
     const stages = Array.from(portfolioGrid.querySelectorAll("[data-project-slide]"));
-    const allButtons = Array.from(portfolioGrid.querySelectorAll("[data-project-target]"));
+    const allButtons = Array.from(portfolioProgress.querySelectorAll("[data-project-target]"));
     const setActive = slug => {
       stages.forEach(stage => stage.classList.toggle("is-active", stage.dataset.projectSlide === slug));
       allButtons.forEach(button => {
@@ -324,7 +324,11 @@
     allButtons.forEach(button => {
       button.addEventListener("click", () => {
         const target = portfolioGrid.querySelector("#project-slide-" + button.dataset.projectTarget);
-        target?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+        if (!target) return;
+        portfolioGrid.scrollTo({
+          top: target.offsetTop,
+          behavior: prefersReducedMotion ? "auto" : "smooth"
+        });
         setActive(button.dataset.projectTarget);
       });
     });
@@ -335,9 +339,14 @@
           .filter(entry => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (visible) setActive(visible.target.dataset.projectSlide);
-      }, { threshold: [0.25, 0.45, 0.65], rootMargin: "-10% 0px -10% 0px" });
+      }, {
+        root: portfolioGrid,
+        threshold: [0.35, 0.55, 0.75],
+        rootMargin: "-5% 0px -5% 0px"
+      });
       stages.forEach(stage => observer.observe(stage));
     }
+
     if (stages[0]) setActive(stages[0].dataset.projectSlide);
   }
 
