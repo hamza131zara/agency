@@ -134,7 +134,11 @@ try:
    if not isinstance(media,dict): errors.append(f"homepage campaign {index+1}: media must be an object"); continue
    for field in ("imageUrl","videoUrl"):
     url=media.get(field,"")
-    if url and (not isinstance(url,str) or not url.startswith("https://")): errors.append(f"homepage campaign {index+1}: {field} must use HTTPS")
+    if url:
+     is_https=isinstance(url,str) and url.startswith("https://")
+     local_path=url.lstrip("/") if isinstance(url,str) else ""
+     is_local_image=field=="imageUrl" and local_path.startswith("assets/") and (ROOT/local_path).is_file()
+     if not (is_https or is_local_image): errors.append(f"homepage campaign {index+1}: {field} must use HTTPS or an existing local image asset")
    if media.get("videoUrl") and not media.get("imageUrl") and not media.get("posterUrl"):
     errors.append(f"homepage campaign {index+1}: a video must have an imageUrl or posterUrl fallback")
    for field in ("primaryCta","secondaryCta"):
@@ -235,8 +239,12 @@ try:
     errors.append(f"service page registry route is missing: services/{slug}.html")
    for field in ("heroImageUrl","heroVideoUrl"):
     url=item.get(field,"")
-    if url and (not isinstance(url,str) or not url.startswith("https://")):
-     errors.append(f"service page {slug}: {field} must use HTTPS")
+    if url:
+     is_https=isinstance(url,str) and url.startswith("https://")
+     local_path=url.lstrip("/") if isinstance(url,str) else ""
+     is_local_image=field=="heroImageUrl" and local_path.startswith("assets/") and (ROOT/local_path).is_file()
+     if not (is_https or is_local_image):
+      errors.append(f"service page {slug}: {field} must use HTTPS or an existing local image asset")
    if not isinstance(item.get("category"),str) or not item["category"].strip():
     errors.append(f"service page {slug}: category is required for service filters")
  projects=page_content.get("projects")
@@ -251,8 +259,12 @@ try:
     errors.append(f"project page registry route is missing: work/{slug}.html")
    for field in ("heroImageUrl","heroVideoUrl"):
     url=item.get(field,"")
-    if url and (not isinstance(url,str) or not url.startswith("https://")):
-     errors.append(f"project page {slug}: {field} must use HTTPS")
+    if url:
+     is_https=isinstance(url,str) and url.startswith("https://")
+     local_path=url.lstrip("/") if isinstance(url,str) else ""
+     is_local_image=field=="heroImageUrl" and local_path.startswith("assets/") and (ROOT/local_path).is_file()
+     if not (is_https or is_local_image):
+      errors.append(f"project page {slug}: {field} must use HTTPS or an existing local image asset")
    previews=item.get("responsivePreviews",{})
    if not isinstance(previews,dict): errors.append(f"project page {slug}: responsivePreviews must be an object")
    else:
