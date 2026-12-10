@@ -99,14 +99,24 @@
     if (posterUrl) {
       image.src = posterUrl;
       image.alt = typeof media?.alt === "string" ? media.alt.slice(0, 240) : "";
-      const atlasIndex = Math.max(0, Math.min(9, Number(media?.imageIndex) || 0));
-      image.style.width = "200%";
-      image.style.height = "500%";
-      image.style.maxWidth = "none";
-      image.style.right = "auto";
-      image.style.bottom = "auto";
-      image.style.objectFit = "fill";
-      image.style.transform = "translate(" + (atlasIndex % 2 ? "-50%" : "0") + ",-" + (Math.floor(atlasIndex / 2) * 20) + "%)";
+      if (Number.isInteger(media?.imageIndex)) {
+        const atlasIndex = Math.max(0, Math.min(9, Number(media.imageIndex)));
+        image.style.width = "200%";
+        image.style.height = "500%";
+        image.style.maxWidth = "none";
+        image.style.right = "auto";
+        image.style.bottom = "auto";
+        image.style.objectFit = "fill";
+        image.style.transform = "translate(" + (atlasIndex % 2 ? "-50%" : "0") + ",-" + (Math.floor(atlasIndex / 2) * 20) + "%)";
+      } else {
+        image.style.width = "100%";
+        image.style.height = "100%";
+        image.style.maxWidth = "100%";
+        image.style.right = "0";
+        image.style.bottom = "0";
+        image.style.objectFit = "cover";
+        image.style.transform = "none";
+      }
       image.fetchPriority = "high";
       image.onload = () => image.classList.add("is-ready");
       image.onerror = () => image.classList.remove("is-ready");
@@ -240,14 +250,16 @@
     setText(aboutSection.querySelector("[data-home-about-lead]"), config.lead);
     setText(aboutSection.querySelector("[data-home-about-body]"), config.body);
     setText(aboutSection.querySelector("[data-home-about-gallery-note]"), config.galleryNote);
-    const galleryUrl = safeMediaUrl(config.galleryImageUrl || "");
-    if (galleryUrl) {
-      const galleryStart = Math.max(0, Math.min(6, Number(config.galleryImageStartIndex) || 6));
+    if (Array.isArray(config.galleryImages)) {
       aboutSection.querySelectorAll(".sh-about-photo").forEach((tile, index) => {
-        const atlasIndex = Math.min(9, galleryStart + index);
-        tile.style.backgroundImage = "url(" + JSON.stringify(galleryUrl) + ")";
-        tile.style.backgroundSize = "200% 500%";
-        tile.style.backgroundPosition = (atlasIndex % 2 ? "100%" : "0") + " " + (Math.floor(atlasIndex / 2) * 25) + "%";
+        const photo = config.galleryImages[index];
+        const url = safeMediaUrl(typeof photo === "string" ? photo : photo?.url || "");
+        if (url) {
+          tile.style.backgroundImage = "url(" + JSON.stringify(url) + ")";
+          tile.style.backgroundSize = "cover";
+          tile.style.backgroundPosition = "center";
+          if (typeof photo?.alt === "string") tile.setAttribute("aria-label", photo.alt.slice(0, 180));
+        }
       });
     }
 
@@ -333,8 +345,10 @@
         image.setAttribute("aria-hidden", "true");
         const atlasIndex = Math.max(0, Math.min(5, Number(item.imageIndex) || 0));
         image.style.backgroundImage = "url(" + JSON.stringify(imageUrl) + ")";
-        image.style.backgroundSize = "200% 500%";
-        image.style.backgroundPosition = (atlasIndex % 2 ? "100%" : "0") + " " + (Math.floor(atlasIndex / 2) * 25) + "%";
+        image.style.backgroundSize = Number.isInteger(item.imageIndex) ? "200% 500%" : "cover";
+        image.style.backgroundPosition = Number.isInteger(item.imageIndex)
+          ? (atlasIndex % 2 ? "100%" : "0") + " " + (Math.floor(atlasIndex / 2) * 25) + "%"
+          : "center";
         card.appendChild(image);
       }
 
@@ -495,11 +509,13 @@
       const art = document.createElement("div");
       art.className = "sh-project-visual-image";
       art.setAttribute("role", "img");
-      art.setAttribute("aria-label", "AI-generated illustrative project imagery for " + String(item.name).slice(0, 80) + "; not a product screenshot");
+      art.setAttribute("aria-label", String(item.visualAlt || ("Representative stock imagery illustrating " + String(item.name).slice(0, 80) + "; not a product screenshot")).slice(0, 220));
       const visualIndex = Math.max(0, Math.min(5, Number(item.visualIndex) || 0));
       art.style.backgroundImage = "url(" + JSON.stringify(artwork) + ")";
-      art.style.backgroundSize = "200% 500%";
-      art.style.backgroundPosition = (visualIndex % 2 ? "100%" : "0") + " " + (Math.floor(visualIndex / 2) * 25) + "%";
+      art.style.backgroundSize = Number.isInteger(item.visualIndex) ? "200% 500%" : "cover";
+      art.style.backgroundPosition = Number.isInteger(item.visualIndex)
+        ? (visualIndex % 2 ? "100%" : "0") + " " + (Math.floor(visualIndex / 2) * 25) + "%"
+        : "center";
       visual.appendChild(art);
 
       panel.append(copy, visual);
