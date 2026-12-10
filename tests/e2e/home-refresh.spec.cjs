@@ -136,14 +136,15 @@ test.describe('SDC full-screen campaign and page experience', () => {
 
     await expect(about).toBeVisible();
     await expect(about.locator('.sh-about-photo')).toHaveCount(4);
-    await expect(about).toContainText('AI-generated illustrative studio imagery');
+    await expect(about).toContainText('Representative stock photography from Pexels');
     await expect(services).toBeVisible();
     expect(await about.evaluate(el => el.compareDocumentPosition(services) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
 
     const serviceCards = services.locator('.sh-service-card');
     await expect(serviceCards).toHaveCount(6);
     for (let i = 0; i < 6; i += 1) {
-      await expect(serviceCards.nth(i).locator('.sh-service-card-image')).toHaveCSS('background-size', '200% 500%');
+      await expect(serviceCards.nth(i).locator('.sh-service-card-image')).toHaveCSS('background-size', 'cover');
+      await expect.poll(() => serviceCards.nth(i).locator('.sh-service-card-image').evaluate(el => getComputedStyle(el).backgroundImage)).not.toBe('none');
       await expect(serviceCards.nth(i).locator('h3')).toBeVisible();
     }
 
