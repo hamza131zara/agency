@@ -105,7 +105,7 @@ if 'id="service-finder-form"' not in (ROOT/"services.html").read_text(encoding="
 if "serviceRecommendations" not in (ROOT/"assets/js/main.js").read_text(encoding="utf-8"): errors.append("service finder recommendation logic missing")
 if "requestedBriefService" not in (ROOT/"assets/js/main.js").read_text(encoding="utf-8"): errors.append("project brief service prefill is missing")
 if "URL.createObjectURL" not in (ROOT/"assets/js/main.js").read_text(encoding="utf-8"): errors.append("brief download behavior missing")
-# Validate the owner-managed homepage campaign, retained service map and portfolio configuration.
+# Validate the owner-managed campaign, homepage section sequence and portfolio configuration.
 home_markup=(ROOT/"index.html").read_text(encoding="utf-8")
 home_script=(ROOT/"assets/js/home-refresh.js").read_text(encoding="utf-8")
 site_script=(ROOT/"assets/js/main.js").read_text(encoding="utf-8")
