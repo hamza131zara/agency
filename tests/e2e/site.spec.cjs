@@ -581,7 +581,7 @@ test.describe('Phase I route and content checks', () => {
       columns: getComputedStyle(document.querySelector('.grid')).gridTemplateColumns
     }));
     expect(layout.document).toBeLessThanOrEqual(layout.viewport);
-    expect(layout.columns.trim().split(/\\s+/)).toHaveLength(1);
+    expect(layout.columns.trim().split(/\s+/)).toHaveLength(1);
     await expect(page.getByRole('tab', { name: 'Menu Preview' })).toBeVisible();
     await page.getByRole('tab', { name: 'Menu Preview' }).click();
     await expect(page.locator('#menu-view')).toBeVisible();
