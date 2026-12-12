@@ -562,6 +562,31 @@ test.describe('Phase I route and content checks', () => {
     await expect(page.locator('#order-message')).toContainText('No order was sent to staff');
   });
 
+  test('SDC QR Studio styles load under the site CSP and remain responsive', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/products/qr-studio/');
+    await expect(page.locator('link[rel="stylesheet"][href="./qr-studio.css"]')).toHaveCount(1);
+    await expect(page.locator('script[src="./qr-studio.js"]')).toHaveCount(1);
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(11, 12, 13)');
+    await expect(page.locator('.hero')).toHaveCSS('display', 'grid');
+    await expect(page.locator('.grid').first()).toHaveCSS('display', 'grid');
+    await expect(page.locator('.tab').first()).toBeVisible();
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.reload();
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(11, 12, 13)');
+    const layout = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+      columns: getComputedStyle(document.querySelector('.grid')).gridTemplateColumns
+    }));
+    expect(layout.document).toBeLessThanOrEqual(layout.viewport);
+    expect(layout.columns.trim().split(/\\s+/)).toHaveLength(1);
+    await expect(page.getByRole('tab', { name: 'Menu Preview' })).toBeVisible();
+    await page.getByRole('tab', { name: 'Menu Preview' }).click();
+    await expect(page.locator('#menu-view')).toBeVisible();
+  });
+
   test('five public product detail pages share a complete and navigable structure', async ({ page }) => {
     const products = [
       ['/products/strideto.html', 'strideto', 'STRIDETO', 'LIVE · FREE TO USE', 'Visit STRIDETO'],
