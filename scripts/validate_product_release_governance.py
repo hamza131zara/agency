@@ -213,7 +213,7 @@ def main():
         print("Product release governance validation passed with an approved installable product.")
     else:
         print(
-            "Product release governance validation passed: six records, "
+            "Product release governance validation passed: seven records, "
             "catalogue parity, explicit approval gates and no unapproved installable/commercial claims."
         )
 
