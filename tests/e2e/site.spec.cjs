@@ -41,6 +41,7 @@ const PAGES = [
   '/approach.html',
   '/team.html',
   '/products.html',
+  '/products/qr-studio/',
   '/products/strideto.html',
   '/products/regexlab.html',
   '/products/jotjson.html',
@@ -75,7 +76,7 @@ test.describe('Phase I route and content checks', () => {
   }
 
   test('internal page links use safe attributes when opening new tabs', async ({ page }) => {
-    for (const route of ['/', '/services.html', '/work.html', '/about.html', '/approach.html', '/team.html', '/products.html', '/products/strideto.html', '/products/regexlab.html', '/products/jotjson.html', '/products/siteintel-pulse.html', '/products/free-ai-mixer.html', '/automation.html', '/contact.html', '/privacy.html', '/terms.html', '/disclaimer.html', '/work/regexlab.html', '/work/jotjson.html', '/work/siteintel-pulse.html', '/work/free-ai-mixer.html']) {
+    for (const route of ['/', '/services.html', '/work.html', '/about.html', '/approach.html', '/team.html', '/products.html', '/products/qr-studio/', '/products/strideto.html', '/products/regexlab.html', '/products/jotjson.html', '/products/siteintel-pulse.html', '/products/free-ai-mixer.html', '/automation.html', '/contact.html', '/privacy.html', '/terms.html', '/disclaimer.html', '/work/regexlab.html', '/work/jotjson.html', '/work/siteintel-pulse.html', '/work/free-ai-mixer.html']) {
       await page.goto(route);
       const unsafeLinks = await page.locator('a[target="_blank"]').evaluateAll(links =>
         links.filter(link => !/\bnoopener\b/.test(link.rel) || !/\bnoreferrer\b/.test(link.rel))
@@ -469,16 +470,17 @@ test.describe('Phase I route and content checks', () => {
     await page.goto('/products.html');
     const cards = page.locator('[data-product-card]');
     const visibleCards = page.locator('[data-product-card]:visible');
-    await expect(cards).toHaveCount(6);
-    await expect(page.locator('#product-result-count')).toHaveText('Showing all 6 products.');
+    await expect(cards).toHaveCount(7);
+    await expect(page.locator('#product-result-count')).toHaveText('Showing all 7 products.');
     expect(await cards.evaluateAll(nodes => nodes.map(node => node.dataset.productId))).toEqual([
-      'strideto', 'regexlab', 'jotjson', 'siteintel-pulse', 'free-ai-mixer', 'auto-trading-agent'
+      'strideto', 'regexlab', 'jotjson', 'qr-studio', 'siteintel-pulse', 'free-ai-mixer', 'auto-trading-agent'
     ]);
 
     const expected = [
       ['strideto','platform','public','LIVE · FREE TO USE'],
       ['regexlab','developer-tool','public','PUBLIC TOOL'],
       ['jotjson','developer-tool','public','PUBLIC TOOL'],
+      ['qr-studio','developer-tool','development','IN DEVELOPMENT'],
       ['siteintel-pulse','ai-intelligence','development','IN DEVELOPMENT'],
       ['free-ai-mixer','ai-intelligence','development','IN DEVELOPMENT'],
       ['auto-trading-agent','research','unavailable','NOT AVAILABLE']
@@ -492,15 +494,15 @@ test.describe('Phase I route and content checks', () => {
     }
 
     await page.getByRole('button', { name: 'Developer tools' }).click();
-    await expect(visibleCards).toHaveCount(2);
-    await expect(page.locator('#product-result-count')).toHaveText('Showing 2 of 6 products.');
+    await expect(visibleCards).toHaveCount(3);
+    await expect(page.locator('#product-result-count')).toHaveText('Showing 3 of 7 products.');
 
     await page.getByRole('searchbox', { name: 'Search products' }).fill('JotJSON');
     await expect(visibleCards).toHaveCount(1);
     await expect(visibleCards.first()).toContainText('local-first JSON toolkit');
 
     await page.getByRole('button', { name: 'Clear filters' }).click();
-    await expect(visibleCards).toHaveCount(6);
+    await expect(visibleCards).toHaveCount(7);
 
     await page.getByRole('button', { name: 'AI & intelligence' }).focus();
     await page.keyboard.press('Enter');
@@ -524,14 +526,40 @@ test.describe('Phase I route and content checks', () => {
     await page.getByRole('searchbox', { name: 'Search products' }).fill('no-matching-product-xyz');
     await expect(visibleCards).toHaveCount(0);
     await expect(page.locator('#product-empty-state')).toBeVisible();
-    await expect(page.locator('#product-result-count')).toHaveText('Showing 0 of 6 products.');
+    await expect(page.locator('#product-result-count')).toHaveText('Showing 0 of 7 products.');
 
     await page.getByRole('button', { name: 'Clear filters' }).click();
     await expect(visibleCards).toHaveCount(6);
     await expect(page.locator('#product-empty-state')).toBeHidden();
-    await expect(page.locator('#product-result-count')).toHaveText('Showing all 6 products.');
+    await expect(page.locator('#product-result-count')).toHaveText('Showing all 7 products.');
     await expect(page.getByRole('button', { name: 'All products' })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByLabel('Availability')).toHaveValue('all');
+  });
+
+  test('SDC QR Studio Phase 1 preview exposes QR, business-card and guest-menu interactions', async ({ page }) => {
+    await page.goto('/products/qr-studio/');
+    await expect(page).toHaveTitle(/SDC QR Studio/);
+    await expect(page.locator('h1')).toContainText('Make every scan');
+    await expect(page.locator('#qr-image')).toBeVisible();
+
+    await page.getByRole('button', { name: /Plain text/i }).click();
+    await expect(page.getByLabel('Text to encode')).toBeVisible();
+    await page.getByLabel('Text to encode').fill('Welcome to The Green Table');
+    await page.getByRole('button', { name: 'Generate QR' }).click();
+    await expect(page.locator('#qr-caption')).toContainText('Welcome to The Green Table');
+
+    await page.getByRole('tab', { name: 'Business Card' }).click();
+    await page.getByLabel('Business name').fill('QA Cafe Preview');
+    await expect(page.locator('#card-name')).toHaveText('QA Cafe Preview');
+
+    await page.getByRole('tab', { name: 'Menu Preview' }).click();
+    await page.getByLabel('Restaurant name').fill('QA Cafe Menu');
+    await page.getByLabel('Table number').selectOption('Table 02');
+    await page.getByRole('button', { name: 'Update customer preview' }).click();
+    await expect(page.locator('#menu-title')).toHaveText('QA Cafe Menu');
+    await expect(page.locator('#menu-table-label')).toHaveText('Table 02');
+    await page.getByRole('button', { name: /Add sample item/i }).click();
+    await expect(page.locator('#order-message')).toContainText('No order was sent to staff');
   });
 
   test('five public product detail pages share a complete and navigable structure', async ({ page }) => {
