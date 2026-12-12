@@ -15,7 +15,7 @@ CATALOGUE = ROOT / "products.html"
 
 EXPECTED_IDS = {
     "strideto", "regexlab", "jotjson",
-    "siteintel-pulse", "free-ai-mixer", "auto-trading-agent",
+    "siteintel-pulse", "free-ai-mixer", "auto-trading-agent", "qr-studio",
 }
 PUBLIC_DETAIL_IDS = EXPECTED_IDS - {"auto-trading-agent"}
 
@@ -68,7 +68,7 @@ def main():
     if len(ids) != len(set(ids)):
         fail("product release register IDs must be unique")
     if set(ids) != EXPECTED_IDS:
-        fail(f"expected six release records; found {sorted(set(ids))}")
+        fail(f"expected {len(EXPECTED_IDS)} release records; found {sorted(set(ids))}")
 
     readiness_ids = {p.get("id") for p in readiness.get("products", [])}
     if readiness_ids != EXPECTED_IDS:
@@ -81,7 +81,7 @@ def main():
         )
     }
     if set(cards) != EXPECTED_IDS:
-        fail("product catalogue cards do not match the six release-register IDs")
+        fail("product catalogue cards do not match the release-register IDs")
 
     expected_catalogue_states = {
         "strideto": "public",
@@ -90,6 +90,7 @@ def main():
         "siteintel-pulse": "development",
         "free-ai-mixer": "development",
         "auto-trading-agent": "unavailable",
+        "qr-studio": "development",
     }
     expected_dispositions = {
         "strideto": "reference-only",
@@ -98,6 +99,7 @@ def main():
         "siteintel-pulse": "development-only",
         "free-ai-mixer": "development-only",
         "auto-trading-agent": "excluded",
+        "qr-studio": "development-only",
     }
     expected_release_states = {
         "strideto": "hosted-reference-not-for-resale",
@@ -106,6 +108,7 @@ def main():
         "siteintel-pulse": "not-released",
         "free-ai-mixer": "not-released",
         "auto-trading-agent": "not-released",
+        "qr-studio": "not-released",
     }
 
     for product in products:
