@@ -72,7 +72,7 @@ def main():
 
     readiness_ids = {p.get("id") for p in readiness.get("products", [])}
     if readiness_ids != EXPECTED_IDS:
-        fail("release register does not match six-candidate readiness inventory")
+        fail("release register does not match the product-catalogue readiness inventory")
 
     cards = {
         item_id: status
@@ -176,7 +176,10 @@ def main():
                 fail(f"{product_id}: commercial offer lacks approval evidence")
 
         if product_id in PUBLIC_DETAIL_IDS:
-            page = ROOT / "products" / f"{product_id}.html"
+            detail_page_overrides = {
+                "qr-studio": ROOT / "products" / "qr-studio" / "index.html",
+            }
+            page = detail_page_overrides.get(product_id, ROOT / "products" / f"{product_id}.html")
             page_text = require_file(page)
             if f'data-product-id="{product_id}"' not in page_text:
                 fail(f"{product_id}: detail page ID does not match release register")
