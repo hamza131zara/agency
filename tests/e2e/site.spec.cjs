@@ -529,7 +529,7 @@ test.describe('Phase I route and content checks', () => {
     await expect(page.locator('#product-result-count')).toHaveText('Showing 0 of 7 products.');
 
     await page.getByRole('button', { name: 'Clear filters' }).click();
-    await expect(visibleCards).toHaveCount(6);
+    await expect(visibleCards).toHaveCount(7);
     await expect(page.locator('#product-empty-state')).toBeHidden();
     await expect(page.locator('#product-result-count')).toHaveText('Showing all 7 products.');
     await expect(page.getByRole('button', { name: 'All products' })).toHaveAttribute('aria-pressed', 'true');
