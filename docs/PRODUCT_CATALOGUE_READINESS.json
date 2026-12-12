@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-11-06",
+  "reviewedAt": "2026-12-12",
   "reviewPurpose": "Phase 5.1 product ownership and release-readiness audit. This is an internal evidence register, not a promise that any item is for sale.",
   "decisionRules": [
     "A public demo or source repository does not establish that a downloadable, installable or supported commercial product exists.",
@@ -166,9 +166,37 @@
       "evidenceLimitations": [
         "README is a snapshot from the recorded source commit; current operational state must be checked in that repository."
       ]
+    },
+    {
+      "id": "qr-studio",
+      "name": "SDC QR Studio",
+      "category": "qr-code-and-business-experience-platform",
+      "sourceRepository": "https://github.com/hamza131zara/agency",
+      "sourceCommit": "8dc917186f43df7819f3acaf0630bc592ff4501a",
+      "publicUrl": null,
+      "candidateDisposition": "development-preview-only",
+      "currentState": "Development-stage product. A static interactive Phase 1 preview is available in the agency repository at products/qr-studio/index.html. It demonstrates QR payload selection, colour/size controls, a business-card editor preview and a restaurant guest-menu concept. It is not a production QR service or restaurant ordering system.",
+      "accessModel": "Public static preview only. No business registration, customer accounts, tenant workspaces, saved designs, staff sessions or live customer ordering are available.",
+      "licenseEvidence": "Not reviewed. The preview currently uses a third-party QR rendering endpoint and hosted web fonts. Review all third-party terms, source dependencies and visual assets before production or redistribution.",
+      "installationEvidence": "No Android, iOS, Windows or PWA business application has been built or verified. Current preview is a static website page only.",
+      "pricing": "The proposed commercial target is USD 10 monthly or USD 100 annually with a seven-day trial. This is not an implemented subscription or an approved active sales offer.",
+      "supportAndUpdates": "No customer support, SLA, update cadence, maintenance policy or data-retention commitment is approved.",
+      "releaseReadiness": "development-only",
+      "blockers": [
+        "Replace third-party QR rendering with bundled/local browser QR generation and verify actual PNG/SVG output, scan reliability and logo-safe error correction.",
+        "Implement saved designs, dynamic QR routing and authenticated business workspaces with strict multi-tenant isolation.",
+        "Implement trial/subscription billing and approve customer terms, refund policy, support and updates.",
+        "Implement anonymous guest sessions, table-safe ordering, waiter confirmation, kitchen display, realtime alerts, preparation estimates, billing and payment audit trails.",
+        "Complete security, privacy, accessibility, responsive, load, backup and operational testing before public launch."
+      ],
+      "evidenceLimitations": [
+        "The preview menu and cart are local demonstration interactions and do not send a real order.",
+        "The QR payload is sent to a third-party rendering endpoint in the current preview.",
+        "No production backend, hosting configuration, business accounts, payment processing or installable app has been verified."
+      ]
     }
   ],
-  "overallFinding": "No candidate currently meets the agency marketplace's ready-to-install gate based on evidence reviewed. STRIDETO is a reference hosted platform, RegexLab and JotJSON are public browser tools, SiteIntel Pulse and Free AI Mixer remain development-stage, and Auto-Trading-Agent remains excluded.",
+  "overallFinding": "No candidate currently meets the agency marketplace's ready-to-install gate based on evidence reviewed. STRIDETO is a reference hosted platform, RegexLab and JotJSON are public browser tools, SiteIntel Pulse, Free AI Mixer and SDC QR Studio remain development-stage, and Auto-Trading-Agent remains excluded.",
   "nextAuditActions": [
     "Owner confirms which products are actually owned/controlled and which may be offered by the agency.",
     "Inspect exact LICENSE files and third-party notices for each candidate.",
