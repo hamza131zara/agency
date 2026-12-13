@@ -24,6 +24,10 @@ Create a separate Supabase project for each future product when its backend is a
 
 Do not create these future projects as part of QR Studio setup. Their project names, locations and settings should be decided individually when each product starts implementation.
 
+## Shared infrastructure boundary
+
+Resend is the selected shared outbound email provider for SDC, but it is only a delivery provider. It does not change the product-isolation rule above: each product owns its templates, Auth workflows, customer data and backend secrets. Create a separate least-privilege Resend key for each product and store it only in that product's server-side configuration. See [SDC shared email provider architecture](SDC_EMAIL_PROVIDER_ARCHITECTURE.md).
+
 ## Repository conventions
 
 - Put project migrations in `supabase/migrations/`.
