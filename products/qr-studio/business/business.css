@@ -218,3 +218,15 @@ button:disabled{opacity:.45;cursor:not-allowed}
   .row-actions{width:100%}
   .row-action{flex:1}
 }
+
+/* Staff role and access controls */
+.member-row.is-suspended{opacity:.72}
+.member-status{display:block;color:#d5a49a!important;font-size:9px!important;margin-top:3px}
+.member-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:0 0 100%;margin-left:45px}
+.member-role-select{min-height:31px;max-width:150px;min-width:112px;background:#0d1111;border:1px solid #34403d;border-radius:7px;color:#e8eee9;padding:5px 8px;font:10px Manrope,sans-serif}
+.member-role-select:focus{outline:2px solid #c7f36b66;border-color:var(--lime)}
+@media(max-width:600px){
+  .member-controls{margin-left:0}
+  .member-role-select{flex:1;max-width:none}
+  .member-controls .row-action{flex:1}
+}
