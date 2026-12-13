@@ -88,8 +88,8 @@
     $("#subscription-status").textContent=state.subscription?.status==="trialing"?"Seven-day free trial":state.subscription?.status||"Subscription setup";
     $("#subscription-detail").textContent=end?"Trial ends "+end.toLocaleDateString():"Your subscription status will appear here once connected.";
     $("#subscription-pill").textContent=(state.subscription?.status||"PREVIEW").toUpperCase();
-    $("#setup-progress").textContent="4 / 5";
-    $("#setup-progress-bar").classList.add("progress-four-fifths");
+    $("#setup-progress").textContent="1 / 5";
+    $("#setup-progress-bar").classList.add("progress-one-fifth");
   }
   function renderMembers() {
     const list=$("#member-list");list.replaceChildren();
