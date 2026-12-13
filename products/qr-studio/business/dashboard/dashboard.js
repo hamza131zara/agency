@@ -368,7 +368,8 @@
     if(membershipError)throw membershipError;
     if(!memberships?.length){notice("invite-status","This account is not assigned to an active business workspace.","error");window.location.href="../";return false;}
 
-    const selectedMembership=memberships[0];
+    const requestedBusinessId=new URLSearchParams(window.location.search).get("business");
+    const selectedMembership=memberships.find(row=>row.business_id===requestedBusinessId)||memberships[0];
     state.role=selectedMembership.role;
     configureInviteRole();
     if(!["owner","manager"].includes(state.role)){
