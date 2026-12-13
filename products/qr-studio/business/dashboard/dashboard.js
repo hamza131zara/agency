@@ -96,7 +96,7 @@
     $("#owner-greeting").textContent=state.user?.user_metadata?.display_name||"Business Owner";
   }
   function renderStats() {
-    $("#stat-team").textContent=state.members.filter(member=>member.membership_status!=="suspended").length;
+    $("#stat-team").textContent=state.members.filter(member=>member.membership_status==="active").length;
     $("#stat-products").textContent=state.items.filter(item=>item.is_active!==false).length;
     $("#stat-tables").textContent=state.tables.filter(table=>table.is_active!==false).length;
     const end=state.subscription?.trial_ends_at?new Date(state.subscription.trial_ends_at):null;
@@ -114,48 +114,64 @@
   }
   function renderMembers() {
     const list=$("#member-list");list.replaceChildren();
-    const activeCount=state.members.filter(member=>member.membership_status!=="suspended").length;
+    const activeCount=state.members.filter(member=>member.membership_status==="active").length;
+    const suspendedCount=state.members.filter(member=>member.membership_status==="suspended").length;
+    const pendingCount=state.members.filter(member=>member.membership_status==="invited").length;
     state.members.forEach(member=>{
       const status=member.membership_status||"active";
+      const isInvitation=status==="invited";
       const row=document.createElement("div");row.className="member-row";
       row.classList.toggle("is-suspended",status==="suspended");
+      row.classList.toggle("is-invited",isInvitation);
       const avatar=document.createElement("span");avatar.className="member-avatar";avatar.textContent=initials(member.name||member.email||"Staff");
       const info=document.createElement("span");info.className="member-info";
       const name=document.createElement("strong");name.textContent=member.name||member.email||"Team member";
       const email=document.createElement("small");email.textContent=member.email||member.user_id||"Workspace member";
-      const statusText=document.createElement("small");statusText.className="member-status";statusText.textContent=status==="suspended"?"Suspended · no workspace access":"Active member";
+      const statusText=document.createElement("small");statusText.className="member-status";
+      statusText.textContent=isInvitation
+        ?(member.delivery_status==="failed"?"Invitation pending · email not sent — retry required":member.delivery_status==="sent"?"Invitation emailed · awaiting acceptance":"Invitation pending · awaiting acceptance")
+        :status==="suspended"?"Suspended · no workspace access"
+        :member.demo_invite?"Demo entry · no email was sent":"Active member";
       info.append(name,email,statusText);
       const role=document.createElement("span");role.className="role-tag";role.textContent=member.role;
       row.append(avatar,info,role);
 
-      const isSelf=(Boolean(member.user_id)&&member.user_id===state.user?.id) || member.id==="owner-demo";
-      const canManage=["owner","manager"].includes(state.role)
-        && !isSelf && member.role!=="owner"
-        && !(state.role==="manager" && member.role==="manager");
-      if(canManage){
+      if(isInvitation && ["owner","manager"].includes(state.role)){
         const controls=document.createElement("div");controls.className="member-controls";
-        const roleSelect=document.createElement("select");roleSelect.className="member-role-select";
-        roleSelect.setAttribute("aria-label","Role for "+(member.email||member.name||"team member"));
-        const allowedRoles=state.role==="owner"?["manager","waiter","kitchen","counter"]:["waiter","kitchen","counter"];
-        const currentRole=allowedRoles.includes(member.role)?member.role:allowedRoles[0];
-        allowedRoles.forEach(value=>{
-          const option=document.createElement("option");option.value=value;
-          option.textContent=value==="manager"?"Manager":value==="waiter"?"Waiter":value==="kitchen"?"Kitchen / chef":"Counter staff";
-          roleSelect.appendChild(option);
-        });
-        roleSelect.value=currentRole;
-        controls.appendChild(roleSelect);
-        controls.appendChild(makeAction("Save role","",()=>manageMember(member,"change_role",roleSelect.value)));
-        controls.appendChild(status==="suspended"
-          ?makeAction("Reactivate","",()=>manageMember(member,"reactivate"))
-          :makeAction("Suspend","danger",()=>manageMember(member,"suspend")));
+        controls.appendChild(makeAction("Resend email","",()=>resendInvitation(member)));
         row.appendChild(controls);
+      }else{
+        const isSelf=(Boolean(member.user_id)&&member.user_id===state.user?.id) || member.id==="owner-demo";
+        const canManage=["owner","manager"].includes(state.role)
+          && status!=="invited" && !isSelf && member.role!=="owner"
+          && !(state.role==="manager" && member.role==="manager");
+        if(canManage){
+          const controls=document.createElement("div");controls.className="member-controls";
+          const roleSelect=document.createElement("select");roleSelect.className="member-role-select";
+          roleSelect.setAttribute("aria-label","Role for "+(member.email||member.name||"team member"));
+          const allowedRoles=state.role==="owner"?["manager","waiter","kitchen","counter"]:["waiter","kitchen","counter"];
+          const currentRole=allowedRoles.includes(member.role)?member.role:allowedRoles[0];
+          allowedRoles.forEach(value=>{
+            const option=document.createElement("option");option.value=value;
+            option.textContent=value==="manager"?"Manager":value==="waiter"?"Waiter":value==="kitchen"?"Kitchen / chef":"Counter staff";
+            roleSelect.appendChild(option);
+          });
+          roleSelect.value=currentRole;
+          controls.appendChild(roleSelect);
+          controls.appendChild(makeAction("Save role","",()=>manageMember(member,"change_role",roleSelect.value)));
+          controls.appendChild(status==="suspended"
+            ?makeAction("Reactivate","",()=>manageMember(member,"reactivate"))
+            :makeAction("Suspend","danger",()=>manageMember(member,"suspend")));
+          row.appendChild(controls);
+        }
       }
       list.appendChild(row);
     });
-    $("#member-count").textContent=state.members.some(member=>member.membership_status==="suspended")
-      ?activeCount+" active · "+state.members.length+" total"
-      :state.members.length+" members";
+    $("#member-count").textContent=pendingCount
+      ?activeCount+" active · "+pendingCount+" invited"
+      :suspendedCount
+        ?activeCount+" active · "+suspendedCount+" suspended"
+        :activeCount+" members";
   }
   async function manageMember(member,action,role) {
     const userId=member.user_id||member.id;
@@ -383,15 +399,16 @@
     }
 
     const businessId=selectedMembership.business_id;
-    const [businessResult,subscriptionResult,membersResult,categoriesResult,itemsResult,tablesResult]=await Promise.all([
+    const [businessResult,subscriptionResult,membersResult,invitationsResult,categoriesResult,itemsResult,tablesResult]=await Promise.all([
       state.client.from("businesses").select("*").eq("id",businessId).single(),
       state.client.from("business_subscriptions").select("*").eq("business_id",businessId).maybeSingle(),
       state.client.from("business_memberships").select("user_id,role,membership_status,created_at").eq("business_id",businessId).in("membership_status",["active","suspended"]),
+      state.client.from("business_invitations").select("id,invited_email,role,invited_user_id,status,expires_at,created_at").eq("business_id",businessId).eq("status","pending").gt("expires_at",new Date().toISOString()).order("created_at"),
       state.client.from("business_categories").select("*").eq("business_id",businessId).order("created_at"),
       state.client.from("business_items").select("*").eq("business_id",businessId).order("created_at"),
       state.client.from("business_tables").select("*").eq("business_id",businessId).order("sort_order").order("created_at")
     ]);
-    for(const result of [businessResult,subscriptionResult,membersResult,categoriesResult,itemsResult,tablesResult])if(result.error)throw result.error;
+    for(const result of [businessResult,subscriptionResult,membersResult,invitationsResult,categoriesResult,itemsResult,tablesResult])if(result.error)throw result.error;
     state.business=businessResult.data;state.subscription=subscriptionResult.data;
     const memberIds=(membersResult.data||[]).map(row=>row.user_id);
     const {data:profiles,error:profileError}=await state.client.from("qr_studio_profiles")
@@ -401,6 +418,17 @@
     state.members=(membersResult.data||[]).map(row=>{
       const profile=profileMap.get(row.user_id)||{};
       return {user_id:row.user_id,name:row.user_id===state.user.id?(profile.display_name||"You · Business owner"):(profile.display_name||"Team member"),email:profile.email||null,role:row.role,membership_status:row.membership_status};
+    });
+    (invitationsResult.data||[]).forEach(invitation=>{
+      state.members.push({
+        id:"invite-"+invitation.id,
+        invitation_id:invitation.id,
+        invited_user_id:invitation.invited_user_id,
+        email:invitation.invited_email,
+        name:invitation.invited_email.split("@")[0],
+        role:invitation.role,
+        membership_status:"invited"
+      });
     });
     state.categories=categoriesResult.data||[];state.items=itemsResult.data||[];state.tables=tablesResult.data||[];
     state.demo=false;refreshDemoUi();
@@ -446,17 +474,86 @@
       if(state.role!=="owner"&&$("#invite-role").value==="manager")$("#invite-role").value="waiter";
     }
   }
+  function upsertPendingInvitation(invitationId,email,role,deliveryStatus) {
+    if(!invitationId)return;
+    const existing=state.members.find(member=>member.invitation_id===invitationId);
+    if(existing){
+      existing.delivery_status=deliveryStatus;
+      existing.role=role;
+      existing.membership_status="invited";
+    }else{
+      state.members.push({
+        id:"invite-"+invitationId,
+        invitation_id:invitationId,
+        email,
+        name:email.split("@")[0],
+        role,
+        membership_status:"invited",
+        delivery_status:deliveryStatus
+      });
+    }
+    renderMembers();
+    renderStats();
+  }
+  async function functionErrorDetails(error) {
+    let payload=null;
+    try{
+      if(error?.context && typeof error.context.clone==="function"){
+        payload=await error.context.clone().json();
+      }
+    }catch{/* The host error message below remains available. */}
+    return {
+      message:payload?.message||error?.message||"The invitation request failed.",
+      invitationPending:payload?.invitationPending===true,
+      emailSent:payload?.emailSent===true,
+      invitationId:payload?.invitationId||null
+    };
+  }
+  async function sendInvitation(email,role,existingInvitationId=null) {
+    const {data,error}=await state.client.functions.invoke("invite-business-member",{
+      body:{business_id:state.business.id,email,role}
+    });
+    if(error){
+      const details=await functionErrorDetails(error);
+      if(details.invitationPending&&details.invitationId){
+        upsertPendingInvitation(details.invitationId,email,role,details.emailSent?"sent":"failed");
+      }
+      throw new Error(details.message);
+    }
+    if(!data?.ok||!data?.invitationId)throw new Error(data?.message||"The invitation response was incomplete.");
+    upsertPendingInvitation(data.invitationId,email,role,data.emailSent?"sent":"failed");
+    return data;
+  }
+  async function resendInvitation(member) {
+    if(state.demo){
+      toast("Demo invitation only. No email was sent.");
+      return;
+    }
+    notice("invite-status","Resending invitation email to "+member.email+"…");
+    try{
+      const data=await sendInvitation(member.email,member.role,member.invitation_id);
+      notice("invite-status",data.message||"Invitation email sent.","success");
+    }catch(error){
+      notice("invite-status",error.message||"The invitation email could not be sent.","error");
+    }
+  }
   async function inviteMember(event) {
     event.preventDefault();
     const email=$("#invite-email").value.trim().toLowerCase(),role=$("#invite-role").value;
     if(!email)return;
-    if(state.demo){state.members.push({id:"demo-"+crypto.randomUUID(),name:email.split("@")[0],email,role});saveDemoData();renderMembers();$("#invite-form").reset();notice("invite-status","Demo invitation recorded locally. No email was sent.","success");return;}
+    if(state.demo){
+      state.members.push({id:"demo-"+crypto.randomUUID(),name:email.split("@")[0],email,role,membership_status:"active",demo_invite:true});
+      saveDemoData();renderMembers();renderStats();$("#invite-form").reset();
+      notice("invite-status","Demo invitation recorded locally. No email was sent.","success");return;
+    }
     notice("invite-status","Sending secure invitation…");
     try{
-      const {data,error}=await state.client.functions.invoke("invite-business-member",{body:{business_id:state.business.id,email,role}});
-      if(error)throw error;
-      $("#invite-form").reset();notice("invite-status",data?.message||"Invitation sent.","success");
-    }catch(error){notice("invite-status",error.message||"Invitation service is not deployed.","error");}
+      const data=await sendInvitation(email,role);
+      $("#invite-form").reset();
+      notice("invite-status",data.message||"Invitation email sent.","success");
+    }catch(error){
+      notice("invite-status",error.message||"Invitation service is not configured.","error");
+    }
   }
   async function saveBranding(event) {
     event.preventDefault();
