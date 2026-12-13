@@ -872,14 +872,37 @@ if (briefForm) {
   });
 })();
 
-/* Keep the required legal links available on every static and generated page footer. */
+/* Keep Privacy, Terms and Disclaimer links available in every page footer. */
 (() => {
-  const footerLinks = document.querySelector("footer .footer-links");
-  if (!footerLinks) return;
-  if (!footerLinks.querySelector('a[href$="/disclaimer.html"], a[href="disclaimer.html"], a[href="../disclaimer.html"]')) {
+  const footer = document.querySelector("footer");
+  if (!footer) return;
+
+  let footerLinks = footer.querySelector(".footer-links, .footer-nav, nav");
+  if (!footerLinks) {
+    footerLinks = document.createElement("nav");
+    footerLinks.className = "footer-links";
+    footerLinks.setAttribute("aria-label", "Footer legal links");
+    footer.appendChild(footerLinks);
+  }
+
+  const legalLinks = [
+    { path: "/privacy.html", label: "Privacy" },
+    { path: "/terms.html", label: "Terms" },
+    { path: "/disclaimer.html", label: "Disclaimer" }
+  ];
+
+  for (const item of legalLinks) {
+    const exists = Array.from(footer.querySelectorAll("a[href]")).some(anchor => {
+      try {
+        return new URL(anchor.getAttribute("href"), window.location.href).pathname.replace(/\\/+$/, "") === item.path;
+      } catch {
+        return false;
+      }
+    });
+    if (exists) continue;
     const link = document.createElement("a");
-    link.href = "/disclaimer.html";
-    link.textContent = "Disclaimer";
+    link.href = item.path;
+    link.textContent = item.label;
     footerLinks.appendChild(link);
   }
 })();
