@@ -41,7 +41,7 @@ The database contains nine QR Studio tables, each with Row Level Security enable
 
 The migration creates the private `qr-studio-assets` Storage bucket for business logos and item images. Storage objects are not public; authenticated members read assets only for their own business, and owner/manager roles manage uploads. A follow-up storage migration explicitly qualifies `storage.objects.name` in every object-path policy to avoid ambiguous column resolution.
 
-A new business creates its owner membership, default settings and seven-day trial record in a database trigger. Membership-based authorization controls access; user-editable Auth metadata is not trusted for business roles. The policy-hardening migration separates read and write policies and adds supporting indexes. The final Data API migration removes `anon` and broad `PUBLIC` table access, then grants only the specific operations required to `authenticated` users and the server-side `service_role`. Anonymous reads were verified false for all nine tables; effective authenticated privileges match the application needs. The remaining unused-index lint notices are informational while the new tables are empty; security, performance and health checks reported complete at the last review.
+A new business creates its owner membership, default settings and seven-day trial record in a database trigger. Membership-based authorization controls access; user-editable Auth metadata is not trusted for business roles. The policy-hardening migration separates read and write policies and adds supporting indexes. The final Data API migration removes `anon` and broad `PUBLIC` table access, then grants only the specific operations required to `authenticated` users and the server-side `service_role`. Anonymous reads were verified false for all nine tables; effective authenticated privileges match the application needs. Security, performance and health checks report complete; the latest warning-level advisor query returned no issues.
 
 ### Application
 
@@ -49,7 +49,9 @@ The branch includes these Phase 3 workspace capabilities:
 
 - Email/password business registration and sign-in, with owner business creation.
 - Owner and manager workspace access, plus waiter, kitchen and counter membership roles.
-- Staff invitations through the private `invite-business-member` Edge Function. New accounts receive an Auth invitation email. Existing QR Studio accounts are linked to the invitation and can accept it on their next sign-in. Only owner/manager roles can edit business settings, menu categories/items and dining tables; waiter, kitchen and counter users are recognized but routed to a later operations workspace.
+- Staff invitations through the JWT-verified `invite-business-member` Edge Function. New accounts receive an Auth invitation email. Existing QR Studio accounts are linked to the invitation and can accept it on their next sign-in.
+- Staff role changes and suspend/reactivate actions use the JWT-verified `manage-business-member` Edge Function. Its privileged database routine is executable only by `service_role`, never browser users. Owners can manage manager and staff roles; managers can manage only waiter/kitchen/counter staff. No one can alter or suspend the owner through this feature.
+- Only owner/manager roles can edit business settings, menu categories/items and dining tables; waiter, kitchen and counter users are recognized but routed to a later operations workspace.
 - Business profile editing (name, type, business contact, phone, address and currency).
 - Business branding (logo, brand color and tagline); logo files are stored privately in the QR Studio bucket.
 - Menu/category management: create, edit, pause/reactivate and delete categories.
@@ -58,7 +60,7 @@ The branch includes these Phase 3 workspace capabilities:
 - Subscription view with seven-day trial status and monthly/yearly preference.
 - Installable PWA shell that caches local application assets only, not account data or private API responses.
 
-The owner dashboard currently serves owners and managers. Waiter, kitchen and counter accounts authenticate and are recognized as members, but their day-to-day service, kitchen and counter-operation screens belong to the separate Restaurant Operations phase.
+The owner dashboard currently serves owners and managers. Waiter, kitchen and counter accounts authenticate and are recognized as members, and their roles can be administered, but their day-to-day service, kitchen and counter-operation screens belong to the separate Restaurant Operations phase.
 
 ## App configuration and key handling
 
