@@ -361,9 +361,8 @@ create policy "qr_studio_business_owner_manager_update" on public.businesses
 for update to authenticated
 using (private.has_business_role(id, array['owner','manager']))
 with check (private.has_business_role(id, array['owner','manager']));
-drop policy if exists "qr_studio_business_owner_delete" on public.businesses;
-create policy "qr_studio_business_owner_delete" on public.businesses
-for delete to authenticated using (private.has_business_role(id, array['owner']));
+-- Business closure is not self-service in this phase. Retention, export and
+-- deletion must be handled through a reviewed server-side account-closure workflow.
 
 -- Members can see their own team roster. Membership writes are handled by the
 -- invitation acceptance policy/function and the private invitation service.
@@ -496,7 +495,7 @@ revoke all on function private.guard_invitation_identity() from public, anon, au
 revoke all on function private.touch_updated_at() from public, anon, authenticated;
 
 grant select, update on public.qr_studio_profiles to authenticated;
-grant select, insert, update, delete on public.businesses to authenticated;
+grant select, insert, update on public.businesses to authenticated;
 grant select, insert on public.business_memberships to authenticated;
 grant select on public.business_subscriptions to authenticated;
 grant select, update on public.business_settings to authenticated;
