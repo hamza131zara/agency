@@ -11,7 +11,7 @@
 
 ## Why custom SMTP is required
 
-Supabase's built-in SMTP service is intended for development/testing. It only sends to addresses on the Supabase organization team, has a current project-wide limit of two messages per hour, and provides no delivery SLA. It refuses mail to arbitrary external staff addresses until a custom SMTP provider is configured. These restrictions apply regardless of the project's plan.
+Supabase's built-in SMTP service is intended for development/testing. It only sends to addresses on the Supabase organization team, has a current project-wide limit of two messages per hour, and provides no delivery SLA. It refuses mail to arbitrary external staff addresses until a custom SMTP provider is configured. These restrictions apply regardless of the project's plan. Custom SMTP can be configured on the Free Plan; enabling it through the Dashboard raises the default email-send rate limit to 30 per hour.
 
 Official reference: https://supabase.com/docs/guides/auth/auth-smtp
 
@@ -26,7 +26,8 @@ In the **SDC QR Studio** Supabase project:
 3. Enter the provider's SMTP host, port, username and password.
 4. Set a verified sender address, for example `no-reply@your-verified-sending-domain`, and sender name `SDC QR Studio`.
 5. Save and run a test email to an address outside your Supabase organization team.
-6. Keep SMTP credentials in Supabase's SMTP settings only. Never commit them to Git, add them to browser JavaScript or paste them into chat.
+6. When custom SMTP is enabled through the Supabase Dashboard, the default Auth email-send limit becomes 30 messages per hour; adjust it under **Authentication → Rate Limits** if your provider/account permits a different limit. (When configuring SMTP through the Management API, the built-in 2/hour limit remains until `rate_limit_email_sent` is also updated.)
+7. Keep SMTP credentials in Supabase's SMTP settings only. Never commit them to Git, add them to browser JavaScript or paste them into chat.
 
 Configure the DNS records exactly as the selected provider supplies them. Enable SPF and DKIM; publish a DMARC policy for the sending domain. Disable click tracking, URL rewriting or link wrapping for Auth emails: rewriting confirmation or magic links can break Supabase's signed URLs.
 
@@ -72,7 +73,7 @@ Use test addresses you control. Do not send test invitations to customers or unr
 
 ## Additional Auth security
 
-The latest Supabase Advisor still reports **Leaked Password Protection Disabled**. Supabase's current Password Security documentation states that leaked-password protection is available on the Pro plan and above. The SDC QR Studio project currently has a $0/month project quote; if it is on the Free plan, this feature may require upgrading. Do not change the project plan without reviewing/approving the recurring cost. If the feature is available on the current plan, open **Authentication → Password Security** and enable it, then re-run the Auth/security advisor. Official reference: https://supabase.com/docs/guides/auth/password-security
+The latest Supabase Advisor still reports **Leaked Password Protection Disabled**. Supabase's current Password Security documentation states that leaked-password protection is available on the Pro plan and above. The SDC QR Studio project currently has a $0/month project quote; if it is on the Free plan, this feature will require upgrading. Do not change the project plan without reviewing/approving the recurring cost. The current Dashboard location is **Authentication → Sign In / Providers → Email**. If the feature is available on the current plan, enable it there, then re-run the Auth/security advisor. On Free, keep the application's 8-character minimum and use the strongest available password-complexity requirements. Official reference: https://supabase.com/docs/guides/auth/password-security
 
 ## URL allow-list housekeeping
 
