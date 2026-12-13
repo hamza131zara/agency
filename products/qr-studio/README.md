@@ -1,26 +1,49 @@
-# SDC QR Studio — Phase 1 Preview
+# SDC QR Studio — Interactive QR & Design Studio Preview
 
-This folder contains a self-contained static preview for the first QR Studio milestone.
+This is the current development preview for SDC QR Studio, built as a static application inside the SDC agency repository.
 
-## Preview
-Open `index.html` through the existing static preview server or deployed static hosting.
+## QR Generator
 
-## Included
-- URL, text, phone, email, Wi-Fi and social URL QR payload presets.
-- Color, background, export size and error-correction controls.
-- QR image preview and PNG/SVG download actions.
-- Editable business-card preview.
-- Restaurant menu customer-view concept with table selector and demo cart action.
-- Responsive layout for desktop and mobile.
+- QR content types: URL, text, phone, email, Wi-Fi and social profile URL.
+- Six QR body geometries supported by the QR rendering library: square, dots, rounded, extra-rounded, classy and classy-rounded.
+- Twelve ready-made style presets combining body geometry, colors, gradients, backgrounds and marker styles.
+- Center logo/image upload and a gallery of emoji and social-style stickers.
+- Finder eye / marker outer and inner geometry controls.
+- Optional independent outer and inner marker colors.
+- Single-color, linear-gradient and radial-gradient pattern modes.
+- Gradient start/end colors, direction, and eight palette presets.
+- Optional frame with independent top, bottom, left and right sides, label text, color, text color and font controls.
+- Error correction, quiet-zone spacing and 512 / 1024 / 2048 px output choices.
+- High-resolution PNG, vector SVG and print layout.
+- Browser-side QR decoding to validate generated output and decode uploaded QR images.
 
-## Important implementation boundaries
-- This is a UI/product preview, not a production QR generator or ordering backend.
-- QR generation currently uses a remote QR image endpoint; production should bundle a QR library locally and generate true SVG path output.
-- The menu/cart interaction is local demo state only. There is no guest session, database, staff notification, kitchen flow, authentication or billing.
-- Customer ordering must remain browser-based and registration-free.
-- Phase 2 adds persisted designs and proper export; Phase 3 adds tenant-aware business workspaces; Phase 4 adds transactional restaurant operations.
+## Design Studio
 
-## Product pricing target
-- 7-day trial
-- USD $10 monthly
-- USD $100 annually
+- Editable business cards, vouchers, catalogues and menu cards.
+- Four visual themes plus editable header, accent and background colors.
+- Editable business name, tagline, contact information, location, headline, description and item lists.
+- Business logo upload.
+- Embedded QR preview generated from the design destination.
+- Save, open and delete up to 50 local drafts using browser local storage.
+- Export the designed card as PNG or SVG, download the QR separately, or print / save as PDF.
+
+## Data handling and dependencies
+
+- QR payloads and uploaded logo images are processed in the browser; the QR payload is not sent to an external QR rendering API.
+- The preview currently loads pinned `qr-code-styling@1.9.2` and `jsqr@1.4.0` scripts from jsDelivr. See [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md).
+- Production hardening should self-host or otherwise operationally pin these dependency files, complete a privacy/security review and test supported browsers/devices.
+- Designs are saved only in the current browser. Cross-device cloud sync needs the Phase 3 business accounts and backend.
+- Artistic styles are assembled from supported QR module geometries, marker shapes and color combinations. Arbitrary AI-generated image-to-QR art is not included in this preview and would need a separate design and scan-reliability workflow.
+
+## Not yet implemented
+
+- Account registration, tenant-isolated cloud design storage, subscription payments or the $10/month / $100/year plans.
+- Production dynamic QR routing and business workspaces.
+- Live restaurant guest sessions, order submission, waiter notifications, kitchen operations, table states, invoices or payment handling.
+- Installable production Android / iOS / Windows apps.
+
+## Proposed pricing (not active)
+
+- Seven-day trial.
+- USD $10 monthly.
+- USD $100 annually.
