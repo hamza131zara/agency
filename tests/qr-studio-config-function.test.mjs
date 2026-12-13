@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import handler from "../netlify/functions/qr-studio-config.mjs";
 
 const variableNames = [
-  "SUPABASE_URL",
-  "SUPABASE_PUBLISHABLE_KEY",
-  "SUPABASE_ALLOW_LEGACY_ANON_KEY",
+  "QR_STUDIO_SUPABASE_URL",
+  "QR_STUDIO_SUPABASE_PUBLISHABLE_KEY",
+  "QR_STUDIO_ALLOW_LEGACY_ANON_KEY",
   "SUPABASE_SERVICE_ROLE_KEY"
 ];
 const originalEnvironment = Object.fromEntries(variableNames.map(name => [name, process.env[name]]));
@@ -50,8 +50,8 @@ test("QR Studio config endpoint only accepts GET", async () => {
 
 test("QR Studio config endpoint returns only the public URL and publishable key", async () => {
   setEnvironment({
-    SUPABASE_URL: "https://qr-studio-test.supabase.co",
-    SUPABASE_PUBLISHABLE_KEY: "sb_publishable_public-test-key",
+    QR_STUDIO_SUPABASE_URL: "https://qr-studio-test.supabase.co",
+    QR_STUDIO_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_public-test-key",
     SUPABASE_SERVICE_ROLE_KEY: "service-role-must-never-be-returned"
   });
   try {
@@ -70,8 +70,8 @@ test("QR Studio config endpoint returns only the public URL and publishable key"
 
 test("QR Studio config endpoint rejects non-Supabase URLs and unapproved legacy keys", async () => {
   setEnvironment({
-    SUPABASE_URL: "https://attacker.example",
-    SUPABASE_PUBLISHABLE_KEY: "eyJlegacy-anon-test-key"
+    QR_STUDIO_SUPABASE_URL: "https://attacker.example",
+    QR_STUDIO_SUPABASE_PUBLISHABLE_KEY: "eyJlegacy-anon-test-key"
   });
   try {
     const response = await handler(new Request("https://agency.example/.netlify/functions/qr-studio-config"));
