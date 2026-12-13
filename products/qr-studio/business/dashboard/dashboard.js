@@ -313,6 +313,7 @@
       $("#sidebar-toggle").setAttribute("aria-expanded",String(opened));
       $("#sidebar-toggle").setAttribute("aria-label",opened?"Close workspace menu":"Open workspace menu");
     });
+    $("#account-button").addEventListener("click",()=>setPanel("profile"));
     $("#sign-out").addEventListener("click",async()=>{
       if(state.client)await state.client.auth.signOut();
       localStorage.removeItem("sdc-qr-demo-mode");window.location.href="../";
@@ -341,10 +342,18 @@
     await loadConfig();
     if(state.config?.configured){
       try{await initializeLive();}
-      catch(error){$("#backend-banner").hidden=false;$("#backend-banner span").textContent="Connected account data could not be loaded: "+error.message;state.demo=true;const demo=loadDemoData();state.business=demo.business;state.members=demo.members;state.categories=demo.categories;state.items=demo.items;state.subscription=demo.subscription;refreshDemoUi();}
+      catch(error){
+        state.demo=true;
+        const demo=loadDemoData();state.business=demo.business;state.members=demo.members;state.categories=demo.categories;state.items=demo.items;state.subscription=demo.subscription;
+        refreshDemoUi();
+        $("#demo-banner").hidden=true;$("#backend-banner").hidden=false;
+        $("#backend-banner span").textContent="Live business data could not be loaded ("+error.message+"). You are seeing clearly labelled sample data only; no live changes are being saved.";
+        $("#environment-label").textContent="BACKEND ERROR · DEMO DATA";
+      }
     }else{
       state.demo=true;$("#demo-banner").hidden=true;$("#backend-banner").hidden=false;
       $("#backend-banner span").textContent="Live accounts, cloud records and staff invitations are not active yet. This is sample data for layout review only.";
+      $("#environment-label").textContent="PREVIEW · NOT CONNECTED";
       const demo=loadDemoData();state.business=demo.business;state.members=demo.members;state.categories=demo.categories;state.items=demo.items;state.subscription=demo.subscription;refreshDemoUi();
       $("#demo-banner").hidden=true;$("#backend-banner").hidden=false;
     }
