@@ -175,26 +175,33 @@
       "sourceCommit": "8dc917186f43df7819f3acaf0630bc592ff4501a",
       "publicUrl": null,
       "candidateDisposition": "development-preview-only",
-      "currentState": "Development preview with browser-side QR rendering, selectable patterns and 12 style presets, logo/sticker uploads, independent marker colors, gradient palettes, side-specific frames, PNG/SVG export, local QR decoding, and an editable Design Studio for cards, vouchers, catalogues and menu cards. Design drafts persist in the current browser only.",
+      "currentState": "Development preview with a browser-side advanced QR designer and Design Studio, plus Phase 3 owner account/sign-in pages, an installable PWA app shell, owner/manager dashboard previews, business profile, team/role model, product/service category and item flows, subscription/trial UI, a reviewable multi-tenant RLS schema blueprint, a runtime public-key config endpoint, and a private staff-invitation Edge Function. Demo changes are local only. No dedicated SDC QR Studio Supabase project has been connected or migrated.",
       "accessModel": "Public static preview only. No business registration, customer accounts, tenant workspaces, saved designs, staff sessions or live customer ordering are available.",
-      "licenseEvidence": "Pinned qr-code-styling 1.9.2 (MIT) and jsQR 1.4.0 (Apache-2.0) are loaded from jsDelivr; full notices are included in products/qr-studio/THIRD-PARTY-NOTICES.md. Review and deployment policy remains required.",
-      "installationEvidence": "No Android, iOS, Windows or PWA business application has been built or verified. Current preview is a static website page only.",
+      "licenseEvidence": "Pinned qr-code-styling 1.9.2 (MIT), jsQR 1.4.0 (Apache-2.0), and @supabase/supabase-js 2.120.0 (MIT) are documented in products/qr-studio/THIRD-PARTY-NOTICES.md.",
+      "installationEvidence": "An installable PWA manifest, icon and app-shell service worker are present for the business workspace. Actual installation must be tested on supported desktop/mobile browsers; a production native Android/iOS/Windows installer does not exist.",
       "pricing": "The proposed commercial target is USD 10 monthly or USD 100 annually with a seven-day trial. This is not an implemented subscription or an approved active sales offer.",
       "supportAndUpdates": "No customer support, SLA, update cadence, maintenance policy or data-retention commitment is approved.",
       "releaseReadiness": "development-only",
       "blockers": [
-        "Complete browser compatibility, scanner accuracy, logo-size and contrast testing; decide whether to self-host the pinned QR libraries and add integrity/update controls.",
-        "Implement saved designs, dynamic QR routing and authenticated business workspaces with strict multi-tenant isolation.",
-        "Implement trial/subscription billing and approve customer terms, refund policy, support and updates.",
-        "Implement anonymous guest sessions, table-safe ordering, waiter confirmation, kitchen display, realtime alerts, preparation estimates, billing and payment audit trails.",
-        "Complete security, privacy, accessibility, responsive, load, backup and operational testing before public launch."
+        "Create and approve a separate SDC QR Studio Supabase project. Do not reuse Naffeez or another product database.",
+        "Generate a formal Supabase migration with the CLI, review the SQL, apply to a dedicated development project and verify RLS with at least two isolated businesses and cross-tenant negative tests.",
+        "Configure Auth site/redirect URLs, email confirmation and Data API exposure for the required QR Studio tables.",
+        "Configure Netlify public Supabase URL/publishable key, deploy the staff invitation Edge Function with JWT verification and server-only service-role secret, and test invitation acceptance end-to-end.",
+        "Verify private logo/item asset uploads and signed URLs with RLS; complete retention and deletion rules.",
+        "Verify PWA installation and offline-shell behavior on Android, iOS and Windows browsers.",
+        "Implement and approve subscription provider, payment webhooks, invoicing, refunds, tax and trial expiry before taking payment.",
+        "Complete security, privacy, accessibility, load, backup and operational testing before public launch."
       ],
       "evidenceLimitations": [
-        "QR payloads and uploaded logo files are processed in the browser; QR content is not submitted to a QR-rendering API.",
-        "The two pinned QR libraries currently load from jsDelivr; self-hosting, CSP/SRI hardening and dependency monitoring remain production tasks.",
-        "Saved designs are local to the browser and do not sync across devices.",
-        "The menu/cart is still a local interaction demo and does not send live orders to restaurant staff.",
-        "No production accounts, subscriptions, tenant backend, payment processing or installable mobile/desktop app has been verified."
+        "QR payloads and uploaded logos are processed in the browser; QR content is not submitted to an external QR-rendering API.",
+        "Pinned QR styling/scanning and Supabase browser SDK assets load from jsDelivr. Self-hosting, integrity controls and dependency monitoring remain production tasks.",
+        "Design drafts and the Phase 3 demo workspace are saved only in the current browser; live cross-device business data requires the dedicated Supabase project.",
+        "The schema is a reviewable SQL blueprint only. It has not been applied to a database; no dedicated SDC QR Studio Supabase project was created or modified.",
+        "The business registration UI is gated until a dedicated Supabase URL and publishable key are configured. No live accounts have been verified.",
+        "The PWA shell exists, but install testing across Android, iOS and Windows remains required.",
+        "The seven-day trial and $10 monthly / $100 annual pricing are proposed configuration values. Payment processing, invoices, refunds and trial-expiry scheduling are not implemented.",
+        "Staff invitation Edge Function is source code only and has not been deployed or tested against a dedicated Supabase Auth project.",
+        "The restaurant menu/cart remains a local demonstration; guest sessions, real orders, waiters, kitchen workflow and payment are not implemented."
       ]
     }
   ],
