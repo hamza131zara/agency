@@ -161,8 +161,7 @@ Deno.serve(async (request) => {
     }
   }
 
-  const frontendUrl = origin;
-  const redirectTo = new URL("/products/qr-studio/business/", frontendUrl).toString();
+  const redirectTo = new URL("/products/qr-studio/business/", origin).toString();
   let emailSent = false;
   let emailMethod = "";
 
