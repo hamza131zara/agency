@@ -39,7 +39,8 @@
         <button class="workspace-nav-item is-active" data-panel="overview"><span>▦</span> Overview</button>
         <button class="workspace-nav-item" data-panel="profile"><span>◉</span> Business profile</button>
         <button class="workspace-nav-item" data-panel="team"><span>♙</span> Team & roles</button>
-        <button class="workspace-nav-item" data-panel="catalog"><span>▤</span> Products & services</button>
+        <button class="workspace-nav-item" data-panel="catalog"><span>▤</span> Menu & catalogue</button>
+        <button class="workspace-nav-item" data-panel="tables"><span>▦</span> Dining tables</button>
         <button class="workspace-nav-item" data-panel="branding"><span>✳</span> Branding</button>
         <button class="workspace-nav-item" data-panel="subscription"><span>◇</span> Subscription</button>
       </nav>
@@ -60,7 +61,8 @@
         </div>
         <div class="stats-grid">
           <article class="stat-card"><span>TEAM MEMBERS</span><strong id="stat-team">4</strong><small>People in this workspace</small></article>
-          <article class="stat-card"><span>PRODUCTS & SERVICES</span><strong id="stat-products">12</strong><small>Active items in your catalogue</small></article>
+          <article class="stat-card"><span>MENU ITEMS</span><strong id="stat-products">12</strong><small>Active products and services</small></article>
+          <article class="stat-card"><span>DINING TABLES</span><strong id="stat-tables">4</strong><small>Active tables in your workspace</small></article>
           <article class="stat-card"><span>TRIAL STATUS</span><strong id="stat-trial">7 days</strong><small id="stat-trial-detail">Free trial preview</small></article>
           <article class="stat-card"><span>SUBSCRIPTION</span><strong id="stat-plan">Trial</strong><small id="stat-plan-detail">Choose monthly or yearly</small></article>
         </div>
@@ -125,7 +127,7 @@
       </section>
 
       <section class="dashboard-panel" id="panel-catalog" data-panel-section="catalog">
-        <div class="page-heading"><div><span class="eyebrow">BUSINESS CATALOGUE</span><h2>Products <em>& services</em></h2><p>Organize what your customers can browse, scan and discover.</p></div></div>
+        <div class="page-heading"><div><span class="eyebrow">BUSINESS CATALOGUE</span><h2>Menu <em>& catalogue</em></h2><p>Manage menu categories, products and services that customers can browse.</p></div></div>
         <div class="dashboard-columns catalog-columns">
           <form class="content-card" id="category-form">
             <span class="eyebrow">CATEGORIES</span><h2>Add a category</h2>
@@ -149,7 +151,29 @@
         <div class="content-card"><div class="card-heading"><div><span class="eyebrow">CURRENT CATALOGUE</span><h2>Your items</h2></div><span id="catalog-count" class="member-count">12 items</span></div><div class="catalog-list" id="catalog-list"></div></div>
       </section>
 
-      <section class="dashboard-panel" id="panel-branding" data-panel-section="branding">
+<section class="dashboard-panel" id="panel-tables" data-panel-section="tables">
+        <div class="page-heading"><div><span class="eyebrow">FLOOR & SEATING</span><h2>Dining <em>tables</em></h2><p>Set up your seating areas, table labels and guest capacity. Inactive tables stay in your workspace but are not offered for new scans.</p></div></div>
+        <div class="dashboard-columns catalog-columns">
+          <form class="content-card" id="table-form">
+            <span class="eyebrow">ADD A TABLE</span><h2>Create a dining table</h2>
+            <div class="field"><label for="table-label">Table name / number</label><input id="table-label" required maxlength="60" placeholder="e.g. Table 01"></div>
+            <div class="form-grid">
+              <div class="field"><label for="table-area">Area / section</label><input id="table-area" maxlength="60" placeholder="e.g. Terrace"></div>
+              <div class="field"><label for="table-capacity">Guest capacity</label><input id="table-capacity" type="number" min="1" max="50" value="4" required></div>
+            </div>
+            <button class="primary-button" type="submit">Add table</button>
+            <p class="field-help">A permanent table code is generated when each table is created.</p>
+            <span class="form-status" id="table-status" role="status"></span>
+          </form>
+          <article class="content-card">
+            <span class="eyebrow">TABLE MANAGEMENT</span><h2>Your seating plan</h2>
+            <p class="field-help">Update table details, pause a table, or remove a table that is no longer used.</p>
+            <div class="table-list" id="table-list" aria-live="polite"></div>
+          </article>
+        </div>
+      </section>
+
+            <section class="dashboard-panel" id="panel-branding" data-panel-section="branding">
         <div class="page-heading"><div><span class="eyebrow">YOUR VISUAL IDENTITY</span><h2>Business <em>branding</em></h2><p>Your customers see your business identity — never the SDC management workspace.</p></div></div>
         <form class="content-card branding-editor" id="branding-form">
           <div class="branding-preview">
