@@ -103,9 +103,16 @@ Deno.serve(async (request) => {
     return json(403, { error: "only_owner_can_invite_manager" }, origin);
   }
 
+  const { data: business, error: businessError } = await admin
+    .from("businesses")
+    .select("name")
+    .eq("id", businessId)
+    .single();
+  if (businessError || !business) return json(404, { error: "business_not_found" }, origin);
+
   const { data: existingInvitation, error: existingInvitationError } = await admin
     .from("business_invitations")
-    .select("id")
+    .select("id,role,invited_user_id")
     .eq("business_id", businessId)
     .eq("invited_email", email)
     .eq("status", "pending")
@@ -113,68 +120,120 @@ Deno.serve(async (request) => {
     .maybeSingle();
 
   if (existingInvitationError) return json(500, { error: "invitation_lookup_failed" }, origin);
-  if (existingInvitation) return json(409, { error: "invitation_already_pending" }, origin);
-
-  const { data: invitation, error: invitationError } = await admin
-    .from("business_invitations")
-    .insert({
-      business_id: businessId,
-      invited_email: email,
-      role,
-      invited_by: userData.user.id,
-      status: "pending"
-    })
-    .select("id")
-    .single();
-
-  if (invitationError) return json(500, { error: "invitation_record_failed" }, origin);
-
-  // Existing QR Studio users do not need another Auth account. Link the
-  // invitation to that account so their next sign-in can accept the role.
-  let invitedUser = null;
-  for (let page = 1; page <= 5 && !invitedUser; page += 1) {
-    const { data: pageData, error: listError } = await admin.auth.admin.listUsers({ page, perPage: 500 });
-    if (listError) {
-      await admin.from("business_invitations").delete().eq("id", invitation.id);
-      return json(500, { error: "account_lookup_failed" }, origin);
-    }
-    invitedUser = pageData.users.find(user => String(user.email || "").toLowerCase() === email) || null;
-    if (pageData.users.length < 500) break;
+  if (existingInvitation && existingInvitation.role !== role) {
+    return json(409, {
+      error: "invitation_role_conflict",
+      message: "This address already has a pending invitation with a different role. Revoke that invitation before assigning another role."
+    }, origin);
   }
 
-  let emailSent = false;
+  let invitationId = existingInvitation?.id || null;
+  if (!invitationId) {
+    const { data: invitation, error: invitationError } = await admin
+      .from("business_invitations")
+      .insert({
+        business_id: businessId,
+        invited_email: email,
+        role,
+        invited_by: userData.user.id,
+        status: "pending"
+      })
+      .select("id")
+      .single();
+
+    if (invitationError) return json(500, { error: "invitation_record_failed" }, origin);
+    invitationId = invitation.id;
+  }
+
+  let invitedUser = null;
+  if (existingInvitation?.invited_user_id) {
+    const { data: userResult, error: getUserError } = await admin.auth.admin.getUserById(existingInvitation.invited_user_id);
+    if (getUserError) return json(500, { error: "account_lookup_failed" }, origin);
+    invitedUser = userResult.user || null;
+  }
+
   if (!invitedUser) {
-    const redirectTo = new URL("/products/qr-studio/business/", frontendUrl).toString();
+    for (let page = 1; page <= 5 && !invitedUser; page += 1) {
+      const { data: pageData, error: listError } = await admin.auth.admin.listUsers({ page, perPage: 500 });
+      if (listError) return json(500, { error: "account_lookup_failed" }, origin);
+      invitedUser = pageData.users.find(user => String(user.email || "").toLowerCase() === email) || null;
+      if (pageData.users.length < 500) break;
+    }
+  }
+
+  const frontendUrl = origin;
+  const redirectTo = new URL("/products/qr-studio/business/", frontendUrl).toString();
+  let emailSent = false;
+  let emailMethod = "";
+
+  if (!invitedUser) {
     const { data: invited, error: authInviteError } = await admin.auth.admin.inviteUserByEmail(email, {
       redirectTo,
-      data: { display_name: email.split("@")[0] }
+      data: {
+        display_name: email.split("@")[0],
+        business_name: business.name,
+        invitation_role: role,
+        product: "SDC QR Studio"
+      }
     });
+
     if (authInviteError || !invited.user) {
-      await admin.from("business_invitations").delete().eq("id", invitation.id);
-      return json(409, {
+      return json(502, {
         error: "auth_invitation_failed",
-        message: authInviteError?.message || "Could not create the account invitation."
+        invitationPending: true,
+        emailSent: false,
+        message: authInviteError?.message || "The invitation was saved, but Supabase could not send the Auth invitation email. Check the project's SMTP configuration and retry."
       }, origin);
     }
     invitedUser = invited.user;
     emailSent = true;
+    emailMethod = "auth_invite";
+  } else {
+    // Existing accounts get a one-time sign-in link. The auth page checks
+    // pending business invitations before routing to any existing workspace.
+    const notificationClient = createClient(supabaseUrl, publishableKey, {
+      auth: { autoRefreshToken: false, persistSession: false }
+    });
+    const { error: magicLinkError } = await notificationClient.auth.signInWithOtp({
+      email,
+      options: {
+        shouldCreateUser: false,
+        emailRedirectTo: redirectTo
+      }
+    });
+
+    if (magicLinkError) {
+      return json(502, {
+        error: "existing_user_notification_failed",
+        invitationPending: true,
+        emailSent: false,
+        message: "The account is linked to this invitation, but its sign-in email could not be delivered. Check custom SMTP and retry the same email and role."
+      }, origin);
+    }
+    emailSent = true;
+    emailMethod = "existing_account_magic_link";
   }
 
   const { error: attachError } = await admin
     .from("business_invitations")
     .update({ invited_user_id: invitedUser.id })
-    .eq("id", invitation.id);
+    .eq("id", invitationId);
 
   if (attachError) {
-    await admin.from("business_invitations").delete().eq("id", invitation.id);
-    return json(500, { error: "invitation_link_failed" }, origin);
+    return json(500, {
+      error: "invitation_link_failed",
+      emailSent,
+      message: "The email was sent but the account link could not be saved. Contact support before retrying."
+    }, origin);
   }
 
   return json(200, {
     ok: true,
     emailSent,
-    message: emailSent
-      ? "Invitation email sent. The invited person must confirm their address and accept the business invitation before receiving access."
-      : "This person already has a QR Studio account. Their invitation is linked; ask them to sign in to accept the assigned role."
+    emailMethod,
+    invitationId,
+    message: emailMethod === "auth_invite"
+      ? "Invitation email sent. The new staff member must confirm their email and sign in to accept the assigned business role."
+      : "A secure sign-in link was emailed to the existing QR Studio account. After sign-in, the invitation will be accepted and the invited business will open."
   }, origin);
 });
