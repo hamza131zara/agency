@@ -1,0 +1,43 @@
+# SDC QR Studio Supabase CLI configuration.
+# The "production" remote is the dedicated QR Studio backend. Other SDC
+# products must use separate Supabase project references and config remotes.
+project_id = "sdc-qr-studio"
+
+[api]
+enabled = true
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+major_version = 17
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:3000"
+additional_redirect_urls = ["http://127.0.0.1:3000/**"]
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+
+[functions.invite-business-member]
+verify_jwt = true
+
+[remotes.production]
+project_id = "cqczgdrcgxwvfxlbrhze"
+
+[remotes.production.auth]
+site_url = "https://softwaredamagecontrol.com"
+additional_redirect_urls = [
+  "https://softwaredamagecontrol.com/products/qr-studio/business/",
+  "https://www.softwaredamagecontrol.com/products/qr-studio/business/",
+  "https://deploy-preview-68--software-damage-control.netlify.app/products/qr-studio/business/"
+]
+
+[remotes.production.auth.email]
+enable_signup = true
+enable_confirmations = true
+
+[remotes.production.functions.invite-business-member]
+verify_jwt = true
