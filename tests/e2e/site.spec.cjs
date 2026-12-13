@@ -622,6 +622,24 @@ test.describe('Phase I route and content checks', () => {
     await expect(page.locator('#menu-view')).toBeVisible();
   });
 
+  test('SDC QR Studio team roster shows pending demo invitations without claiming email delivery', async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('sdc-qr-business-demo-v1', JSON.stringify({
+        members: [
+          {id:'owner-demo',name:'Demo Owner',email:'owner@example.invalid',role:'owner',membership_status:'active'},
+          {id:'pending-invite-1',invitation_id:'pending-invite-1',name:'qa-pending',email:'qa-pending@example.invalid',role:'waiter',membership_status:'invited'}
+        ]
+      }));
+    });
+    await page.goto('/products/qr-studio/business/dashboard/?demo=1');
+    await page.getByRole('button', { name: /Team & roles/i }).click();
+    const pending = page.locator('.member-row').filter({ hasText: 'qa-pending@example.invalid' });
+    await expect(pending.locator('.member-status')).toContainText('Invitation pending');
+    await expect(pending.getByRole('button', { name: 'Resend email' })).toBeVisible();
+    await pending.getByRole('button', { name: 'Resend email' }).click();
+    await expect(page.locator('#toast')).toContainText('Demo invitation only. No email was sent.');
+  });
+
   test('SDC QR Studio business account page clearly distinguishes live auth from preview mode', async ({ page }) => {
     await page.goto('/products/qr-studio/business/');
     await expect(page).toHaveTitle(/Business Workspace/);
