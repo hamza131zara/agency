@@ -24,15 +24,17 @@ function restoreEnvironment() {
   }
 }
 
-test("QR Studio config endpoint fails closed when public Supabase config is missing", async () => {
+test("QR Studio config endpoint uses only the dedicated public project fallback when overrides are missing", async () => {
   setEnvironment();
   try {
     const response = await handler(new Request("https://agency.example/.netlify/functions/qr-studio-config"));
     assert.equal(response.status, 200);
     const payload = await response.json();
-    assert.equal(payload.configured, false);
-    assert.equal("publishableKey" in payload, false);
+    assert.equal(payload.configured, true);
+    assert.equal(payload.supabaseUrl, "https://cqczgdrcgxwvfxlbrhze.supabase.co");
+    assert.match(payload.publishableKey, /^sb_publishable_/);
     assert.equal("serviceRoleKey" in payload, false);
+    assert.equal(JSON.stringify(payload).includes("SUPABASE_SERVICE_ROLE_KEY"), false);
   } finally {
     restoreEnvironment();
   }
