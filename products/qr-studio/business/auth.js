@@ -62,13 +62,6 @@
 
       if (memberships?.length) {
         localStorage.removeItem(pendingKey);
-        await state.client.auth.updateUser({
-          data: {
-            pending_business_name: null,
-            pending_business_type: null,
-            pending_billing_interval: null
-          }
-        });
         window.location.href = "./dashboard/";
         return true;
       }
@@ -97,6 +90,13 @@
         });
         if (error) throw error;
         localStorage.removeItem(pendingKey);
+        await state.client.auth.updateUser({
+          data: {
+            pending_business_name: null,
+            pending_business_type: null,
+            pending_billing_interval: null
+          }
+        });
         window.location.href = "./dashboard/";
         return true;
       }
