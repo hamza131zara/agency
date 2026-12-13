@@ -409,7 +409,8 @@ function loadDesign(){
     "design-business-name":fields.businessName,"design-tagline":fields.tagline,"design-contact":fields.contact,
     "design-location":fields.location,"design-headline":fields.headline,"design-description":fields.description,
     "design-list":fields.items,"design-qr-destination":fields.qrDestination,"design-font":fields.font,
-    "design-font-size":String(fields.fontSize||28)
+    "design-font-size":String(fields.fontSize||28),"design-header-color":fields.headerColor||"#222a23",
+    "design-accent-color":fields.accentColor||"#c7f36b","design-background-color":fields.backgroundColor||"#f1eee7"
   };
   Object.entries(values).forEach(([id,value])=>{if(value!==undefined&&$("#"+id))$("#"+id).value=value;});
   designLogoDataUrl=fields.logoDataUrl||"";
