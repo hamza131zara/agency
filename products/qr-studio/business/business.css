@@ -189,3 +189,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .progress-track .progress-one-fifth{width:20%}
 .dashboard-toast{position:fixed;z-index:80;bottom:22px;left:50%;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;background:#e2f6be;color:#15200b;padding:11px 16px;border-radius:10px;font-size:11px;font-weight:800;box-shadow:0 12px 40px #0008;max-width:calc(100vw - 30px)}
 .dashboard-toast.is-visible{opacity:1;transform:translate(-50%,0)}
+
+.app-footer nav,.dashboard-footer nav{display:flex;flex-wrap:wrap;gap:14px}
+.app-footer nav a,.dashboard-footer nav a{color:#96a19e;font-size:10px}
+.app-footer nav a:hover,.dashboard-footer nav a:hover{color:var(--lime)}
