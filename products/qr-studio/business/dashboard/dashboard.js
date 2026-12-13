@@ -574,7 +574,7 @@
         $("#environment-label").textContent="BACKEND ERROR · DEMO DATA";
       }
     }else{
-      state.demo=true;$("#demo-banner").hidden=true;$("#backend-banner").hidden=false;
+      state.demo=true;state.role="owner";configureInviteRole();$("#demo-banner").hidden=true;$("#backend-banner").hidden=false;
       $("#backend-banner span").textContent="Live accounts, cloud records and staff invitations are not active yet. This is sample data for layout review only.";
       $("#environment-label").textContent="PREVIEW · NOT CONNECTED";
       const demo=loadDemoData();state.business=demo.business;state.members=demo.members;state.categories=demo.categories;state.items=demo.items;state.tables=demo.tables;state.subscription=demo.subscription;refreshDemoUi();
