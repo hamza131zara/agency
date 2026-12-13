@@ -235,6 +235,11 @@ Fresh lime cooler | Rs. 420
 Chocolate tart | Rs. 650</textarea><p class="field-help">Use one item per line. For prices, separate the name and price with a vertical bar.</p></div>
           <div class="field"><label for="design-qr-destination">QR destination link</label><input id="design-qr-destination" type="url" value="https://example.com/your-business" placeholder="https://yourbusiness.com"></div>
           <div class="two">
+            <div class="field"><label for="design-header-color">Header color</label><input id="design-header-color" type="color" value="#222a23"></div>
+            <div class="field"><label for="design-accent-color">Accent color</label><input id="design-accent-color" type="color" value="#c7f36b"></div>
+          </div>
+          <div class="field"><label for="design-background-color">Card background</label><input id="design-background-color" type="color" value="#f1eee7"></div>
+          <div class="two">
             <div class="field"><label for="design-font">Typography</label><select id="design-font"><option value="Manrope,Arial,sans-serif">Manrope</option><option value="Arial,sans-serif">Arial</option><option value="Georgia,serif">Georgia</option><option value="'Courier New',monospace">Courier New</option></select></div>
             <div class="field"><label for="design-font-size">Heading size</label><select id="design-font-size"><option value="24">Compact</option><option value="28" selected>Standard</option><option value="34">Large</option></select></div>
           </div>
@@ -245,6 +250,9 @@ Chocolate tart | Rs. 650</textarea><p class="field-help">Use one item per line. 
             <button class="btn secondary" id="load-design" type="button">Open saved</button>
             <button class="btn secondary" id="delete-design" type="button">Delete saved</button>
             <button class="btn secondary" id="print-design" type="button">Print / Save PDF</button>
+            <button class="btn secondary" id="download-design-png" type="button">Download PNG</button>
+            <button class="btn secondary" id="download-design-svg" type="button">Download SVG</button>
+            <button class="btn secondary" id="download-design-qr" type="button">Download QR only</button>
           </div>
           <p id="design-save-status" class="field-help" aria-live="polite">Drafts are saved locally in this browser. Cloud sync between devices requires a business account and backend, planned for Phase 3.</p>
         </section>
