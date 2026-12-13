@@ -42,6 +42,8 @@ const PAGES = [
   '/team.html',
   '/products.html',
   '/products/qr-studio/',
+  '/products/qr-studio/business/',
+  '/products/qr-studio/business/dashboard/',
   '/products/strideto.html',
   '/products/regexlab.html',
   '/products/jotjson.html',
@@ -618,6 +620,70 @@ test.describe('Phase I route and content checks', () => {
     await expect(page.getByRole('tab', { name: 'Menu Preview' })).toBeVisible();
     await page.getByRole('tab', { name: 'Menu Preview' }).click();
     await expect(page.locator('#menu-view')).toBeVisible();
+  });
+
+  test('SDC QR Studio business account page clearly distinguishes live auth from preview mode', async ({ page }) => {
+    await page.goto('/products/qr-studio/business/');
+    await expect(page).toHaveTitle(/Business Workspace/);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('#config-notice')).toBeVisible();
+    await expect(page.locator('#auth-submit')).toBeDisabled();
+    await expect(page.getByRole('link', { name: /Preview owner dashboard/i })).toHaveAttribute('href', './dashboard/?demo=1');
+    await page.getByRole('tab', { name: 'Sign in' }).click();
+    await expect(page.locator('#signup-fields')).toBeHidden();
+    await expect(page.locator('#auth-card-title')).toHaveText('Sign in to your workspace');
+    await page.getByRole('tab', { name: 'Create account' }).click();
+    await expect(page.locator('#signup-fields')).toBeVisible();
+  });
+
+  test('SDC QR Studio owner workspace demo supports profile, team and catalogue interactions', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/products/qr-studio/business/dashboard/?demo=1');
+    await expect(page).toHaveTitle(/Owner Dashboard/);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('#demo-banner')).toBeVisible();
+    await expect(page.locator('#environment-label')).toHaveText('DEMO WORKSPACE');
+    await expect(page.locator('#stat-team')).toHaveText('4');
+
+    await page.getByRole('button', { name: /Business profile/i }).click();
+    await page.getByLabel('Business name').fill('QA QR Studio Cafe');
+    await page.getByRole('button', { name: 'Save profile' }).click();
+    await expect(page.locator('#sidebar-business-name')).toHaveText('QA QR Studio Cafe');
+
+    await page.getByRole('button', { name: /Team & roles/i }).click();
+    await page.getByLabel('Staff email address').fill('qa-waiter@example.com');
+    await page.getByRole('button', { name: 'Invite team member' }).click();
+    await expect(page.locator('#member-count')).toHaveText('5 members');
+    await expect(page.locator('#invite-status')).toContainText('No email was sent');
+
+    await page.getByRole('button', { name: /Products & services/i }).click();
+    await page.getByLabel('Name', { exact: true }).fill('QA Matcha Latte');
+    await page.getByLabel('Price').fill('520');
+    await page.getByRole('button', { name: 'Add to catalogue' }).click();
+    await expect(page.locator('#stat-products')).toHaveText('4');
+    await expect(page.locator('#catalog-list')).toContainText('QA Matcha Latte');
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.reload();
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth
+    }));
+    expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+    await expect(page.locator('#demo-banner')).toBeVisible();
+  });
+
+  test('SDC QR Studio business PWA exposes a standalone manifest and app shell', async ({ page }) => {
+    await page.goto('/products/qr-studio/business/');
+    const manifestResponse = await page.request.get('/products/qr-studio/business/manifest.webmanifest');
+    expect(manifestResponse.ok()).toBeTruthy();
+    const manifest = await manifestResponse.json();
+    expect(manifest.display).toBe('standalone');
+    expect(manifest.start_url).toBe('./?source=pwa');
+    await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', './manifest.webmanifest');
+    const workerResponse = await page.request.get('/products/qr-studio/business/sw.js');
+    expect(workerResponse.ok()).toBeTruthy();
+    expect(await workerResponse.text()).toContain('SHELL_FILES');
   });
 
   test('five public product detail pages share a complete and navigable structure', async ({ page }) => {
