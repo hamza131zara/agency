@@ -154,13 +154,15 @@
       if (data.session) {
         await createPendingBusiness();
       }
-      state.client.auth.onAuthStateChange(async (event, session) => {
+      state.client.auth.onAuthStateChange((event, session) => {
         if (event === "SIGNED_IN" && session) {
-          try {
-            await createPendingBusiness();
-          } catch (error) {
-            setStatus(error.message || "Could not finish business setup. Please contact support.", "error");
-          }
+          // Do not await Supabase calls inside the Auth event callback. Defer
+          // business bootstrap until after the Auth internal lock is released.
+          window.setTimeout(() => {
+            createPendingBusiness().catch(error => {
+              setStatus(error.message || "Could not finish business setup. Please contact support.", "error");
+            });
+          }, 0);
         }
       });
     } catch (error) {
