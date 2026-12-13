@@ -14,7 +14,8 @@ function json(status, payload, origin) {
     headers.set("access-control-allow-headers", "authorization, apikey, content-type");
     headers.set("access-control-allow-methods", "POST, OPTIONS");
   }
-  return new Response(JSON.stringify(payload), { status, headers });
+  const body = status === 204 ? null : JSON.stringify(payload);
+  return new Response(body, { status, headers });
 }
 
 Deno.serve(async (request) => {
@@ -82,6 +83,18 @@ Deno.serve(async (request) => {
   if (role === "manager" && membership.role !== "owner") {
     return json(403, { error: "only_owner_can_invite_manager" }, origin);
   }
+
+  const { data: existingInvitation, error: existingInvitationError } = await admin
+    .from("business_invitations")
+    .select("id")
+    .eq("business_id", businessId)
+    .eq("invited_email", email)
+    .eq("status", "pending")
+    .gt("expires_at", new Date().toISOString())
+    .maybeSingle();
+
+  if (existingInvitationError) return json(500, { error: "invitation_lookup_failed" }, origin);
+  if (existingInvitation) return json(409, { error: "invitation_already_pending" }, origin);
 
   const { data: invitation, error: invitationError } = await admin
     .from("business_invitations")
