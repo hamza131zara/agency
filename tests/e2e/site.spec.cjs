@@ -656,6 +656,19 @@ test.describe('Phase I route and content checks', () => {
     await expect(page.locator('#member-count')).toHaveText('5 members');
     await expect(page.locator('#invite-status')).toContainText('No email was sent');
 
+    const invitedStaff = page.locator('.member-row').filter({ hasText: 'qa-waiter@example.com' });
+    await page.getByLabel('Role for qa-waiter@example.com').selectOption('kitchen');
+    await invitedStaff.getByRole('button', { name: 'Save role' }).click();
+    await expect(invitedStaff.locator('.role-tag')).toHaveText('kitchen');
+    await invitedStaff.getByRole('button', { name: 'Suspend' }).click();
+    await expect(invitedStaff.locator('.member-status')).toContainText('Suspended');
+    await expect(page.locator('#stat-team')).toHaveText('4');
+    await expect(page.locator('#member-count')).toHaveText('4 active · 5 total');
+    await invitedStaff.getByRole('button', { name: 'Reactivate' }).click();
+    await expect(invitedStaff.locator('.member-status')).toContainText('Active member');
+    await expect(page.locator('#stat-team')).toHaveText('5');
+    await expect(page.locator('#member-count')).toHaveText('5 members');
+
     await page.getByRole('button', { name: /Menu & catalogue/i }).click();
     await page.getByLabel('Name', { exact: true }).fill('QA Matcha Latte');
     await page.getByLabel('Price').fill('520');
