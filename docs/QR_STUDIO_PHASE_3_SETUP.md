@@ -23,7 +23,6 @@ The QR Studio workspace migrations are applied to the dedicated project:
 - `20261213054004_qr_studio_workspace_policy_hardening`
 - `20261213054346_qr_studio_data_api_least_privilege`
 - `20261213054441_qr_studio_storage_policy_path_fix`
-- `20261213054500` — the actual recorded version is tracked in Supabase migration history (see `supabase/migrations/` for the matching file).
 
 The database contains nine QR Studio tables, each with Row Level Security enabled:
 
