@@ -27,9 +27,6 @@ verify_jwt = true
 [functions.manage-business-member]
 verify_jwt = true
 
-[remotes.production.functions.manage-business-member]
-verify_jwt = true
-
 [remotes.production]
 project_id = "cqczgdrcgxwvfxlbrhze"
 
@@ -44,6 +41,3 @@ additional_redirect_urls = [
 [remotes.production.auth.email]
 enable_signup = true
 enable_confirmations = true
-
-[remotes.production.functions.invite-business-member]
-verify_jwt = true
