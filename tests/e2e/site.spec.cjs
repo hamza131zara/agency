@@ -661,11 +661,11 @@ test.describe('Phase I route and content checks', () => {
     await page.getByLabel('Price').fill('520');
     await page.getByRole('button', { name: 'Add to catalogue' }).click();
     await expect(page.locator('#stat-products')).toHaveText('4');
-    await expect(page.locator('#catalog-list')).toContainText('QA Matcha Latte');
+    await expect(page.locator('#catalog-list input[aria-label="Item name"]').last()).toHaveValue('QA Matcha Latte');
 
     await page.locator('#category-name').fill('QA Beverages');
     await page.getByRole('button', { name: 'Add category' }).click();
-    await expect(page.locator('#category-list')).toContainText('QA Beverages');
+    await expect(page.locator('#category-list input[aria-label="Category name"]').last()).toHaveValue('QA Beverages');
 
     await page.getByRole('button', { name: /Dining tables/i }).click();
     await page.getByLabel('Table name / number').fill('QA Table');
