@@ -894,7 +894,9 @@ if (briefForm) {
   for (const item of legalLinks) {
     const exists = Array.from(footer.querySelectorAll("a[href]")).some(anchor => {
       try {
-        return new URL(anchor.getAttribute("href"), window.location.href).pathname.replace(/\\/+$/, "") === item.path;
+        const currentPath = new URL(anchor.getAttribute("href"), window.location.href).pathname;
+        const normalizedPath = currentPath.endsWith("/") ? currentPath.slice(0, -1) : currentPath;
+        return normalizedPath === item.path;
       } catch {
         return false;
       }
