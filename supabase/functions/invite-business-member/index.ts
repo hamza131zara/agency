@@ -50,7 +50,7 @@ Deno.serve(async (request) => {
   if (!origin || !allowedOrigins.includes(origin)) return json(403, { error: "origin_not_allowed" }, null);
 
   const authorization = request.headers.get("authorization") || "";
-  const token = authorization.match(/^Bearer\\s+(.+)$/i)?.[1];
+  const token = authorization.match(/^Bearer\s+(.+)$/i)?.[1];
   if (!token) return json(401, { error: "missing_access_token" }, origin);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL") || "https://cqczgdrcgxwvfxlbrhze.supabase.co";
@@ -72,7 +72,7 @@ Deno.serve(async (request) => {
   const email = String(body.email || "").trim().toLowerCase();
   const role = String(body.role || "");
   if (!/^[0-9a-f-]{36}$/i.test(businessId) ||
-      !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
       !allowedRoles.has(role)) {
     return json(400, { error: "invalid_invitation_details" }, origin);
   }
