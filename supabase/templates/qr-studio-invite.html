@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>You're invited to SDC QR Studio</title></head>
+<body style="margin:0;background:#f3f5f3;color:#17201c;font-family:Arial,Helvetica,sans-serif">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f3f5f3;padding:36px 14px">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#fff;border:1px solid #e1e7e2;border-radius:18px;overflow:hidden">
+        <tr><td style="padding:26px 32px 18px;background:#101714;color:#fff">
+          <div style="font-size:12px;letter-spacing:2px;font-weight:700;color:#c7f36b">SOFTWARE DAMAGE CONTROL</div>
+          <div style="font-size:26px;font-weight:700;margin-top:10px">QR Studio</div>
+        </td></tr>
+        <tr><td style="padding:32px">
+          <p style="font-size:15px;line-height:1.7;margin:0 0 14px">Hello,</p>
+          <h1 style="font-size:24px;line-height:1.25;margin:0 0 14px">You're invited to join a business workspace</h1>
+          <p style="font-size:15px;line-height:1.7;color:#53615a;margin:0 0 10px">You have been invited to join <strong>{{ .Data.business_name }}</strong> on SDC QR Studio as <strong>{{ .Data.invitation_role }}</strong>.</p>
+          <p style="font-size:15px;line-height:1.7;color:#53615a;margin:0 0 24px">Accept the invitation by confirming your email and signing in. Your assigned role will be activated for this business workspace.</p>
+          <p style="margin:0 0 24px"><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#c7f36b;color:#101714;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:10px">Accept invitation</a></p>
+          <p style="font-size:12px;line-height:1.6;color:#718078;margin:0">If the button does not work, copy this link into your browser:<br><a href="{{ .ConfirmationURL }}" style="color:#286b56;word-break:break-all">{{ .ConfirmationURL }}</a></p>
+          <p style="font-size:12px;line-height:1.6;color:#718078;margin:24px 0 0">If you were not expecting this invitation, ignore this email or contact the business owner.</p>
+        </td></tr>
+        <tr><td style="padding:18px 32px;background:#f8faf8;color:#718078;font-size:11px;line-height:1.6">SDC QR Studio · <a href="{{ .SiteURL }}" style="color:#286b56">{{ .SiteURL }}</a><br>This invitation is intended for {{ .Email }}.</td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
