@@ -23,6 +23,7 @@ The QR Studio workspace migrations are applied to the dedicated project:
 - `20261213054004_qr_studio_workspace_policy_hardening`
 - `20261213054346_qr_studio_data_api_least_privilege`
 - `20261213054441_qr_studio_storage_policy_path_fix`
+- `20261213054743_qr_studio_admin_roles_only`
 
 The database contains nine QR Studio tables, each with Row Level Security enabled:
 
@@ -46,7 +47,7 @@ The branch includes these Phase 3 workspace capabilities:
 
 - Email/password business registration and sign-in, with owner business creation.
 - Owner and manager workspace access, plus waiter, kitchen and counter membership roles.
-- Staff invitations through the private `invite-business-member` Edge Function. New accounts receive an Auth invitation email. Existing QR Studio accounts are linked to the invitation and can accept it on their next sign-in.
+- Staff invitations through the private `invite-business-member` Edge Function. New accounts receive an Auth invitation email. Existing QR Studio accounts are linked to the invitation and can accept it on their next sign-in. Only owner/manager roles can edit business settings, menu categories/items and dining tables; waiter, kitchen and counter users are recognized but routed to a later operations workspace.
 - Business profile editing (name, type, business contact, phone, address and currency).
 - Business branding (logo, brand color and tagline); logo files are stored privately in the QR Studio bucket.
 - Menu/category management: create, edit, pause/reactivate and delete categories.
