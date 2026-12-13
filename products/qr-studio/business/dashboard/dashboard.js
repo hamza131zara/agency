@@ -492,7 +492,7 @@
     state.demo=params.get("demo")==="1"||localStorage.getItem("sdc-qr-demo-mode")==="true";
     if(state.demo){
       localStorage.setItem("sdc-qr-demo-mode","true");
-      const demo=loadDemoData();state.business=demo.business;state.members=demo.members;state.categories=demo.categories;state.items=demo.items;state.subscription=demo.subscription;
+      const demo=loadDemoData();state.business=demo.business;state.members=demo.members;state.categories=demo.categories;state.items=demo.items;state.tables=demo.tables;state.subscription=demo.subscription;
       refreshDemoUi();registerPwa();return;
     }
     await loadConfig();
@@ -500,7 +500,7 @@
       try{await initializeLive();}
       catch(error){
         state.demo=true;
-        const demo=loadDemoData();state.business=demo.business;state.members=demo.members;state.categories=demo.categories;state.items=demo.items;state.subscription=demo.subscription;
+        const demo=loadDemoData();state.business=demo.business;state.members=demo.members;state.categories=demo.categories;state.items=demo.items;state.tables=demo.tables;state.subscription=demo.subscription;
         refreshDemoUi();
         $("#demo-banner").hidden=true;$("#backend-banner").hidden=false;
         $("#backend-banner span").textContent="Live business data could not be loaded ("+error.message+"). You are seeing clearly labelled sample data only; no live changes are being saved.";
@@ -510,7 +510,7 @@
       state.demo=true;$("#demo-banner").hidden=true;$("#backend-banner").hidden=false;
       $("#backend-banner span").textContent="Live accounts, cloud records and staff invitations are not active yet. This is sample data for layout review only.";
       $("#environment-label").textContent="PREVIEW · NOT CONNECTED";
-      const demo=loadDemoData();state.business=demo.business;state.members=demo.members;state.categories=demo.categories;state.items=demo.items;state.subscription=demo.subscription;refreshDemoUi();
+      const demo=loadDemoData();state.business=demo.business;state.members=demo.members;state.categories=demo.categories;state.items=demo.items;state.tables=demo.tables;state.subscription=demo.subscription;refreshDemoUi();
       $("#demo-banner").hidden=true;$("#backend-banner").hidden=false;
     }
     registerPwa();
