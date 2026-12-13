@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="./qr-studio.css">
 </head><body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="shell top"><a class="brand" href="../products.html"><span class="mark">⌗</span><span>SDC QR STUDIO<small>SOFTWARE DAMAGE CONTROL</small></span></a><nav class="topnav"><a href="#generator">QR Generator</a><a href="#design">Design Studio</a><a href="#roadmap">Roadmap</a></nav><span class="pill">INTERACTIVE PREVIEW</span></header>
+<header class="shell top"><a class="brand" href="../products.html"><span class="mark">⌗</span><span>SDC QR STUDIO<small>SOFTWARE DAMAGE CONTROL</small></span></a><nav class="topnav"><a href="#generator">QR Generator</a><a href="#design">Design Studio</a><a href="#roadmap">Roadmap</a></nav><span class="pill">CUSTOM QR DESIGN STUDIO</span></header>
 <main id="main" class="shell" data-product-id="qr-studio">
 <section class="hero"><div><div class="eyebrow">A smarter way to connect offline and online</div><h1>Make every scan<br><em>worth something.</em></h1><p>Create branded QR codes for your business, share the right experience instantly, and build a digital front door customers can use without downloading an app.</p></div><aside class="hero-note"><div class="eyebrow">BUILT FOR REAL BUSINESSES</div><strong>One QR. Many possibilities.</strong><p>From a simple Wi-Fi QR to a restaurant table ordering journey — SDC QR Studio is designed to grow with your business.</p><div class="feature-row"><span class="chip">No customer signup</span><span class="chip">Editable destinations</span><span class="chip">Print-ready exports</span></div></aside></section>
 <section class="workspace" id="generator">
@@ -128,14 +128,14 @@
       </div>
       <div class="field"><label>Gradient direction</label><select id="gradient-direction"><option value="45">Diagonal ↘</option><option value="0">Left → Right</option><option value="90">Top → Bottom</option><option value="135">Diagonal ↙</option><option value="180">Reverse horizontal</option></select></div>
       <div class="field"><label>Color palette presets</label><div class="palette-grid" id="palette-grid">
-        <button class="palette-swatch" data-palette="violet" aria-label="Violet to pink"><i style="background:linear-gradient(135deg,#5e0bf0,#f30580)"></i></button>
-        <button class="palette-swatch" data-palette="ocean" aria-label="Blue to teal"><i style="background:linear-gradient(135deg,#054080,#00b8a9)"></i></button>
-        <button class="palette-swatch" data-palette="sunset" aria-label="Orange to red"><i style="background:linear-gradient(135deg,#ff9a24,#e51b45)"></i></button>
-        <button class="palette-swatch" data-palette="forest" aria-label="Green to lime"><i style="background:linear-gradient(135deg,#145b43,#b8df5c)"></i></button>
-        <button class="palette-swatch" data-palette="berry" aria-label="Pink to purple"><i style="background:linear-gradient(135deg,#ed2c93,#673be8)"></i></button>
-        <button class="palette-swatch" data-palette="gold" aria-label="Gold to brown"><i style="background:linear-gradient(135deg,#d8ad54,#744626)"></i></button>
-        <button class="palette-swatch" data-palette="ice" aria-label="Blue to cyan"><i style="background:linear-gradient(135deg,#2448d8,#21d5e8)"></i></button>
-        <button class="palette-swatch" data-palette="mono" aria-label="Black"><i style="background:linear-gradient(135deg,#111111,#777777)"></i></button>
+        <button class="palette-swatch" data-palette="violet" aria-label="Violet to pink"><i class="palette-violet"></i></button>
+        <button class="palette-swatch" data-palette="ocean" aria-label="Blue to teal"><i class="palette-ocean"></i></button>
+        <button class="palette-swatch" data-palette="sunset" aria-label="Orange to red"><i class="palette-sunset"></i></button>
+        <button class="palette-swatch" data-palette="forest" aria-label="Green to lime"><i class="palette-forest"></i></button>
+        <button class="palette-swatch" data-palette="berry" aria-label="Pink to purple"><i class="palette-berry"></i></button>
+        <button class="palette-swatch" data-palette="gold" aria-label="Gold to brown"><i class="palette-gold"></i></button>
+        <button class="palette-swatch" data-palette="ice" aria-label="Blue to cyan"><i class="palette-ice"></i></button>
+        <button class="palette-swatch" data-palette="mono" aria-label="Black"><i class="palette-mono"></i></button>
       </div></div>
     </div>
   </details>
@@ -222,7 +222,7 @@
         <section class="panel">
           <div class="panel-head"><h2>Edit your design</h2><span class="hint">LIVE EDITOR</span></div>
           <div class="field"><label for="design-business-name">Business / store name</label><input id="design-business-name" value="THE GREEN TABLE"></div>
-          <div class="field"><label for="design-tagline">Tagline</label><input id="design-tagline" value="Fresh food. Thoughtfully made."></div>
+          <div class="field"><label for="design-tagline">Tagline</label><input id="design-tagline" value="Fresh food. Thoughtfully made."></div>\n          <div class="field"><label for="design-logo-file">Business logo (optional)</label><input id="design-logo-file" type="file" accept="image/png,image/jpeg,image/webp"><p class="field-help" id="design-logo-note">Add a small logo to your printable design. Stays in this browser.</p></div>
           <div class="two">
             <div class="field"><label for="design-contact">Phone / WhatsApp</label><input id="design-contact" value="+92 300 1234567"></div>
             <div class="field"><label for="design-location">Location</label><input id="design-location" value="Gulberg, Lahore"></div>
@@ -251,7 +251,7 @@ Chocolate tart | Rs. 650</textarea><p class="field-help">Use one item per line. 
         <section class="panel design-preview-panel">
           <div class="panel-head"><h2 id="design-preview-title">Business card preview</h2><span class="hint">CUSTOMER VIEW</span></div>
           <article class="design-preview theme-editorial" id="design-preview" data-design-type="card">
-            <header class="design-preview-header"><span class="design-overline" id="design-overline">A PLACE TO EAT WELL</span><h3 id="design-preview-name">THE GREEN TABLE</h3><p id="design-preview-tagline">Fresh food. Thoughtfully made.</p></header>
+            <header class="design-preview-header"><img class="design-preview-logo" id="design-preview-logo" alt="Business logo" hidden><span class="design-overline" id="design-overline">A PLACE TO EAT WELL</span><h3 id="design-preview-name">THE GREEN TABLE</h3><p id="design-preview-tagline">Fresh food. Thoughtfully made.</p></header>
             <div class="design-preview-body"><h4 id="design-preview-headline">A place to eat well</h4><p id="design-preview-description">Thoughtful food, fresh ingredients and good company.</p><div id="design-preview-items" class="design-preview-items"></div></div>
             <footer class="design-preview-footer"><div><strong id="design-preview-contact">+92 300 1234567</strong><span id="design-preview-location">Gulberg, Lahore</span><small id="design-preview-qr-label">SCAN TO EXPLORE</small></div><div class="design-mini-qr" id="design-qr-holder"></div></footer>
           </article>
