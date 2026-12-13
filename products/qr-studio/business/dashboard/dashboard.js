@@ -15,11 +15,17 @@
     {id:"cat-services",name:"Services",category_type:"service"}
   ];
   const DEMO_ITEMS = [
-    {id:"item-1",name:"Cappuccino",item_type:"product",price:450,currency:"PKR",description:"Double espresso with steamed milk"},
-    {id:"item-2",name:"Chicken sandwich",item_type:"product",price:780,currency:"PKR",description:"Grilled chicken and fresh greens"},
-    {id:"item-3",name:"Fresh lime cooler",item_type:"product",price:420,currency:"PKR",description:"Fresh lime and mint"}
+    {id:"item-1",name:"Cappuccino",item_type:"product",price:450,currency:"PKR",description:"Double espresso with steamed milk",is_active:true},
+    {id:"item-2",name:"Chicken sandwich",item_type:"product",price:780,currency:"PKR",description:"Grilled chicken and fresh greens",is_active:true},
+    {id:"item-3",name:"Fresh lime cooler",item_type:"product",price:420,currency:"PKR",description:"Fresh lime and mint",is_active:true}
   ];
-  const state = { client:null, config:null, business:null, subscription:null, user:null, role:null, demo:false, logoData:"", logoFile:null, categories:[], items:[], members:[] };
+  const DEMO_TABLES = [
+    {id:"table-1",table_code:"table-01-a1b2c3",label:"Table 01",area:"Main hall",capacity:4,is_active:true},
+    {id:"table-2",table_code:"table-02-d4e5f6",label:"Table 02",area:"Main hall",capacity:2,is_active:true},
+    {id:"table-3",table_code:"terrace-01-a7b8c9",label:"Terrace 01",area:"Terrace",capacity:4,is_active:true},
+    {id:"table-4",table_code:"private-01-d0e1f2",label:"Private 01",area:"Private room",capacity:8,is_active:false}
+  ];
+  const state = { client:null, config:null, business:null, subscription:null, user:null, role:null, demo:false, logoData:"", logoFile:null, categories:[], items:[], tables:[], members:[] };
 
   function notice(id,message,kind="") {
     const node=$("#"+id); if(!node)return;
@@ -30,14 +36,28 @@
   function loadDemoData() {
     try {
       const saved=JSON.parse(localStorage.getItem(DEMO_KEY)||"null");
-      return saved && typeof saved==="object" ? saved : {
+      if(saved && typeof saved==="object"){
+        return {
+          ...saved,
+          business:saved.business||{id:"demo-business",name:"The Green Table",business_type:"cafe",currency:"PKR"},
+          members:Array.isArray(saved.members)?saved.members:DEMO_MEMBERS,
+          categories:Array.isArray(saved.categories)?saved.categories:DEMO_CATEGORIES,
+          items:Array.isArray(saved.items)?saved.items:DEMO_ITEMS,
+          tables:Array.isArray(saved.tables)?saved.tables:DEMO_TABLES,
+          subscription:saved.subscription||{status:"trialing",billing_interval:"monthly",trial_ends_at:new Date(Date.now()+7*86400000).toISOString()}
+        };
+      }
+      return {
         business:{id:"demo-business",name:"The Green Table",business_type:"cafe",contact_email:"hello@thegreentable.example",phone:"+92 300 1234567",address_text:"Gulberg, Lahore",currency:"PKR",brand_color:"#0f8778",tagline:"Fresh food. Thoughtfully made.",preferred_billing_interval:"monthly"},
-        members:DEMO_MEMBERS,categories:DEMO_CATEGORIES,items:DEMO_ITEMS,subscription:{status:"trialing",billing_interval:"monthly",trial_ends_at:new Date(Date.now()+7*86400000).toISOString()}
+        members:DEMO_MEMBERS,categories:DEMO_CATEGORIES,items:DEMO_ITEMS,tables:DEMO_TABLES,
+        subscription:{status:"trialing",billing_interval:"monthly",trial_ends_at:new Date(Date.now()+7*86400000).toISOString()}
       };
-    } catch { return {business:{name:"The Green Table",business_type:"cafe",currency:"PKR"},members:DEMO_MEMBERS,categories:DEMO_CATEGORIES,items:DEMO_ITEMS,subscription:{status:"trialing",billing_interval:"monthly"}}; }
+    } catch {
+      return {business:{id:"demo-business",name:"The Green Table",business_type:"cafe",currency:"PKR"},members:DEMO_MEMBERS,categories:DEMO_CATEGORIES,items:DEMO_ITEMS,tables:DEMO_TABLES,subscription:{status:"trialing",billing_interval:"monthly"}};
+    }
   }
   function saveDemoData() {
-    try { localStorage.setItem(DEMO_KEY,JSON.stringify({business:state.business,members:state.members,categories:state.categories,items:state.items,subscription:state.subscription})); }
+    try { localStorage.setItem(DEMO_KEY,JSON.stringify({business:state.business,members:state.members,categories:state.categories,items:state.items,tables:state.tables,subscription:state.subscription})); }
     catch { toast("This browser could not save the demo changes."); }
   }
   function toast(message) {
@@ -77,7 +97,8 @@
   }
   function renderStats() {
     $("#stat-team").textContent=state.members.length;
-    $("#stat-products").textContent=state.items.length;
+    $("#stat-products").textContent=state.items.filter(item=>item.is_active!==false).length;
+    $("#stat-tables").textContent=state.tables.filter(table=>table.is_active!==false).length;
     const end=state.subscription?.trial_ends_at?new Date(state.subscription.trial_ends_at):null;
     const days=end?Math.max(0,Math.ceil((end.getTime()-Date.now())/86400000)):7;
     $("#stat-trial").textContent=state.subscription?.status==="trialing"?days+" days":"—";
@@ -105,34 +126,167 @@
     });
     $("#member-count").textContent=state.members.length+" members";
   }
+  function makeAction(label,kind,handler) {
+    const button=document.createElement("button");
+    button.type="button";button.className="row-action "+(kind||"");
+    button.textContent=label;button.addEventListener("click",handler);
+    return button;
+  }
   function renderCategories() {
     const list=$("#category-list"),select=$("#item-category");list.replaceChildren();
     const previous=select.value;select.replaceChildren();
     const uncategorized=document.createElement("option");uncategorized.value="";uncategorized.textContent="Uncategorized";select.appendChild(uncategorized);
     state.categories.forEach(category=>{
-      const row=document.createElement("div");row.className="category-row";
-      const name=document.createElement("strong");name.textContent=category.name;
-      const type=document.createElement("small");type.textContent=category.category_type;
-      row.append(name,type);list.appendChild(row);
-      const option=document.createElement("option");option.value=category.id;option.textContent=category.name;select.appendChild(option);
+      const row=document.createElement("div");row.className="category-row managed-row";
+      const name=document.createElement("input");name.className="inline-input";name.type="text";name.maxLength=80;name.value=category.name;name.setAttribute("aria-label","Category name");
+      const detail=document.createElement("small");detail.className="managed-meta";detail.textContent=(category.category_type||"product")+" · "+(category.is_active===false?"Paused":"Active");
+      const actions=document.createElement("div");actions.className="row-actions";
+      actions.append(
+        makeAction("Save","",()=>saveCategory(category.id,name.value)),
+        makeAction(category.is_active===false?"Activate":"Pause","",()=>toggleCategory(category.id,category.is_active===false)),
+        makeAction("Delete","danger",()=>deleteCategory(category.id))
+      );
+      row.append(name,detail,actions);list.appendChild(row);
+      if(category.is_active!==false){
+        const option=document.createElement("option");option.value=category.id;option.textContent=category.name+" · "+category.category_type;select.appendChild(option);
+      }
     });
     select.value=previous;
   }
   function renderItems() {
     const list=$("#catalog-list");list.replaceChildren();
     state.items.forEach(item=>{
-      const row=document.createElement("div");row.className="catalog-row";
-      const info=document.createElement("span");info.className="catalog-info";
-      const name=document.createElement("strong");name.textContent=item.name;
-      const detail=document.createElement("small");detail.textContent=(item.item_type||"product")+" · "+(item.description||"No description");
-      info.append(name,detail);
-      const price=document.createElement("span");price.className="catalog-price";price.textContent=Number(item.price||0).toLocaleString()+" "+(item.currency||state.business.currency||"PKR");
-      row.append(info,price);list.appendChild(row);
+      const row=document.createElement("div");row.className="catalog-row managed-row";
+      const fields=document.createElement("div");fields.className="managed-fields";
+      const name=document.createElement("input");name.className="inline-input";name.type="text";name.maxLength=120;name.value=item.name;name.setAttribute("aria-label","Item name");
+      const price=document.createElement("input");price.className="inline-input price-input";price.type="number";price.min="0";price.step="0.01";price.value=Number(item.price||0);price.setAttribute("aria-label","Item price");
+      const detail=document.createElement("small");detail.className="managed-meta";detail.textContent=(item.item_type||"product")+" · "+(item.description||"No description")+" · "+(item.is_active===false?"Paused":"Active");
+      fields.append(name,price,detail);
+      const actions=document.createElement("div");actions.className="row-actions";
+      actions.append(
+        makeAction("Save","",()=>saveItem(item.id,name.value,price.value)),
+        makeAction(item.is_active===false?"Activate":"Pause","",()=>toggleItem(item.id,item.is_active===false)),
+        makeAction("Delete","danger",()=>deleteItem(item.id))
+      );
+      row.append(fields,actions);list.appendChild(row);
     });
     $("#catalog-count").textContent=state.items.length+" items";
   }
+  function renderTables() {
+    const list=$("#table-list");list.replaceChildren();
+    state.tables.forEach(table=>{
+      const row=document.createElement("div");row.className="table-admin-row";
+      const fields=document.createElement("div");fields.className="table-admin-fields";
+      const label=document.createElement("input");label.className="inline-input";label.type="text";label.maxLength=60;label.value=table.label;label.setAttribute("aria-label","Table name");
+      const area=document.createElement("input");area.className="inline-input";area.type="text";area.maxLength=60;area.value=table.area||"";area.placeholder="Area / section";area.setAttribute("aria-label","Table area");
+      const capacity=document.createElement("input");capacity.className="inline-input capacity-input";capacity.type="number";capacity.min="1";capacity.max="50";capacity.value=Number(table.capacity||2);capacity.setAttribute("aria-label","Guest capacity");
+      const status=document.createElement("small");status.className="managed-meta";status.textContent=(table.is_active===false?"Paused":"Active")+" · "+table.table_code;
+      fields.append(label,area,capacity,status);
+      const actions=document.createElement("div");actions.className="row-actions";
+      actions.append(
+        makeAction("Save","",()=>saveTable(table.id,label.value,area.value,capacity.value)),
+        makeAction(table.is_active===false?"Activate":"Pause","",()=>toggleTable(table.id,table.is_active===false)),
+        makeAction("Delete","danger",()=>deleteTable(table.id))
+      );
+      row.append(fields,actions);list.appendChild(row);
+    });
+    if(!state.tables.length){
+      const empty=document.createElement("p");empty.className="field-help";empty.textContent="No tables yet. Add your first table to start building your seating plan.";list.appendChild(empty);
+    }
+  }
+  async function saveCategory(id,nameValue) {
+    const name=String(nameValue||"").trim();if(!name||name.length>80){toast("Enter a category name between 1 and 80 characters.");return;}
+    if(state.demo){
+      const row=state.categories.find(item=>item.id===id);if(row)row.name=name;saveDemoData();renderCategories();toast("Demo category updated.");return;
+    }
+    const {data,error}=await state.client.from("business_categories").update({name}).eq("id",id).eq("business_id",state.business.id).select().single();
+    if(error){toast(error.message);return;}
+    state.categories=state.categories.map(item=>item.id===id?data:item);renderCategories();toast("Category updated.");
+  }
+  async function toggleCategory(id,active) {
+    if(state.demo){
+      const row=state.categories.find(item=>item.id===id);if(row)row.is_active=active;saveDemoData();renderCategories();toast(active?"Category activated.":"Category paused.");return;
+    }
+    const {data,error}=await state.client.from("business_categories").update({is_active:active}).eq("id",id).eq("business_id",state.business.id).select().single();
+    if(error){toast(error.message);return;}
+    state.categories=state.categories.map(item=>item.id===id?data:item);renderCategories();toast(active?"Category activated.":"Category paused.");
+  }
+  async function deleteCategory(id) {
+    if(!window.confirm("Delete this category? Items assigned to it will become uncategorized."))return;
+    if(state.demo){state.categories=state.categories.filter(item=>item.id!==id);state.items=state.items.map(item=>item.category_id===id?{...item,category_id:null}:item);saveDemoData();renderCategories();toast("Demo category deleted.");return;}
+    const {error}=await state.client.from("business_categories").delete().eq("id",id).eq("business_id",state.business.id);
+    if(error){toast(error.message);return;}
+    state.categories=state.categories.filter(item=>item.id!==id);state.items=state.items.map(item=>item.category_id===id?{...item,category_id:null}:item);renderCategories();toast("Category deleted.");
+  }
+  async function saveItem(id,nameValue,priceValue) {
+    const name=String(nameValue||"").trim(),price=Number(priceValue);
+    if(!name||name.length>120||!Number.isFinite(price)||price<0){toast("Enter a valid item name and price.");return;}
+    if(state.demo){
+      const row=state.items.find(item=>item.id===id);if(row){row.name=name;row.price=price;}saveDemoData();renderItems();renderStats();toast("Demo menu item updated.");return;
+    }
+    const {data,error}=await state.client.from("business_items").update({name,price}).eq("id",id).eq("business_id",state.business.id).select().single();
+    if(error){toast(error.message);return;}
+    state.items=state.items.map(item=>item.id===id?data:item);renderItems();renderStats();toast("Menu item updated.");
+  }
+  async function toggleItem(id,active) {
+    if(state.demo){
+      const row=state.items.find(item=>item.id===id);if(row)row.is_active=active;saveDemoData();renderItems();renderStats();toast(active?"Menu item activated.":"Menu item paused.");return;
+    }
+    const {data,error}=await state.client.from("business_items").update({is_active:active}).eq("id",id).eq("business_id",state.business.id).select().single();
+    if(error){toast(error.message);return;}
+    state.items=state.items.map(item=>item.id===id?data:item);renderItems();renderStats();toast(active?"Menu item activated.":"Menu item paused.");
+  }
+  async function deleteItem(id) {
+    if(!window.confirm("Delete this menu item? This cannot be undone."))return;
+    if(state.demo){state.items=state.items.filter(item=>item.id!==id);saveDemoData();renderItems();renderStats();toast("Demo menu item deleted.");return;}
+    const {error}=await state.client.from("business_items").delete().eq("id",id).eq("business_id",state.business.id);
+    if(error){toast(error.message);return;}
+    state.items=state.items.filter(item=>item.id!==id);renderItems();renderStats();toast("Menu item deleted.");
+  }
+  function makeTableCode(label) {
+    const base=String(label||"table").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"table";
+    return base+"-"+crypto.randomUUID().slice(0,6);
+  }
+  async function createTable(event) {
+    event.preventDefault();
+    const label=$("#table-label").value.trim(),area=$("#table-area").value.trim(),capacity=Number($("#table-capacity").value||2);
+    if(!label||label.length>60||!Number.isInteger(capacity)||capacity<1||capacity>50){notice("table-status","Enter a table name and a capacity between 1 and 50.","error");return;}
+    const payload={table_code:makeTableCode(label),label,area:area||null,capacity,is_active:true,sort_order:state.tables.length};
+    if(state.demo){
+      state.tables.push({id:"demo-"+crypto.randomUUID(),...payload});saveDemoData();renderTables();renderStats();$("#table-form").reset();$("#table-capacity").value="4";notice("table-status","Table added to this browser's demo workspace.","success");return;
+    }
+    const {data,error}=await state.client.from("business_tables").insert({...payload,business_id:state.business.id}).select().single();
+    if(error){notice("table-status",error.message,"error");return;}
+    state.tables.push(data);renderTables();renderStats();$("#table-form").reset();$("#table-capacity").value="4";notice("table-status","Table saved to your business workspace.","success");
+  }
+  async function saveTable(id,labelValue,areaValue,capacityValue) {
+    const label=String(labelValue||"").trim(),area=String(areaValue||"").trim(),capacity=Number(capacityValue);
+    if(!label||label.length>60||area.length>60||!Number.isInteger(capacity)||capacity<1||capacity>50){toast("Check the table name, area and capacity.");return;}
+    const values={label,area:area||null,capacity};
+    if(state.demo){
+      const row=state.tables.find(item=>item.id===id);if(row)Object.assign(row,values);saveDemoData();renderTables();toast("Demo table updated.");return;
+    }
+    const {data,error}=await state.client.from("business_tables").update(values).eq("id",id).eq("business_id",state.business.id).select().single();
+    if(error){toast(error.message);return;}
+    state.tables=state.tables.map(item=>item.id===id?data:item);renderTables();toast("Table updated.");
+  }
+  async function toggleTable(id,active) {
+    if(state.demo){
+      const row=state.tables.find(item=>item.id===id);if(row)row.is_active=active;saveDemoData();renderTables();renderStats();toast(active?"Table activated.":"Table paused.");return;
+    }
+    const {data,error}=await state.client.from("business_tables").update({is_active:active}).eq("id",id).eq("business_id",state.business.id).select().single();
+    if(error){toast(error.message);return;}
+    state.tables=state.tables.map(item=>item.id===id?data:item);renderTables();renderStats();toast(active?"Table activated.":"Table paused.");
+  }
+  async function deleteTable(id) {
+    if(!window.confirm("Delete this table from the seating plan?"))return;
+    if(state.demo){state.tables=state.tables.filter(item=>item.id!==id);saveDemoData();renderTables();renderStats();toast("Demo table deleted.");return;}
+    const {error}=await state.client.from("business_tables").delete().eq("id",id).eq("business_id",state.business.id);
+    if(error){toast(error.message);return;}
+    state.tables=state.tables.filter(item=>item.id!==id);renderTables();renderStats();toast("Table deleted.");
+  }
   function refreshDemoUi() {
-    updateBusinessHeader();renderStats();renderMembers();renderCategories();renderItems();
+    updateBusinessHeader();renderStats();renderMembers();renderCategories();renderItems();renderTables();
     $("#demo-banner").hidden=!state.demo;
     $("#backend-banner").hidden=state.demo;
     $("#environment-label").textContent=state.demo?"DEMO WORKSPACE":"PREVIEW · NOT CONNECTED";
@@ -169,14 +323,15 @@
     }
 
     const businessId=selectedMembership.business_id;
-    const [businessResult,subscriptionResult,membersResult,categoriesResult,itemsResult]=await Promise.all([
+    const [businessResult,subscriptionResult,membersResult,categoriesResult,itemsResult,tablesResult]=await Promise.all([
       state.client.from("businesses").select("*").eq("id",businessId).single(),
       state.client.from("business_subscriptions").select("*").eq("business_id",businessId).maybeSingle(),
       state.client.from("business_memberships").select("user_id,role,membership_status,created_at").eq("business_id",businessId).eq("membership_status","active"),
       state.client.from("business_categories").select("*").eq("business_id",businessId).order("created_at"),
-      state.client.from("business_items").select("*").eq("business_id",businessId).order("created_at")
+      state.client.from("business_items").select("*").eq("business_id",businessId).order("created_at"),
+      state.client.from("business_tables").select("*").eq("business_id",businessId).order("sort_order").order("created_at")
     ]);
-    for(const result of [businessResult,subscriptionResult,membersResult,categoriesResult,itemsResult])if(result.error)throw result.error;
+    for(const result of [businessResult,subscriptionResult,membersResult,categoriesResult,itemsResult,tablesResult])if(result.error)throw result.error;
     state.business=businessResult.data;state.subscription=subscriptionResult.data;
     const memberIds=(membersResult.data||[]).map(row=>row.user_id);
     const {data:profiles,error:profileError}=await state.client.from("qr_studio_profiles")
@@ -187,7 +342,7 @@
       const profile=profileMap.get(row.user_id)||{};
       return {user_id:row.user_id,name:row.user_id===state.user.id?(profile.display_name||"You · Business owner"):(profile.display_name||"Team member"),email:profile.email||null,role:row.role};
     });
-    state.categories=categoriesResult.data||[];state.items=itemsResult.data||[];
+    state.categories=categoriesResult.data||[];state.items=itemsResult.data||[];state.tables=tablesResult.data||[];
     state.demo=false;refreshDemoUi();
     if(state.business.logo_path){
       try{
@@ -208,7 +363,7 @@
   async function createCategory(event) {
     event.preventDefault();const name=$("#category-name").value.trim(),type=$("#category-kind").value;
     if(!name)return;
-    const category={id:"cat-"+crypto.randomUUID(),name,category_type:type};
+    const category={id:"cat-"+crypto.randomUUID(),name,category_type:type,is_active:true};
     if(state.demo){state.categories.push(category);saveDemoData();renderCategories();$("#category-name").value="";toast("Demo category added.");return;}
     const {data,error}=await state.client.from("business_categories").insert({business_id:state.business.id,name,category_type:type}).select().single();
     if(error){toast(error.message);return;}
@@ -218,10 +373,10 @@
     event.preventDefault();
     const item={id:"item-"+crypto.randomUUID(),name:$("#item-name").value.trim(),item_type:$("#item-type").value,price:Number($("#item-price").value||0),currency:state.business.currency||"PKR",description:$("#item-description").value.trim(),category_id:$("#item-category").value||null};
     if(!item.name)return;
-    if(state.demo){state.items.push(item);saveDemoData();renderItems();$("#item-form").reset();renderCategories();toast("Demo catalogue item added.");return;}
+    if(state.demo){item.is_active=true;state.items.push(item);saveDemoData();renderItems();renderStats();$("#item-form").reset();renderCategories();toast("Demo menu item added.");return;}
     const {data,error}=await state.client.from("business_items").insert({...item,business_id:state.business.id}).select().single();
     if(error){toast(error.message);return;}
-    state.items.push(data);renderItems();$("#item-form").reset();renderCategories();toast("Catalogue item added.");
+    state.items.push(data);renderItems();renderStats();$("#item-form").reset();renderCategories();toast("Menu item added.");
   }
   async function inviteMember(event) {
     event.preventDefault();
@@ -304,6 +459,7 @@
     $("#profile-form").addEventListener("submit",updateProfile);
     $("#category-form").addEventListener("submit",createCategory);
     $("#item-form").addEventListener("submit",createItem);
+    $("#table-form").addEventListener("submit",createTable);
     $("#invite-form").addEventListener("submit",inviteMember);
     $("#branding-form").addEventListener("submit",saveBranding);
     $("#brand-logo-file").addEventListener("change",event=>showLogo(event.target.files?.[0]));
