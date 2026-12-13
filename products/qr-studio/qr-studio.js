@@ -418,6 +418,27 @@ function loadDesign(){
   $("#design-save-status").textContent="Opened: "+item.title+". Changes are not saved until you select Save design again.";
   toast("Saved design opened.");
 }
+function duplicateDesign(){
+  const id=$("#saved-design-select")?.value;
+  const source=savedDesigns().find(item=>item.id===id);
+  if(!source){toast("Choose a saved design to duplicate.");return;}
+  const copy={
+    id:"design-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),
+    title:source.title+" · Copy",
+    updatedAt:new Date().toISOString(),
+    fields:JSON.parse(JSON.stringify(source.fields||{}))
+  };
+  try{
+    const list=savedDesigns();list.unshift(copy);
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(list.slice(0,50)));
+    refreshSavedDesignList(copy.id);
+    $("#design-save-status").textContent="Duplicate saved in this browser. Edit it independently and save your changes.";
+    toast("Design duplicated.");
+  }catch(error){
+    console.error("Duplicate design failed:",error);
+    toast("Could not duplicate this design; browser storage may be full.");
+  }
+}
 function deleteDesign(){
   const id=$("#saved-design-select")?.value;if(!id){toast("Choose a saved design to delete.");return;}
   localStorage.setItem(STORAGE_KEY,JSON.stringify(savedDesigns().filter(item=>item.id!==id)));
@@ -526,6 +547,7 @@ function initializeDesignStudio(){
   });
   $("#save-design")?.addEventListener("click",saveDesign);
   $("#load-design")?.addEventListener("click",loadDesign);
+  $("#duplicate-design")?.addEventListener("click",duplicateDesign);
   $("#delete-design")?.addEventListener("click",deleteDesign);
   $("#print-design")?.addEventListener("click",()=>{renderDesignPreview();window.print();});
   $("#download-design-svg")?.addEventListener("click",()=>downloadDesign("svg"));
