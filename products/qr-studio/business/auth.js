@@ -183,6 +183,14 @@
     const email = $("#account-email").value.trim().toLowerCase();
     const password = $("#account-password").value;
     if (!email || !password) return;
+    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus("Enter a valid business owner email address.", "error");
+      return;
+    }
+    if (password.length < 8) {
+      setStatus("Use a password with at least 8 characters.", "error");
+      return;
+    }
     setBusy(true);
     setStatus(state.mode === "signup" ? "Creating your secure account…" : "Signing in…");
     try {
@@ -191,7 +199,7 @@
         const businessName = $("#business-name").value.trim();
         const businessType = $("#business-type").value;
         const billingInterval = document.querySelector('input[name="billing_interval"]:checked')?.value || "monthly";
-        if (!ownerName || !businessName || !businessType) throw new Error("Complete your owner and business details.");
+        if (!ownerName || businessName.length < 2 || !businessType) throw new Error("Enter your name, a business name with at least 2 characters, and a business type.");
         if (password !== $("#confirm-password").value) throw new Error("Your passwords do not match.");
         if (!$("#accept-terms").checked) throw new Error("Please accept the Terms and Privacy Policy.");
         localStorage.setItem(pendingKey, JSON.stringify({ ownerName, businessName, businessType, billingInterval }));
