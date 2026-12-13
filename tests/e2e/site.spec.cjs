@@ -536,21 +536,51 @@ test.describe('Phase I route and content checks', () => {
     await expect(page.getByLabel('Availability')).toHaveValue('all');
   });
 
-  test('SDC QR Studio Phase 1 preview exposes QR, business-card and guest-menu interactions', async ({ page }) => {
+  test('SDC QR Studio advanced QR design, validation and editable Design Studio work', async ({ page }) => {
     await page.goto('/products/qr-studio/');
     await expect(page).toHaveTitle(/SDC QR Studio/);
     await expect(page.locator('h1')).toContainText('Make every scan');
-    await expect(page.locator('#qr-image')).toBeVisible();
+    await page.waitForFunction(() => typeof window.QRCodeStyling === 'function' && typeof window.jsQR === 'function');
+    await expect(page.locator('#qr-renderer svg')).toBeVisible();
 
     await page.getByRole('button', { name: /Plain text/i }).click();
-    await expect(page.getByLabel('Text to encode')).toBeVisible();
     await page.getByLabel('Text to encode').fill('Welcome to The Green Table');
-    await page.getByRole('button', { name: 'Generate QR' }).click();
-    await expect(page.locator('#qr-caption')).toContainText('Welcome to The Green Table');
+    await page.locator('#generate').click();
+    await expect(page.locator('#qr-caption')).toHaveText('Welcome to The Green Table');
 
-    await page.getByRole('tab', { name: 'Business Card' }).click();
-    await page.getByLabel('Business name').fill('QA Cafe Preview');
-    await expect(page.locator('#card-name')).toHaveText('QA Cafe Preview');
+    await page.locator('[data-pattern="dots"]').click();
+    await expect(page.locator('[data-pattern="dots"]')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('[data-style-preset="violet"]').click();
+    await expect(page.locator('[data-style-preset="violet"]')).toHaveClass(/is-selected/);
+    await page.locator('#custom-eye-colors').check();
+    await page.locator('#eye-outer-color').fill('#054080');
+    await page.locator('#eye-inner-color').fill('#f30505');
+    await page.locator('#frame-enabled').check();
+    await page.locator('#frame-left').check();
+    await page.locator('#frame-label').fill('SCAN OUR MENU');
+
+    await page.locator('[data-sticker="coffee"]').click();
+    await expect(page.locator('[data-sticker="coffee"]')).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'Validate QR' }).click();
+    await expect(page.locator('#qr-validate-status')).toContainText('Verified', { timeout: 30000 });
+
+    await page.getByRole('tab', { name: 'Design Studio' }).click();
+    await page.getByLabel('Business / store name').fill('QA Cafe Preview');
+    await page.getByLabel('Tagline').fill('A saved cafe design');
+    await page.locator('#design-header-color').fill('#204b43');
+    await page.locator('#design-accent-color').fill('#c7f36b');
+    await page.getByRole('button', { name: /Voucher/i }).click();
+    await expect(page.locator('#design-preview')).toHaveAttribute('data-design-type', 'voucher');
+    await page.getByRole('button', { name: 'Save design' }).click();
+    await expect(page.locator('#saved-design-select option')).toHaveCount(2);
+    await page.getByRole('button', { name: 'Open saved' }).click();
+    await expect(page.locator('#design-preview-name')).toHaveText('QA Cafe Preview');
+    await expect(page.locator('#design-preview')).toHaveAttribute('data-design-type', 'voucher');
+
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download SVG' }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toMatch(/sdc-design-studio\.svg/);
 
     await page.getByRole('tab', { name: 'Menu Preview' }).click();
     await page.getByLabel('Restaurant name').fill('QA Cafe Menu');
