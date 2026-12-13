@@ -168,6 +168,26 @@ begin
 end;
 $$;
 
+create or replace function private.guard_business_item_category()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $
+begin
+  if new.category_id is not null and not exists (
+    select 1
+    from public.business_categories as category
+    where category.id = new.category_id
+      and category.business_id = new.business_id
+      and category.category_type = new.item_type
+  ) then
+    raise exception 'Product/service category must belong to the same business and item type';
+  end if;
+  return new;
+end;
+$;
+
 create or replace function private.guard_business_identity()
 returns trigger
 language plpgsql
@@ -282,6 +302,12 @@ after insert on public.businesses
 for each row execute function private.bootstrap_business_workspace();
 
 drop trigger if exists qr_studio_business_identity_guard on public.businesses;
+
+drop trigger if exists qr_studio_item_category_guard on public.business_items;
+create trigger qr_studio_item_category_guard
+before insert or update of business_id, category_id, item_type
+on public.business_items
+for each row execute function private.guard_business_item_category();
 create trigger qr_studio_business_identity_guard
 before update on public.businesses
 for each row execute function private.guard_business_identity();
@@ -491,6 +517,7 @@ grant execute on function private.has_business_role(uuid,text[]) to authenticate
 revoke all on function private.handle_new_qr_studio_user() from public, anon, authenticated;
 revoke all on function private.bootstrap_business_workspace() from public, anon, authenticated;
 revoke all on function private.guard_business_identity() from public, anon, authenticated;
+revoke all on function private.guard_business_item_category() from public, anon, authenticated;
 revoke all on function private.guard_invitation_identity() from public, anon, authenticated;
 revoke all on function private.touch_updated_at() from public, anon, authenticated;
 
