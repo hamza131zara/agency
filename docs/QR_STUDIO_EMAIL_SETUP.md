@@ -72,7 +72,7 @@ Use test addresses you control. Do not send test invitations to customers or unr
 
 ## Additional Auth security
 
-The latest Supabase Advisor still reports **Leaked Password Protection Disabled**. In the SDC QR Studio project, open **Authentication → Security and Protection / Password Security** and enable leaked-password protection. The exact section label may vary with the dashboard version. Re-run the Auth/security advisor after enabling it.
+The latest Supabase Advisor still reports **Leaked Password Protection Disabled**. Supabase's current Password Security documentation states that leaked-password protection is available on the Pro plan and above. The SDC QR Studio project currently has a $0/month project quote; if it is on the Free plan, this feature may require upgrading. Do not change the project plan without reviewing/approving the recurring cost. If the feature is available on the current plan, open **Authentication → Password Security** and enable it, then re-run the Auth/security advisor. Official reference: https://supabase.com/docs/guides/auth/password-security
 
 ## URL allow-list housekeeping
 
