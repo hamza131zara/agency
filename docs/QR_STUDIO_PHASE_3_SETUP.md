@@ -26,8 +26,9 @@ The QR Studio workspace migrations are applied to the dedicated project:
 - `20261213054743_qr_studio_admin_roles_only`
 - `20261213055132_qr_studio_team_role_management`
 - `20261213055402_qr_studio_team_management_server_only`
+- `20261213101000_qr_studio_single_workspace_per_owner`
 
-The database contains nine QR Studio tables, each with Row Level Security enabled:
+The database contains nine QR Studio tables, each with Row Level Security enabled. One account owns one business workspace in this phase; a unique owner index and signup race handling prevent duplicate workspaces.
 
 - `qr_studio_profiles`
 - `businesses`
@@ -59,6 +60,8 @@ The branch includes these Phase 3 workspace capabilities:
 - Dining table management: create, edit label/area/capacity, pause/reactivate and delete tables.
 - Subscription view with seven-day trial status and monthly/yearly preference.
 - Installable PWA shell that caches local application assets only, not account data or private API responses.
+
+Invitations are checked before an existing membership during sign-in, so a returning user can accept an invitation to another business and open the invited workspace. The dashboard honours that business context after acceptance.
 
 The owner dashboard currently serves owners and managers. Waiter, kitchen and counter accounts authenticate and are recognized as members, and their roles can be administered, but their day-to-day service, kitchen and counter-operation screens belong to the separate Restaurant Operations phase.
 
