@@ -169,11 +169,13 @@
       toast(action==="change_role"?"Demo staff role updated.":action==="suspend"?"Demo staff access suspended.":"Demo staff access restored.");
       return;
     }
-    const {error}=await state.client.rpc("manage_business_member",{
-      p_business_id:state.business.id,
-      p_user_id:userId,
-      p_action:action,
-      p_role:action==="change_role"?role:null
+    const {error}=await state.client.functions.invoke("manage-business-member",{
+      body:{
+        business_id:state.business.id,
+        user_id:userId,
+        action,
+        role:action==="change_role"?role:null
+      }
     });
     if(error){toast(error.message||"Could not update this team member.");return;}
     if(action==="change_role")member.role=role;
