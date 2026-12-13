@@ -25,6 +25,7 @@ The QR Studio workspace migrations are applied to the dedicated project:
 - `20261213054441_qr_studio_storage_policy_path_fix`
 - `20261213054743_qr_studio_admin_roles_only`
 - `20261213055132_qr_studio_team_role_management`
+- `20261213055402_qr_studio_team_management_server_only`
 
 The database contains nine QR Studio tables, each with Row Level Security enabled:
 
