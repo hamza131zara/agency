@@ -340,3 +340,9 @@ input[type="checkbox"]{width:auto;min-width:16px;height:16px;accent-color:var(--
 .design-preview.theme-bold .design-preview-header{background:var(--design-header,#202945)}
 .design-preview.theme-fresh{background:var(--design-bg,#eff5e9)}
 .design-preview.theme-fresh .design-preview-header{background:var(--design-header,#204b43)}
+
+/* Business workspace entry actions */
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hero-actions .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.page-heading h1,.page-heading h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.055em;line-height:1;margin:8px 0}
+.page-heading h2{font-weight:800}
