@@ -360,9 +360,13 @@ alter table public.business_invitations enable row level security;
 -- Team role and membership lifecycle management.
 -- This SECURITY DEFINER RPC is the only browser-authorized path for staff
 -- role changes and soft removal; direct UPDATE/DELETE on memberships remains revoked.
+-- Only the Edge Function's service role can execute the protected team operation.
+drop function if exists public.manage_business_member(uuid,uuid,text,text);
+
 create or replace function public.manage_business_member(
   p_business_id uuid,
   p_user_id uuid,
+  p_actor_user_id uuid,
   p_action text,
   p_role text default null
 )
@@ -370,27 +374,27 @@ returns void
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $$
 declare
   actor_role text;
   target_role text;
   target_status text;
 begin
-  if (select auth.uid()) is null then
-    raise exception 'Authentication required' using errcode = '42501';
+  if p_actor_user_id is null then
+    raise exception 'Verified actor required' using errcode = '42501';
   end if;
 
   select m.role into actor_role
     from public.business_memberships as m
    where m.business_id = p_business_id
-     and m.user_id = (select auth.uid())
+     and m.user_id = p_actor_user_id
      and m.membership_status = 'active';
 
   if actor_role is null or actor_role not in ('owner','manager') then
     raise exception 'Owner or manager access required' using errcode = '42501';
   end if;
 
-  if p_user_id = (select auth.uid()) then
+  if p_user_id = p_actor_user_id then
     raise exception 'You cannot change or suspend your own membership' using errcode = '42501';
   end if;
 
@@ -436,29 +440,11 @@ begin
     raise exception 'Unsupported team management action' using errcode = '22023';
   end if;
 end;
-$;
+$$;
 
-revoke all on function public.manage_business_member(uuid,uuid,text,text) from public, anon, authenticated;
-grant execute on function public.manage_business_member(uuid,uuid,text,text) to authenticated, service_role;
+revoke all on function public.manage_business_member(uuid,uuid,uuid,text,text) from public, anon, authenticated;
+grant execute on function public.manage_business_member(uuid,uuid,uuid,text,text) to service_role;
 
--- Active workspace users may still identify a suspended member in their team roster.
-drop policy if exists "qr_studio_profile_read_visible" on public.qr_studio_profiles;
-create policy "qr_studio_profile_read_visible" on public.qr_studio_profiles
-for select to authenticated
-using (
-  id = (select auth.uid())
-  or exists (
-    select 1
-    from public.business_memberships as own_membership
-    join public.business_memberships as teammate_membership
-      on teammate_membership.business_id = own_membership.business_id
-    where own_membership.user_id = (select auth.uid())
-      and own_membership.membership_status = 'active'
-      and teammate_membership.user_id = qr_studio_profiles.id
-      and teammate_membership.membership_status in ('active','suspended')
-      and private.has_business_role(own_membership.business_id, null)
-  )
-);
 
 -- Profiles are private to the signed-in account.
 drop policy if exists "qr_studio_profile_read_own" on public.qr_studio_profiles;
