@@ -645,7 +645,7 @@ test.describe('Phase I route and content checks', () => {
     await expect(page.locator('#environment-label')).toHaveText('DEMO WORKSPACE');
     await expect(page.locator('#stat-team')).toHaveText('4');
 
-    await page.getByRole('button', { name: /Business profile/i }).click();
+    await page.locator('.workspace-nav-item[data-panel="profile"]').click();
     await page.getByLabel('Business name').fill('QA QR Studio Cafe');
     await page.getByRole('button', { name: 'Save profile' }).click();
     await expect(page.locator('#sidebar-business-name')).toHaveText('QA QR Studio Cafe');
