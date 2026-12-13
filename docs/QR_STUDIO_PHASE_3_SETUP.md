@@ -71,7 +71,7 @@ Optional Netlify overrides:
 - `QR_STUDIO_SUPABASE_URL`
 - `QR_STUDIO_SUPABASE_PUBLISHABLE_KEY`
 
-Never place a Supabase secret/service-role key, SMTP password or payment-provider secret in browser code, a public environment file or static site content. The invitation function uses the project-provided server-side `SUPABASE_SERVICE_ROLE_KEY` environment variable only inside the Edge Function runtime.
+Never place a Supabase secret/service-role key, SMTP password or payment-provider secret in browser code, a public environment file or static site content. Both staff Edge Functions use the project-provided server-side `SUPABASE_SERVICE_ROLE_KEY` environment variable only inside their Edge Function runtimes.
 
 ## Authentication URL configuration still required
 
@@ -106,7 +106,7 @@ If the production or preview frontend origin changes, update the function's `def
 
 ## CLI and configuration-as-code
 
-The repository includes `supabase/config.toml`. It identifies the dedicated QR Studio production remote by project reference and records the intended production Auth Site URL, Redirect URL allow-list, email confirmation setting and JWT verification for `invite-business-member`. The same file keeps local development pointed at localhost.
+The repository includes `supabase/config.toml`. It identifies the dedicated QR Studio production remote by project reference and records the intended production Auth Site URL, Redirect URL allow-list, email confirmation setting, and JWT verification for both `invite-business-member` and `manage-business-member`. The same file keeps local development pointed at localhost.
 
 The remote configuration block is stored in Git but has **not** been pushed to the hosted Auth service. Review it before applying. With Supabase CLI v3, after installing the CLI and authenticating, inspect the project config diff and then use the `production` remote only after confirming the proposed Auth changes. The manual Supabase Dashboard Auth URL Configuration path above remains the direct alternative.
 
