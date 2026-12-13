@@ -257,6 +257,14 @@
   }
   function registerPwa() {
     if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{});
+    let installPrompt=null;
+    window.addEventListener("beforeinstallprompt",event=>{
+      event.preventDefault();installPrompt=event;$("#install-app").hidden=false;
+    });
+    $("#install-app")?.addEventListener("click",async()=>{
+      if(!installPrompt){toast("On iPhone or iPad, open Share and choose Add to Home Screen.");return;}
+      installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("#install-app").hidden=true;
+    });
   }
   async function initialize() {
     bindUi();
