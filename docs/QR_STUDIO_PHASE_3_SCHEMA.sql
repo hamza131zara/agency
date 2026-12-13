@@ -1,5 +1,4 @@
--- SDC QR Studio — Phase 3 business workspace schema blueprint
--- SDC QR Studio Phase 3 business workspace schema. Deployed to the dedicated QR Studio Supabase project.
+-- SDC QR Studio — Phase 3 business workspace schema (applied to the dedicated QR Studio project).
 -- Authorization is membership-based. Never trust auth user_metadata for roles or business access.
 
 create schema if not exists private;
