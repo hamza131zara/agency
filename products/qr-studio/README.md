@@ -47,3 +47,17 @@ This is the current development preview for SDC QR Studio, built as a static app
 - Seven-day trial.
 - USD $10 monthly.
 - USD $100 annually.
+
+## Phase 3 — Business workspace preview
+
+The owner/staff workspace preview lives under `products/qr-studio/business/`.
+
+- Business registration and sign-in UI, with a visible live-configuration gate.
+- PWA manifest, install icon and service worker for the owner application shell.
+- Owner/manager dashboard previews for business profile, staff roles, product/service categories, catalogue items, branding and subscription preferences.
+- Local demo mode is labelled and persists only in the current browser.
+- Database schema blueprint: `docs/QR_STUDIO_PHASE_3_SCHEMA.sql`.
+- Dedicated Supabase setup: `docs/QR_STUDIO_PHASE_3_SETUP.md`.
+- Private staff invitation Edge Function: `supabase/functions/invite-business-member/index.ts`.
+
+**Live accounts are not enabled yet.** A separate SDC QR Studio Supabase project, Auth redirect settings, Data API table exposure, database migration and Edge Function secrets must be configured. Existing product databases must not be reused. Pricing shown in the preview is proposed pricing; payment collection, subscription lifecycle and automated trial expiry are not implemented.
