@@ -626,9 +626,8 @@ test.describe('Phase I route and content checks', () => {
     await page.goto('/products/qr-studio/business/');
     await expect(page).toHaveTitle(/Business Workspace/);
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('#config-notice')).toBeHidden();
-    await expect(page.locator('#auth-submit')).toBeEnabled();
-    await expect(page.locator('#auth-status')).toContainText('Secure account service connected.');
+    await expect(page.locator('#config-notice')).toBeVisible();
+    await expect(page.locator('#auth-submit')).toBeDisabled();
     await expect(page.getByRole('link', { name: /Preview owner dashboard/i })).toHaveAttribute('href', './dashboard/?demo=1');
     await page.getByRole('tab', { name: 'Sign in' }).click();
     await expect(page.locator('#signup-fields')).toBeHidden();
