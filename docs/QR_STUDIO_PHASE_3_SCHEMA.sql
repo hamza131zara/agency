@@ -326,6 +326,25 @@ for update to authenticated
 using (id = (select auth.uid()))
 with check (id = (select auth.uid()));
 
+-- Allow a business member to view only profiles of teammates sharing one of
+-- their active business workspaces. This supports staff roster names/emails.
+drop policy if exists "qr_studio_profile_read_teammates" on public.qr_studio_profiles;
+create policy "qr_studio_profile_read_teammates" on public.qr_studio_profiles
+for select to authenticated
+using (
+  exists (
+    select 1
+    from public.business_memberships as own_membership
+    join public.business_memberships as teammate_membership
+      on teammate_membership.business_id = own_membership.business_id
+    where own_membership.user_id = (select auth.uid())
+      and own_membership.membership_status = 'active'
+      and teammate_membership.user_id = qr_studio_profiles.id
+      and teammate_membership.membership_status = 'active'
+      and private.has_business_role(own_membership.business_id, null)
+  )
+);
+
 -- A business is visible only to an active member of that business.
 drop policy if exists "qr_studio_business_member_read" on public.businesses;
 create policy "qr_studio_business_member_read" on public.businesses
@@ -461,6 +480,7 @@ begin
 end;
 $$;
 
+revoke all on function public.accept_business_invitation(uuid) from public, anon;
 grant execute on function public.accept_business_invitation(uuid) to authenticated;
 
 -- The helper schema is not exposed in the Data API. Authenticated clients may
