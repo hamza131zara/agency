@@ -637,7 +637,7 @@ test.describe('Phase I route and content checks', () => {
     await expect(pending.locator('.member-status')).toContainText('Invitation pending');
     await expect(pending.getByRole('button', { name: 'Resend email' })).toBeVisible();
     await pending.getByRole('button', { name: 'Resend email' }).click();
-    await expect(page.locator('#toast')).toContainText('Demo invitation only. No email was sent.');
+    await expect(page.locator('#dashboard-toast')).toContainText('Demo invitation only. No email was sent.');
   });
 
   test('SDC QR Studio business account page clearly distinguishes live auth from preview mode', async ({ page }) => {
