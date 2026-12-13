@@ -24,6 +24,12 @@ enable_confirmations = true
 [functions.invite-business-member]
 verify_jwt = true
 
+[functions.manage-business-member]
+verify_jwt = true
+
+[remotes.production.functions.manage-business-member]
+verify_jwt = true
+
 [remotes.production]
 project_id = "cqczgdrcgxwvfxlbrhze"
 
