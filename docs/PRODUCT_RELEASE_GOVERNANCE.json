@@ -319,15 +319,14 @@
       "refundAndConsumerTerms": "not-approved",
       "releaseApproval": "not-approved",
       "readyToInstall": false,
-      "reviewedAt": "2026-12-12",
+      "reviewedAt": "2026-12-13",
       "blockers": [
-        "Phase 1 is a static interactive preview only; there is no production QR Studio SaaS backend, tenant isolation, account system or persistent design storage.",
-        "The preview loads pinned QR rendering and decoding libraries from jsDelivr; self-host or explicitly approve and monitor this dependency delivery model before production.",
-        "Dynamic QR destinations, guest ordering sessions, waiter notifications, kitchen display, order state transitions, invoices and billing are not implemented.",
-        "Define production hosting, backups, observability, access controls, rate limits, retention, security testing and tenant-isolation verification.",
-        "Review QR styling/scanning library versions, MIT and Apache-2.0 notices, font assets and update policy before production.",
-        "Approve subscription billing, trial rules, pricing, support, updates, refunds and consumer terms before offering paid plans.",
-        "Build and verify installable owner/staff applications only after the responsive web/PWA workflow is production-ready."
+        "Phase 1/2/3 remain development previews; no production QR SaaS, live business account, cloud data, paid subscription or restaurant ordering service is released.",
+        "The business account UI and PWA are preview scaffolding. A dedicated QR Studio Supabase project, formal migration, Auth configuration and Data API exposure are still required.",
+        "Review and apply the multi-tenant RLS schema only to a dedicated QR Studio development project; complete cross-tenant, role escalation, invitation and storage policy tests.",
+        "Deploy and test the private invitation Edge Function, configure exact allowed origins, keep JWT verification enabled, and store service-role credentials only as server-side function secrets.",
+        "Validate QR/browser dependencies, self-hosting/integrity strategy, privacy notices and cross-browser install behavior.",
+        "Payment provider, subscription webhooks, trial expiry, invoices, refunds, commercial terms and support policy are not implemented or approved."
       ],
       "approvalEvidence": [],
       "commercialOfferApproved": false
