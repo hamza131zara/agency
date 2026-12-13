@@ -146,7 +146,7 @@ These amounts are proposed product settings, not an approved live billing contra
 - [ ] Configure a production/custom SMTP sender and branded Auth templates; then test delivery to an external staff address.
 - [ ] Complete a real staff invitation test for both a new account and an existing QR Studio account.
 - [ ] Test private business-logo upload and signed URL display using the owner account.
-- [ ] Enable leaked-password protection in Auth and re-run the Supabase Auth/security advisor.
+- [ ] Review the Auth leaked-password-protection warning. Supabase currently documents this feature as Pro plan and above; confirm the project plan and recurring cost before upgrading solely to enable it. If available, enable it and re-run the Auth/security advisor.
 - [ ] Run the latest browser, responsive and accessibility checks and ensure the latest CI run is green.
 - [ ] Approve commercial/billing terms before activating any paid subscription.
 
