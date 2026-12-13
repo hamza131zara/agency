@@ -15,8 +15,10 @@ export default async function handler(request) {
     return json(405, { configured: false, message: "Method not allowed." });
   }
 
-  const supabaseUrl = process.env.QR_STUDIO_SUPABASE_URL || "";
-  const publishableKey = process.env.QR_STUDIO_SUPABASE_PUBLISHABLE_KEY || "";
+  // This is product-scoped public bootstrap config. The URL and publishable key
+  // are designed for browser use; database RLS protects all customer records.
+  const supabaseUrl = process.env.QR_STUDIO_SUPABASE_URL || "https://cqczgdrcgxwvfxlbrhze.supabase.co";
+  const publishableKey = process.env.QR_STUDIO_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_DuQz5C9fdkEX1Q05mB0mOw_vOCL90Ci";
   const validUrl = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(supabaseUrl);
   const validPublishableKey = publishableKey.startsWith("sb_publishable_") ||
     (publishableKey.startsWith("eyJ") && process.env.QR_STUDIO_ALLOW_LEGACY_ANON_KEY === "true");
