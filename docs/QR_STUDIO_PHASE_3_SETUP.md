@@ -20,10 +20,10 @@ Create or approve a separate Supabase project for SDC QR Studio before enabling 
 - Publishable key in Netlify runtime configuration.
 - Server-side service-role key only in Supabase Edge Function secrets.
 
-Netlify environment variables for the public browser bootstrap function:
+Netlify environment variables for the public browser bootstrap function must be QR-Studio-specific. This prevents it from inheriting another product's Supabase project settings:
 
-- `SUPABASE_URL`
-- `SUPABASE_PUBLISHABLE_KEY`
+- `QR_STUDIO_SUPABASE_URL`
+- `QR_STUDIO_SUPABASE_PUBLISHABLE_KEY`
 
 Optional legacy key fallback is disabled. Never place `service_role`, secret keys, SMTP credentials or provider secrets in `.env.example`, static HTML or browser JavaScript.
 
@@ -44,8 +44,8 @@ A new business insert creates the owner membership, business settings and a seve
 
 Deploy `supabase/functions/invite-business-member/index.ts` with JWT verification enabled. Configure these Edge Function secrets:
 
-- `SUPABASE_URL`
-- `SUPABASE_PUBLISHABLE_KEY`
+- `QR_STUDIO_SUPABASE_URL`
+- `QR_STUDIO_SUPABASE_PUBLISHABLE_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY`
 - `QR_STUDIO_FRONTEND_URL`
 - `QR_STUDIO_ALLOWED_ORIGINS` (comma-separated exact origins)
