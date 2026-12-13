@@ -626,8 +626,9 @@ test.describe('Phase I route and content checks', () => {
     await page.goto('/products/qr-studio/business/');
     await expect(page).toHaveTitle(/Business Workspace/);
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('#config-notice')).toBeVisible();
-    await expect(page.locator('#auth-submit')).toBeDisabled();
+    await expect(page.locator('#config-notice')).toBeHidden();
+    await expect(page.locator('#auth-submit')).toBeEnabled();
+    await expect(page.locator('#auth-status')).toContainText('Secure account service connected.');
     await expect(page.getByRole('link', { name: /Preview owner dashboard/i })).toHaveAttribute('href', './dashboard/?demo=1');
     await page.getByRole('tab', { name: 'Sign in' }).click();
     await expect(page.locator('#signup-fields')).toBeHidden();
@@ -656,12 +657,35 @@ test.describe('Phase I route and content checks', () => {
     await expect(page.locator('#member-count')).toHaveText('5 members');
     await expect(page.locator('#invite-status')).toContainText('No email was sent');
 
-    await page.getByRole('button', { name: /Products & services/i }).click();
+    await page.getByRole('button', { name: /Menu & catalogue/i }).click();
     await page.getByLabel('Name', { exact: true }).fill('QA Matcha Latte');
     await page.getByLabel('Price').fill('520');
     await page.getByRole('button', { name: 'Add to catalogue' }).click();
     await expect(page.locator('#stat-products')).toHaveText('4');
     await expect(page.locator('#catalog-list')).toContainText('QA Matcha Latte');
+
+    await page.locator('#category-name').fill('QA Beverages');
+    await page.getByRole('button', { name: 'Add category' }).click();
+    await expect(page.locator('#category-list')).toContainText('QA Beverages');
+
+    await page.getByRole('button', { name: /Dining tables/i }).click();
+    await page.getByLabel('Table name / number').fill('QA Table');
+    await page.getByLabel('Area / section').fill('Courtyard');
+    await page.getByLabel('Guest capacity').fill('6');
+    await page.getByRole('button', { name: 'Add table' }).click();
+    const qaTable = page.locator('.table-admin-row').last();
+    await expect(qaTable.locator('input[aria-label="Table name"]')).toHaveValue('QA Table');
+    await expect(qaTable.locator('input[aria-label="Table area"]')).toHaveValue('Courtyard');
+    await expect(page.locator('#stat-tables')).toHaveText('4');
+    await qaTable.locator('input[aria-label="Table name"]').fill('QA Table Updated');
+    await qaTable.getByRole('button', { name: 'Save' }).click();
+    await expect(qaTable.locator('input[aria-label="Table name"]')).toHaveValue('QA Table Updated');
+    await qaTable.getByRole('button', { name: 'Pause' }).click();
+    await expect(qaTable.locator('.managed-meta')).toContainText('Paused');
+    await expect(page.locator('#stat-tables')).toHaveText('3');
+    page.once('dialog', dialog => dialog.accept());
+    await qaTable.getByRole('button', { name: 'Delete' }).click();
+    await expect(page.locator('#table-list')).not.toContainText('QA Table Updated');
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();
