@@ -23,6 +23,7 @@ The QR Studio workspace migrations are applied to the dedicated project:
 - `20261213054004_qr_studio_workspace_policy_hardening`
 - `20261213054346_qr_studio_data_api_least_privilege`
 - `20261213054441_qr_studio_storage_policy_path_fix`
+- `20261213054500` — the actual recorded version is tracked in Supabase migration history (see `supabase/migrations/` for the matching file).
 
 The database contains nine QR Studio tables, each with Row Level Security enabled:
 
@@ -97,6 +98,15 @@ The function `invite-business-member` is deployed and active on the QR Studio pr
 - Uses an exact allowed-origin list and sends no service-role credentials to the browser.
 
 If the production or preview frontend origin changes, update the function's `defaultOrigins` list and redeploy. The current allow-list contains the SDC production origins and the PR #68 Netlify Deploy Preview origin.
+
+
+## CLI and configuration-as-code
+
+The repository includes `supabase/config.toml`. It identifies the dedicated QR Studio production remote by project reference and records the intended production Auth Site URL, Redirect URL allow-list, email confirmation setting and JWT verification for `invite-business-member`. The same file keeps local development pointed at localhost.
+
+The remote configuration block is stored in Git but has **not** been pushed to the hosted Auth service. Review it before applying. With Supabase CLI v3, after installing the CLI and authenticating, inspect the project config diff and then use the `production` remote only after confirming the proposed Auth changes. The manual Supabase Dashboard Auth URL Configuration path above remains the direct alternative.
+
+Do not use a generic SDC Supabase project for this configuration. The repository's separate-product rule is documented in `docs/SDC_PRODUCT_BACKEND_ISOLATION.md`.
 
 ## Subscription and trial boundary
 
