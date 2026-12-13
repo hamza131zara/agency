@@ -25,11 +25,10 @@ The QR Studio workspace migrations are applied to the dedicated project:
 - `20261213054441_qr_studio_storage_policy_path_fix`
 - `20261213054743_qr_studio_admin_roles_only`
 - `20261213055132_qr_studio_team_role_management`
-- `20261213055402_qr_studio_team_management_server_only
+- `20261213055402_qr_studio_team_management_server_only`
 - `20261213101320_qr_studio_single_workspace_per_owner`
 - `20261213101936_qr_studio_invitation_acceptance_rls_fix`
-- `20261213102023_qr_studio_invitation_acceptance_unique_violation_fix``
-- `20261213101320_qr_studio_single_workspace_per_owner`
+- `20261213102023_qr_studio_invitation_acceptance_unique_violation_fix`
 
 The database contains nine QR Studio tables, each with Row Level Security enabled. One account owns one business workspace in this phase; a unique owner index and signup race handling prevent duplicate workspaces.
 
