@@ -13,6 +13,7 @@ The schema file is a reviewable SQL blueprint, not an applied migration. The Sup
 Create or approve a separate Supabase project for SDC QR Studio before enabling live accounts. Configure:
 
 - Auth email/password sign-up and email confirmation.
+- If branded confirmation/invitation templates are required on a new Free project, configure a custom SMTP provider; newly created Free projects using Supabase default SMTP cannot customize Auth email templates.
 - Site URL: `https://softwaredamagecontrol.com`.
 - Redirect URL: `https://softwaredamagecontrol.com/products/qr-studio/business/`.
 - Redirect URL for the active Netlify Deploy Preview while testing.
@@ -28,13 +29,14 @@ Optional legacy key fallback is disabled. Never place `service_role`, secret key
 
 ## Database setup
 
-1. Install and authenticate the Supabase CLI in a local development environment.
+1. Install the current Supabase CLI and authenticate in a local development environment. CLI v3 runs against the local stack by default and prompts before hosted changes; explicitly link the dedicated QR Studio development project before any remote apply.
 2. Run `supabase migration new qr_studio_business_workspace`.
 3. Review and move the contents of `docs/QR_STUDIO_PHASE_3_SCHEMA.sql` into the generated migration.
 4. Review the business ownership, membership, invitation-acceptance and storage policies.
 5. Apply the migration to a dedicated development project, never Naffeez.
 6. Verify table grants, RLS, storage policies and Auth triggers with two isolated test businesses and users.
 7. Run Supabase Issues/Advisors and correct any security findings before production.
+8. Explicitly expose the required tables in the Supabase Data API settings: `qr_studio_profiles`, `businesses`, `business_memberships`, `business_subscriptions`, `business_settings`, `business_categories`, `business_items` and `business_invitations`. New public tables are not automatically exposed on new projects; grant only the required roles after RLS is enabled.
 
 A new business insert creates the owner membership, business settings and a seven-day trial record in a database trigger. Client code cannot write subscription status or payment-provider identifiers. The proposed plan prices are USD 10/month or USD 100/year; no payment is charged in this phase.
 
@@ -48,7 +50,7 @@ Deploy `supabase/functions/invite-business-member/index.ts` with JWT verificatio
 - `QR_STUDIO_FRONTEND_URL`
 - `QR_STUDIO_ALLOWED_ORIGINS` (comma-separated exact origins)
 
-The service-role key remains server-side. The function verifies the caller and confirms active owner/manager membership before sending an invitation. Only owners can invite another manager. Invited staff must confirm their email and accept the pending invitation before membership access is created.
+The service-role key remains server-side. The function verifies the caller and confirms active owner/manager membership before sending an invitation. Keep Supabase Edge Function JWT verification enabled; the function performs an additional `auth.getUser(token)` check and allows only the exact configured origins. Only owners can invite another manager. Invited staff must confirm their email and accept the pending invitation before membership access is created.
 
 ## Subscription and trial limitations
 
