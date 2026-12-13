@@ -62,11 +62,28 @@
 
       if (memberships?.length) {
         localStorage.removeItem(pendingKey);
+        await state.client.auth.updateUser({
+          data: {
+            pending_business_name: null,
+            pending_business_type: null,
+            pending_billing_interval: null
+          }
+        });
         window.location.href = "./dashboard/";
         return true;
       }
 
-      const pending = pendingBusiness();
+      const storedPending = pendingBusiness();
+      const metadata = user.user_metadata || {};
+      const pending = storedPending || (
+        metadata.pending_business_name && metadata.pending_business_type
+          ? {
+              businessName: metadata.pending_business_name,
+              businessType: metadata.pending_business_type,
+              billingInterval: metadata.pending_billing_interval || "monthly"
+            }
+          : null
+      );
       if (pending) {
         const slug = slugify(pending.businessName) + "-" + crypto.randomUUID().slice(0, 6);
         const { error } = await state.client.from("businesses").insert({
@@ -180,7 +197,12 @@
           email,
           password,
           options: {
-            data: { display_name: ownerName },
+            data: {
+              display_name: ownerName,
+              pending_business_name: businessName,
+              pending_business_type: businessType,
+              pending_billing_interval: billingInterval
+            },
             emailRedirectTo: window.location.origin + "/products/qr-studio/business/"
           }
         });
