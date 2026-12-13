@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const $ = (selector) => document.querySelector(selector);
-  const state = { client: null, mode: "signup", installPrompt: null, config: null, busy: false };
+  const state = { client: null, mode: "signup", installPrompt: null, config: null, busy: false, businessCreationPromise: null };
   const pendingKey = "sdc-qr-pending-business-v1";
 
   function setStatus(message, kind = "") {
@@ -44,40 +44,73 @@
   }
   async function createPendingBusiness() {
     if (!state.client) return false;
-    const pending = pendingBusiness();
-    if (!pending) return false;
-    const { data: sessionData, error: sessionError } = await state.client.auth.getSession();
-    if (sessionError) throw sessionError;
-    const user = sessionData.session?.user;
-    if (!user) return false;
+    if (state.businessCreationPromise) return state.businessCreationPromise;
 
-    const { data: existing, error: memberError } = await state.client
-      .from("business_memberships")
-      .select("business_id")
-      .eq("user_id", user.id)
-      .eq("membership_status", "active")
-      .limit(1);
-    if (memberError) throw memberError;
-    if (existing?.length) {
-      localStorage.removeItem(pendingKey);
-      window.location.href = "./dashboard/";
-      return true;
+    state.businessCreationPromise = (async () => {
+      const { data: sessionData, error: sessionError } = await state.client.auth.getSession();
+      if (sessionError) throw sessionError;
+      const user = sessionData.session?.user;
+      if (!user) return false;
+
+      const { data: memberships, error: memberError } = await state.client
+        .from("business_memberships")
+        .select("business_id")
+        .eq("user_id", user.id)
+        .eq("membership_status", "active")
+        .limit(1);
+      if (memberError) throw memberError;
+
+      if (memberships?.length) {
+        localStorage.removeItem(pendingKey);
+        window.location.href = "./dashboard/";
+        return true;
+      }
+
+      const pending = pendingBusiness();
+      if (pending) {
+        const slug = slugify(pending.businessName) + "-" + crypto.randomUUID().slice(0, 6);
+        const { error } = await state.client.from("businesses").insert({
+          owner_user_id: user.id,
+          created_by: user.id,
+          name: pending.businessName,
+          business_type: pending.businessType,
+          slug,
+          contact_email: user.email,
+          preferred_billing_interval: pending.billingInterval || "monthly"
+        });
+        if (error) throw error;
+        localStorage.removeItem(pendingKey);
+        window.location.href = "./dashboard/";
+        return true;
+      }
+
+      const { data: invitations, error: invitationError } = await state.client
+        .from("business_invitations")
+        .select("id")
+        .eq("invited_user_id", user.id)
+        .eq("status", "pending")
+        .gt("expires_at", new Date().toISOString())
+        .limit(1);
+      if (invitationError) throw invitationError;
+
+      if (invitations?.length) {
+        const { error } = await state.client.rpc("accept_business_invitation", {
+          p_invitation_id: invitations[0].id
+        });
+        if (error) throw error;
+        window.location.href = "./dashboard/";
+        return true;
+      }
+
+      setStatus("Your account is confirmed, but there is no business workspace or pending staff invitation linked to it. Contact the business owner or create a workspace.", "error");
+      return false;
+    })();
+
+    try {
+      return await state.businessCreationPromise;
+    } finally {
+      state.businessCreationPromise = null;
     }
-
-    const slug = slugify(pending.businessName) + "-" + crypto.randomUUID().slice(0, 6);
-    const { error } = await state.client.from("businesses").insert({
-      owner_user_id: user.id,
-      created_by: user.id,
-      name: pending.businessName,
-      business_type: pending.businessType,
-      slug,
-      contact_email: user.email,
-      preferred_billing_interval: pending.billingInterval || "monthly"
-    });
-    if (error) throw error;
-    localStorage.removeItem(pendingKey);
-    window.location.href = "./dashboard/";
-    return true;
   }
 
   async function loadConfiguration() {
@@ -102,14 +135,12 @@
       const { data, error } = await state.client.auth.getSession();
       if (error) throw error;
       if (data.session) {
-        const created = await createPendingBusiness();
-        if (!created) window.location.href = "./dashboard/";
+        await createPendingBusiness();
       }
       state.client.auth.onAuthStateChange(async (event, session) => {
         if (event === "SIGNED_IN" && session) {
           try {
-            const created = await createPendingBusiness();
-            if (!created) window.location.href = "./dashboard/";
+            await createPendingBusiness();
           } catch (error) {
             setStatus(error.message || "Could not finish business setup. Please contact support.", "error");
           }
@@ -163,8 +194,7 @@
       } else {
         const { error } = await state.client.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        const created = await createPendingBusiness();
-        if (!created) window.location.href = "./dashboard/";
+        await createPendingBusiness();
       }
     } catch (error) {
       setStatus(error.message || "Your request could not be completed. Please try again.", "error");
