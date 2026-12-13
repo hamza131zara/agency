@@ -175,24 +175,26 @@
       "sourceCommit": "8dc917186f43df7819f3acaf0630bc592ff4501a",
       "publicUrl": null,
       "candidateDisposition": "development-preview-only",
-      "currentState": "Development-stage product. A static interactive Phase 1 preview is available in the agency repository at products/qr-studio/index.html. It demonstrates QR payload selection, colour/size controls, a business-card editor preview and a restaurant guest-menu concept. It is not a production QR service or restaurant ordering system.",
+      "currentState": "Development preview with browser-side QR rendering, selectable patterns and 12 style presets, logo/sticker uploads, independent marker colors, gradient palettes, side-specific frames, PNG/SVG export, local QR decoding, and an editable Design Studio for cards, vouchers, catalogues and menu cards. Design drafts persist in the current browser only.",
       "accessModel": "Public static preview only. No business registration, customer accounts, tenant workspaces, saved designs, staff sessions or live customer ordering are available.",
-      "licenseEvidence": "Not reviewed. The preview currently uses a third-party QR rendering endpoint and hosted web fonts. Review all third-party terms, source dependencies and visual assets before production or redistribution.",
+      "licenseEvidence": "Pinned qr-code-styling 1.9.2 (MIT) and jsQR 1.4.0 (Apache-2.0) are loaded from jsDelivr; full notices are included in products/qr-studio/THIRD-PARTY-NOTICES.md. Review and deployment policy remains required.",
       "installationEvidence": "No Android, iOS, Windows or PWA business application has been built or verified. Current preview is a static website page only.",
       "pricing": "The proposed commercial target is USD 10 monthly or USD 100 annually with a seven-day trial. This is not an implemented subscription or an approved active sales offer.",
       "supportAndUpdates": "No customer support, SLA, update cadence, maintenance policy or data-retention commitment is approved.",
       "releaseReadiness": "development-only",
       "blockers": [
-        "Replace third-party QR rendering with bundled/local browser QR generation and verify actual PNG/SVG output, scan reliability and logo-safe error correction.",
+        "Complete browser compatibility, scanner accuracy, logo-size and contrast testing; decide whether to self-host the pinned QR libraries and add integrity/update controls.",
         "Implement saved designs, dynamic QR routing and authenticated business workspaces with strict multi-tenant isolation.",
         "Implement trial/subscription billing and approve customer terms, refund policy, support and updates.",
         "Implement anonymous guest sessions, table-safe ordering, waiter confirmation, kitchen display, realtime alerts, preparation estimates, billing and payment audit trails.",
         "Complete security, privacy, accessibility, responsive, load, backup and operational testing before public launch."
       ],
       "evidenceLimitations": [
-        "The preview menu and cart are local demonstration interactions and do not send a real order.",
-        "The QR payload is sent to a third-party rendering endpoint in the current preview.",
-        "No production backend, hosting configuration, business accounts, payment processing or installable app has been verified."
+        "QR payloads and uploaded logo files are processed in the browser; QR content is not submitted to a QR-rendering API.",
+        "The two pinned QR libraries currently load from jsDelivr; self-hosting, CSP/SRI hardening and dependency monitoring remain production tasks.",
+        "Saved designs are local to the browser and do not sync across devices.",
+        "The menu/cart is still a local interaction demo and does not send live orders to restaurant staff.",
+        "No production accounts, subscriptions, tenant backend, payment processing or installable mobile/desktop app has been verified."
       ]
     }
   ],
