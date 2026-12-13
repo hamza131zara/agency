@@ -15,11 +15,11 @@ export default async function handler(request) {
     return json(405, { configured: false, message: "Method not allowed." });
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL || "";
-  const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY || "";
+  const supabaseUrl = process.env.QR_STUDIO_SUPABASE_URL || "";
+  const publishableKey = process.env.QR_STUDIO_SUPABASE_PUBLISHABLE_KEY || "";
   const validUrl = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(supabaseUrl);
   const validPublishableKey = publishableKey.startsWith("sb_publishable_") ||
-    (publishableKey.startsWith("eyJ") && process.env.SUPABASE_ALLOW_LEGACY_ANON_KEY === "true");
+    (publishableKey.startsWith("eyJ") && process.env.QR_STUDIO_ALLOW_LEGACY_ANON_KEY === "true");
 
   if (!validUrl || !validPublishableKey) {
     return json(200, {
