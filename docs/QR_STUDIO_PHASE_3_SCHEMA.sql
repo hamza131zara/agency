@@ -453,8 +453,8 @@ using (private.has_business_role(business_id, null));
 drop policy if exists "qr_studio_table_manage" on public.business_tables;
 create policy "qr_studio_table_manage" on public.business_tables
 for all to authenticated
-using (private.has_business_role(business_id, array['owner','manager','counter']))
-with check (private.has_business_role(business_id, array['owner','manager','counter']));
+using (private.has_business_role(business_id, array['owner','manager']))
+with check (private.has_business_role(business_id, array['owner','manager']));
 
 drop policy if exists "qr_studio_category_read" on public.business_categories;
 create policy "qr_studio_category_read" on public.business_categories
@@ -462,8 +462,8 @@ for select to authenticated using (private.has_business_role(business_id, null))
 drop policy if exists "qr_studio_category_manage" on public.business_categories;
 create policy "qr_studio_category_manage" on public.business_categories
 for all to authenticated
-using (private.has_business_role(business_id, array['owner','manager','counter']))
-with check (private.has_business_role(business_id, array['owner','manager','counter']));
+using (private.has_business_role(business_id, array['owner','manager']))
+with check (private.has_business_role(business_id, array['owner','manager']));
 
 drop policy if exists "qr_studio_item_read" on public.business_items;
 create policy "qr_studio_item_read" on public.business_items
@@ -471,8 +471,8 @@ for select to authenticated using (private.has_business_role(business_id, null))
 drop policy if exists "qr_studio_item_manage" on public.business_items;
 create policy "qr_studio_item_manage" on public.business_items
 for all to authenticated
-using (private.has_business_role(business_id, array['owner','manager','counter']))
-with check (private.has_business_role(business_id, array['owner','manager','counter']));
+using (private.has_business_role(business_id, array['owner','manager']))
+with check (private.has_business_role(business_id, array['owner','manager']));
 
 drop policy if exists "qr_studio_invitation_read" on public.business_invitations;
 create policy "qr_studio_invitation_read" on public.business_invitations
