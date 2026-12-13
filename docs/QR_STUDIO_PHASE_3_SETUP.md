@@ -141,11 +141,12 @@ These amounts are proposed product settings, not an approved live billing contra
 - [x] Connect the app's public bootstrap to the QR Studio project.
 - [x] Set the Auth Site URL and exact Redirect URLs above (manually confirmed by the owner).
 - [x] Test owner registration, email confirmation, sign-in, dashboard access and business profile (manually confirmed by the owner).
-- [x] Verify two-business tenant isolation for business, categories, menu items, tables and private Storage object policies with a rollback-only test.
+- [x] Verify two-business tenant isolation for business, categories, menu items, tables and private Storage reads with a rollback-only test.
+- [x] Verify Storage object insert/read isolation and cross-business upload denial with a rollback-only test.
 - [x] Test invitation acceptance and role activation with a rollback-only SQL regression test.
 - [ ] Configure a production/custom SMTP sender and branded Auth templates; then test delivery to an external staff address.
 - [ ] Complete a real staff invitation test for both a new account and an existing QR Studio account.
-- [ ] Test private business-logo upload and signed URL display using the owner account.
+- [ ] Upload a real business logo using the owner session and verify the private signed-URL preview.
 - [ ] Review the Auth leaked-password-protection warning. Supabase currently documents this feature as Pro plan and above; confirm the project plan and recurring cost before upgrading solely to enable it. If available, enable it and re-run the Auth/security advisor.
 - [ ] Run the latest browser, responsive and accessibility checks and ensure the latest CI run is green.
 - [ ] Approve commercial/billing terms before activating any paid subscription.
