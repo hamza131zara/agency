@@ -22,6 +22,7 @@
     <a class="brand" href="../"><span class="brand-mark">⌗</span><span>SDC QR STUDIO<small>BUSINESS WORKSPACE</small></span></a>
     <div class="dashboard-header-actions">
       <span class="environment-label" id="environment-label">DEMO WORKSPACE</span>
+      <button class="icon-button" id="install-app" type="button" hidden>Install app</button>
       <button class="avatar-button" id="account-button" type="button" aria-label="Account menu">BH</button>
     </div>
   </header>
@@ -65,7 +66,7 @@
         <div class="dashboard-columns">
           <article class="content-card">
             <div class="card-heading"><div><span class="eyebrow">GETTING STARTED</span><h2>Complete your setup</h2></div><span class="completion" id="setup-progress">2 / 5</span></div>
-            <div class="progress-track"><span id="setup-progress-bar" style="width:40%"></span></div>
+            <div class="progress-track"><span id="setup-progress-bar" ></span></div>
             <div class="setup-steps">
               <button data-open-panel="profile"><span class="step-dot">1</span><span><strong>Business information</strong><small>Add your business contact and location.</small></span><b>→</b></button>
               <button data-open-panel="branding"><span class="step-dot">2</span><span><strong>Business branding</strong><small>Upload your logo and set your brand colors.</small></span><b>→</b></button>
@@ -85,7 +86,7 @@
       </section>
 
       <section class="dashboard-panel" id="panel-profile" data-panel-section="profile">
-        <div class="page-heading"><div><span class="eyebrow">WORKSPACE SETTINGS</span><h1>Business <em>profile</em></h1><p>Keep your business identity and contact details accurate.</p></div></div>
+        <div class="page-heading"><div><span class="eyebrow">WORKSPACE SETTINGS</span><h2>Business <em>profile</em></h2><p>Keep your business identity and contact details accurate.</p></div></div>
         <form class="content-card editor-form" id="profile-form">
           <div class="form-grid">
             <div class="field"><label for="profile-name">Business name</label><input id="profile-name" required maxlength="120" value="The Green Table"></div>
@@ -100,7 +101,7 @@
       </section>
 
       <section class="dashboard-panel" id="panel-team" data-panel-section="team">
-        <div class="page-heading"><div><span class="eyebrow">PEOPLE & PERMISSIONS</span><h1>Team <em>& roles</em></h1><p>Give every employee the access they need — and nothing more.</p></div></div>
+        <div class="page-heading"><div><span class="eyebrow">PEOPLE & PERMISSIONS</span><h2>Team <em>& roles</em></h2><p>Give every employee the access they need — and nothing more.</p></div></div>
         <div class="role-grid">
           <article><span class="role-mark">O</span><strong>Owner</strong><small>Full business control, billing and staff permissions.</small></article>
           <article><span class="role-mark">M</span><strong>Manager</strong><small>Manage business settings, products and team operations.</small></article>
@@ -123,7 +124,7 @@
       </section>
 
       <section class="dashboard-panel" id="panel-catalog" data-panel-section="catalog">
-        <div class="page-heading"><div><span class="eyebrow">BUSINESS CATALOGUE</span><h1>Products <em>& services</em></h1><p>Organize what your customers can browse, scan and discover.</p></div></div>
+        <div class="page-heading"><div><span class="eyebrow">BUSINESS CATALOGUE</span><h2>Products <em>& services</em></h2><p>Organize what your customers can browse, scan and discover.</p></div></div>
         <div class="dashboard-columns catalog-columns">
           <form class="content-card" id="category-form">
             <span class="eyebrow">CATEGORIES</span><h2>Add a category</h2>
@@ -148,7 +149,7 @@
       </section>
 
       <section class="dashboard-panel" id="panel-branding" data-panel-section="branding">
-        <div class="page-heading"><div><span class="eyebrow">YOUR VISUAL IDENTITY</span><h1>Business <em>branding</em></h1><p>Your customers see your business identity — never the SDC management workspace.</p></div></div>
+        <div class="page-heading"><div><span class="eyebrow">YOUR VISUAL IDENTITY</span><h2>Business <em>branding</em></h2><p>Your customers see your business identity — never the SDC management workspace.</p></div></div>
         <form class="content-card branding-editor" id="branding-form">
           <div class="branding-preview">
             <div class="brand-preview-logo" id="brand-preview-logo">GT</div>
@@ -164,7 +165,7 @@
       </section>
 
       <section class="dashboard-panel" id="panel-subscription" data-panel-section="subscription">
-        <div class="page-heading"><div><span class="eyebrow">PLAN & BILLING</span><h1>Your <em>subscription</em></h1><p>Review your free trial and preferred renewal plan.</p></div></div>
+        <div class="page-heading"><div><span class="eyebrow">PLAN & BILLING</span><h2>Your <em>subscription</em></h2><p>Review your free trial and preferred renewal plan.</p></div></div>
         <div class="content-card current-plan">
           <div><span class="eyebrow">CURRENT STATUS</span><h2 id="subscription-status">Seven-day free trial</h2><p id="subscription-detail">Trial starts when the business workspace is created.</p></div>
           <span class="plan-pill" id="subscription-pill">TRIAL</span>
