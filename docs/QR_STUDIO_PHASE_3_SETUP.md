@@ -1,72 +1,128 @@
-# SDC QR Studio — Phase 3 backend setup
+# SDC QR Studio — Phase 3 backend setup and handoff
 
-## Current delivery boundary
+## Project isolation
 
-The business registration page, owner dashboard, responsive PWA shell and browser-demo interactions are committed to the SDC feature branch. The repository includes a database schema blueprint and a private staff-invitation Edge Function.
+SDC QR Studio has its own Supabase project and database. It is separate from Naffeez and every other SDC product.
 
-**No Supabase project has been created or modified for SDC QR Studio.** The connected account contains a separate active Naffeez project; it is not to be reused for this product. No dedicated QR Studio database was found. Do not point this app at Naffeez or another product database.
+- Project: **SDC QR Studio**
+- Project reference: `cqczgdrcgxwvfxlbrhze`
+- Region: `ap-south-1` (Mumbai)
+- Project URL: `https://cqczgdrcgxwvfxlbrhze.supabase.co`
+- Status at setup: `ACTIVE_HEALTHY`
+- Project creation quote at setup: **$0/month** (usage and plan charges may still vary).
 
-The schema file is a reviewable SQL blueprint, not an applied migration. The Supabase CLI is not installed in the connected build environment, so no formal migration file has been generated.
+Use this project only for SDC QR Studio. Future SDC products such as Project 2 and Project 3 should each get their own independent Supabase project. Do not add them as shared schemas or tenants inside the QR Studio project, and never point this product at Naffeez.
 
-## Dedicated project configuration
+## What is deployed
 
-Create or approve a separate Supabase project for SDC QR Studio before enabling live accounts. Configure:
+### Database
 
-- Auth email/password sign-up and email confirmation.
-- If branded confirmation/invitation templates are required on a new Free project, configure a custom SMTP provider; newly created Free projects using Supabase default SMTP cannot customize Auth email templates.
-- Site URL: `https://softwaredamagecontrol.com`.
-- Redirect URL: `https://softwaredamagecontrol.com/products/qr-studio/business/`.
-- Redirect URL for the active Netlify Deploy Preview while testing.
-- Publishable key in Netlify runtime configuration.
-- Server-side service-role key only in Supabase Edge Function secrets.
+The QR Studio workspace migrations are applied to the dedicated project:
 
-Netlify environment variables for the public browser bootstrap function must be QR-Studio-specific. This prevents it from inheriting another product's Supabase project settings:
+- `20261213053707_qr_studio_business_workspace`
+- `20261213054004_qr_studio_workspace_policy_hardening`
+
+The database contains nine QR Studio tables, each with Row Level Security enabled:
+
+- `qr_studio_profiles`
+- `businesses`
+- `business_memberships`
+- `business_subscriptions`
+- `business_settings`
+- `business_tables`
+- `business_categories`
+- `business_items`
+- `business_invitations`
+
+The migration creates the private `qr-studio-assets` Storage bucket for business logos and item images. Storage objects are not public; authenticated members read assets only for their own business, and owner/manager roles manage uploads.
+
+A new business creates its owner membership, default settings and seven-day trial record in a database trigger. Membership-based authorization controls access; user-editable Auth metadata is not trusted for business roles. The policy-hardening migration separates read and write policies and adds supporting indexes. The remaining unused-index lint notices are informational while the new tables are empty; security, performance and health checks reported complete at the last review.
+
+### Application
+
+The branch includes these Phase 3 workspace capabilities:
+
+- Email/password business registration and sign-in, with owner business creation.
+- Owner and manager workspace access, plus waiter, kitchen and counter membership roles.
+- Staff invitations through the private `invite-business-member` Edge Function. New accounts receive an Auth invitation email. Existing QR Studio accounts are linked to the invitation and can accept it on their next sign-in.
+- Business profile editing (name, type, business contact, phone, address and currency).
+- Business branding (logo, brand color and tagline); logo files are stored privately in the QR Studio bucket.
+- Menu/category management: create, edit, pause/reactivate and delete categories.
+- Product/service management: create, edit name/price, pause/reactivate and delete items.
+- Dining table management: create, edit label/area/capacity, pause/reactivate and delete tables.
+- Subscription view with seven-day trial status and monthly/yearly preference.
+- Installable PWA shell that caches local application assets only, not account data or private API responses.
+
+The owner dashboard currently serves owners and managers. Waiter, kitchen and counter accounts authenticate and are recognized as members, but their day-to-day service, kitchen and counter-operation screens belong to the separate Restaurant Operations phase.
+
+## App configuration and key handling
+
+The Netlify function `/.netlify/functions/qr-studio-config` returns only the QR Studio project URL and its publishable key. It uses QR-Studio-specific environment overrides when configured and otherwise falls back to the dedicated QR Studio publishable configuration. A publishable key is intended for browser use and does not bypass RLS.
+
+Optional Netlify overrides:
 
 - `QR_STUDIO_SUPABASE_URL`
 - `QR_STUDIO_SUPABASE_PUBLISHABLE_KEY`
 
-Optional legacy key fallback is disabled. Never place `service_role`, secret keys, SMTP credentials or provider secrets in `.env.example`, static HTML or browser JavaScript.
+Never place a Supabase secret/service-role key, SMTP password or payment-provider secret in browser code, a public environment file or static site content. The invitation function uses the project-provided server-side `SUPABASE_SERVICE_ROLE_KEY` environment variable only inside the Edge Function runtime.
 
-## Database setup
+## Authentication URL configuration still required
 
-1. Install the current Supabase CLI and authenticate in a local development environment. CLI v3 runs against the local stack by default and prompts before hosted changes; explicitly link the dedicated QR Studio development project before any remote apply.
-2. Run `supabase migration new qr_studio_business_workspace`.
-3. Review and move the contents of `docs/QR_STUDIO_PHASE_3_SCHEMA.sql` into the generated migration.
-4. Review the business ownership, membership, invitation-acceptance and storage policies.
-5. Apply the migration to a dedicated development project, never Naffeez.
-6. Verify table grants, RLS, storage policies and Auth triggers with two isolated test businesses and users.
-7. Run Supabase Issues/Advisors and correct any security findings before production.
-8. Explicitly expose the required tables in the Supabase Data API settings: `qr_studio_profiles`, `businesses`, `business_memberships`, `business_subscriptions`, `business_settings`, `business_categories`, `business_items` and `business_invitations`. New public tables are not automatically exposed on new projects; grant only the required roles after RLS is enabled.
+Before testing real account emails on the production/custom domain, open the **SDC QR Studio** project in the Supabase Dashboard and go to **Authentication → URL Configuration**.
 
-A new business insert creates the owner membership, business settings and a seven-day trial record in a database trigger. Client code cannot write subscription status or payment-provider identifiers. The proposed plan prices are USD 10/month or USD 100/year; no payment is charged in this phase.
+Set the Site URL to:
 
-## Staff invitations
+- `https://softwaredamagecontrol.com`
 
-Deploy `supabase/functions/invite-business-member/index.ts` with JWT verification enabled. Configure these Edge Function secrets:
+Add these exact Redirect URLs:
 
-- `QR_STUDIO_SUPABASE_URL`
-- `QR_STUDIO_SUPABASE_PUBLISHABLE_KEY`
-- `SUPABASE_SERVICE_ROLE_KEY`
-- `QR_STUDIO_FRONTEND_URL`
-- `QR_STUDIO_ALLOWED_ORIGINS` (comma-separated exact origins)
+- `https://softwaredamagecontrol.com/products/qr-studio/business/`
+- `https://www.softwaredamagecontrol.com/products/qr-studio/business/`
+- `https://deploy-preview-68--software-damage-control.netlify.app/products/qr-studio/business/`
 
-The service-role key remains server-side. The function verifies the caller and confirms active owner/manager membership before sending an invitation. Keep Supabase Edge Function JWT verification enabled; the function performs an additional `auth.getUser(token)` check and allows only the exact configured origins. Only owners can invite another manager. Invited staff must confirm their email and accept the pending invitation before membership access is created.
+The preview URL is for PR #68 verification; remove it from the allow-list when no longer needed. Also verify email/password sign-up and email confirmation settings. A custom SMTP provider is recommended before public launch for branded, dependable delivery; Supabase's default email service has restrictions and rate limits.
 
-## Subscription and trial limitations
+## Staff invitation function
 
-The seven-day trial record and two proposed plan prices are represented in the schema. Payment processing, billing webhooks, tax calculations, invoices, refunds, failed-payment handling and automatic expiry scheduling are not connected. Do not present the subscription as billable until a payment provider and commercial terms are approved.
+The function `invite-business-member` is deployed and active on the QR Studio project with JWT verification enabled. It:
 
-## PWA notes
+- Verifies the signed-in user's JWT.
+- Confirms active owner/manager membership in the requested business.
+- Restricts manager invitations to the owner.
+- Restricts invitations to manager, waiter, kitchen and counter roles.
+- Prevents duplicate pending invitations.
+- Creates an Auth invite for a new account or links an existing QR Studio account.
+- Uses an exact allowed-origin list and sends no service-role credentials to the browser.
 
-The business workspace includes an installable manifest and a service worker that caches only the local application shell. It does not cache Supabase APIs, credentials, account data, invitation responses or customer orders. iOS users may need to use Share → Add to Home Screen; the browser install prompt is not available on every platform.
+If the production or preview frontend origin changes, update the function's `defaultOrigins` list and redeploy. The current allow-list contains the SDC production origins and the PR #68 Netlify Deploy Preview origin.
 
-## Live configuration checklist
+## Subscription and trial boundary
 
-- [ ] Dedicated SDC QR Studio project created and approved.
-- [ ] Database schema migrated and RLS verified.
-- [ ] Auth site URL, redirect URLs and email confirmation tested.
-- [ ] Netlify public environment variables added.
-- [ ] Invitation Edge Function deployed and secrets set.
-- [ ] Storage bucket and private logo uploads tested.
-- [ ] Two-business isolation tests passed.
-- [ ] Subscription and payment provider implementation approved separately.
+The seven-day trial record and proposed plan prices are represented in the database and UI:
+
+- USD $10/month
+- USD $100/year
+
+These amounts are proposed product settings, not an approved live billing contract. Payment processing, subscriptions with a payment provider, billing webhooks, tax calculations, invoices, refunds, failed-payment handling and automatic trial-expiry scheduling are not connected. Choosing monthly or annual only stores a preference. **No payment is taken and no paid subscription is activated in this phase.**
+
+## Verification still needed before public release
+
+- [x] Create a dedicated SDC QR Studio project, separate from Naffeez.
+- [x] Apply Phase 3 database migrations.
+- [x] Enable RLS on all nine QR Studio tables.
+- [x] Create the private business asset bucket and access policies.
+- [x] Deploy the staff invitation Edge Function with JWT verification.
+- [x] Connect the app's public bootstrap to the QR Studio project.
+- [ ] Set the Auth Site URL and exact Redirect URLs above.
+- [ ] Test registration, email confirmation and sign-in using a real test account.
+- [ ] Test invitation and acceptance for a new user and an existing QR Studio user.
+- [ ] Test two isolated businesses and verify that neither can read the other's profile, menu, table or storage data.
+- [ ] Test private logo upload and signed URL display.
+- [ ] Run the final browser, responsive, accessibility and CI checks on the latest PR commit.
+- [ ] Configure a production email sender and approve commercial/billing terms before launch.
+
+Do not merge PR #68 or announce public registration as launch-ready until the remaining Auth, email, tenant-isolation and browser verification checks have passed.
+
+## Local migration workflow for later changes
+
+The initial project migrations are already applied. For subsequent schema changes, use the standard Supabase CLI workflow in a local development environment, link explicitly to the SDC QR Studio project, create a new migration, review it, and apply only to the QR Studio development/staging target before production. Never link or apply QR Studio migrations against Naffeez or another SDC product project.
