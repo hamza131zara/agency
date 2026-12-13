@@ -1,6 +1,11 @@
 import { createClient } from "npm:@supabase/supabase-js@2.120.0";
 
 const allowedRoles = new Set(["manager", "waiter", "kitchen", "counter"]);
+const defaultOrigins = [
+  "https://softwaredamagecontrol.com",
+  "https://www.softwaredamagecontrol.com",
+  "https://deploy-preview-68--software-damage-control.netlify.app"
+];
 
 function json(status, payload, origin) {
   const headers = new Headers({
@@ -14,14 +19,28 @@ function json(status, payload, origin) {
     headers.set("access-control-allow-headers", "authorization, apikey, content-type");
     headers.set("access-control-allow-methods", "POST, OPTIONS");
   }
-  const body = status === 204 ? null : JSON.stringify(payload);
-  return new Response(body, { status, headers });
+  return new Response(status === 204 ? null : JSON.stringify(payload), { status, headers });
+}
+
+function getPublishableKey() {
+  const keyMap = Deno.env.get("SUPABASE_PUBLISHABLE_KEYS");
+  if (keyMap) {
+    try {
+      const parsed = JSON.parse(keyMap);
+      if (typeof parsed.default === "string" && parsed.default) return parsed.default;
+    } catch {
+      // Fall back to the platform's legacy anon key below.
+    }
+  }
+  return Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ||
+    Deno.env.get("SUPABASE_ANON_KEY") || "";
 }
 
 Deno.serve(async (request) => {
   const origin = request.headers.get("origin");
-  const allowedOrigins = (Deno.env.get("QR_STUDIO_ALLOWED_ORIGINS") || "")
+  const configuredOrigins = (Deno.env.get("QR_STUDIO_ALLOWED_ORIGINS") || "")
     .split(",").map(value => value.trim()).filter(Boolean);
+  const allowedOrigins = configuredOrigins.length ? configuredOrigins : defaultOrigins;
 
   if (request.method === "OPTIONS") {
     if (!origin || !allowedOrigins.includes(origin)) return json(403, { error: "origin_not_allowed" }, null);
@@ -31,14 +50,14 @@ Deno.serve(async (request) => {
   if (!origin || !allowedOrigins.includes(origin)) return json(403, { error: "origin_not_allowed" }, null);
 
   const authorization = request.headers.get("authorization") || "";
-  const token = authorization.match(/^Bearer\s+(.+)$/i)?.[1];
+  const token = authorization.match(/^Bearer\\s+(.+)$/i)?.[1];
   if (!token) return json(401, { error: "missing_access_token" }, origin);
 
-  const supabaseUrl = Deno.env.get("SUPABASE_URL") || "";
-  const publishableKey = Deno.env.get("SUPABASE_PUBLISHABLE_KEY") || "";
+  const supabaseUrl = Deno.env.get("SUPABASE_URL") || "https://cqczgdrcgxwvfxlbrhze.supabase.co";
+  const publishableKey = getPublishableKey();
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-  const frontendUrl = Deno.env.get("QR_STUDIO_FRONTEND_URL") || "";
-  if (!supabaseUrl || !publishableKey || !serviceRoleKey || !frontendUrl) {
+  const frontendUrl = origin;
+  if (!supabaseUrl || !publishableKey || !serviceRoleKey) {
     return json(503, { error: "invitation_service_not_configured" }, origin);
   }
 
@@ -53,7 +72,7 @@ Deno.serve(async (request) => {
   const email = String(body.email || "").trim().toLowerCase();
   const role = String(body.role || "");
   if (!/^[0-9a-f-]{36}$/i.test(businessId) ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) ||
       !allowedRoles.has(role)) {
     return json(400, { error: "invalid_invitation_details" }, origin);
   }
@@ -101,7 +120,7 @@ Deno.serve(async (request) => {
     .insert({
       business_id: businessId,
       invited_email: email,
-      role: role,
+      role,
       invited_by: userData.user.id,
       status: "pending"
     })
@@ -110,23 +129,40 @@ Deno.serve(async (request) => {
 
   if (invitationError) return json(500, { error: "invitation_record_failed" }, origin);
 
-  const redirectTo = new URL("/products/qr-studio/business/", frontendUrl).toString();
-  const { data: invited, error: authInviteError } = await admin.auth.admin.inviteUserByEmail(email, {
-    redirectTo: redirectTo,
-    data: { display_name: email.split("@")[0] }
-  });
+  // Existing QR Studio users do not need another Auth account. Link the
+  // invitation to that account so their next sign-in can accept the role.
+  let invitedUser = null;
+  for (let page = 1; page <= 5 && !invitedUser; page += 1) {
+    const { data: pageData, error: listError } = await admin.auth.admin.listUsers({ page, perPage: 500 });
+    if (listError) {
+      await admin.from("business_invitations").delete().eq("id", invitation.id);
+      return json(500, { error: "account_lookup_failed" }, origin);
+    }
+    invitedUser = pageData.users.find(user => String(user.email || "").toLowerCase() === email) || null;
+    if (pageData.users.length < 500) break;
+  }
 
-  if (authInviteError || !invited.user) {
-    await admin.from("business_invitations").delete().eq("id", invitation.id);
-    return json(409, {
-      error: "auth_invitation_failed",
-      message: authInviteError?.message || "Could not create the account invitation."
-    }, origin);
+  let emailSent = false;
+  if (!invitedUser) {
+    const redirectTo = new URL("/products/qr-studio/business/", frontendUrl).toString();
+    const { data: invited, error: authInviteError } = await admin.auth.admin.inviteUserByEmail(email, {
+      redirectTo,
+      data: { display_name: email.split("@")[0] }
+    });
+    if (authInviteError || !invited.user) {
+      await admin.from("business_invitations").delete().eq("id", invitation.id);
+      return json(409, {
+        error: "auth_invitation_failed",
+        message: authInviteError?.message || "Could not create the account invitation."
+      }, origin);
+    }
+    invitedUser = invited.user;
+    emailSent = true;
   }
 
   const { error: attachError } = await admin
     .from("business_invitations")
-    .update({ invited_user_id: invited.user.id })
+    .update({ invited_user_id: invitedUser.id })
     .eq("id", invitation.id);
 
   if (attachError) {
@@ -136,6 +172,9 @@ Deno.serve(async (request) => {
 
   return json(200, {
     ok: true,
-    message: "Invitation email sent. The invited person must confirm their address and accept the business invitation before receiving access."
+    emailSent,
+    message: emailSent
+      ? "Invitation email sent. The invited person must confirm their address and accept the business invitation before receiving access."
+      : "This person already has a QR Studio account. Their invitation is linked; ask them to sign in to accept the assigned role."
   }, origin);
 });
