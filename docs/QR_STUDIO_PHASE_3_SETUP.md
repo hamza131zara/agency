@@ -22,6 +22,7 @@ The QR Studio workspace migrations are applied to the dedicated project:
 - `20261213053707_qr_studio_business_workspace`
 - `20261213054004_qr_studio_workspace_policy_hardening`
 - `20261213054346_qr_studio_data_api_least_privilege`
+- `20261213054441_qr_studio_storage_policy_path_fix`
 
 The database contains nine QR Studio tables, each with Row Level Security enabled:
 
@@ -35,7 +36,7 @@ The database contains nine QR Studio tables, each with Row Level Security enable
 - `business_items`
 - `business_invitations`
 
-The migration creates the private `qr-studio-assets` Storage bucket for business logos and item images. Storage objects are not public; authenticated members read assets only for their own business, and owner/manager roles manage uploads.
+The migration creates the private `qr-studio-assets` Storage bucket for business logos and item images. Storage objects are not public; authenticated members read assets only for their own business, and owner/manager roles manage uploads. A follow-up storage migration explicitly qualifies `storage.objects.name` in every object-path policy to avoid ambiguous column resolution.
 
 A new business creates its owner membership, default settings and seven-day trial record in a database trigger. Membership-based authorization controls access; user-editable Auth metadata is not trusted for business roles. The policy-hardening migration separates read and write policies and adds supporting indexes. The final Data API migration removes `anon` and broad `PUBLIC` table access, then grants only the specific operations required to `authenticated` users and the server-side `service_role`. Anonymous reads were verified false for all nine tables; effective authenticated privileges match the application needs. The remaining unused-index lint notices are informational while the new tables are empty; security, performance and health checks reported complete at the last review.
 
