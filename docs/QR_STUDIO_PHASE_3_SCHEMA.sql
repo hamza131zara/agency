@@ -187,23 +187,40 @@ create or replace function private.guard_invitation_identity()
 returns trigger
 language plpgsql
 set search_path = ''
-as $$
+as $
 begin
   if new.business_id is distinct from old.business_id
      or new.invited_email is distinct from old.invited_email
-     or new.invited_user_id is distinct from old.invited_user_id
      or new.role is distinct from old.role
      or new.invited_by is distinct from old.invited_by
      or new.expires_at is distinct from old.expires_at then
     raise exception 'Invitation identity and assigned role cannot be changed';
   end if;
-  if old.status <> 'pending' or new.status <> 'accepted' then
-    raise exception 'Only a pending invitation can be accepted by the invited user';
+
+  -- Permit the server-side invitation service to bind the invited Auth user
+  -- exactly once after inviteUserByEmail succeeds. No role/business/email
+  -- attributes may change in the same statement.
+  if old.invited_user_id is null and new.invited_user_id is not null
+     and old.status = 'pending' and new.status = 'pending' then
+    return new;
   end if;
-  new.accepted_at = now();
-  return new;
+
+  if new.invited_user_id is distinct from old.invited_user_id then
+    raise exception 'Invitation account binding cannot be changed';
+  end if;
+
+  -- Users may only accept an active invitation. Server-side operators may
+  -- also revoke or expire invitations without changing their identity.
+  if old.status = 'pending' and new.status = 'accepted' then
+    new.accepted_at = now();
+    return new;
+  elsif old.status = 'pending' and new.status in ('revoked','expired') then
+    return new;
+  end if;
+
+  raise exception 'Only a pending invitation can change its status';
 end;
-$$;
+$;
 
 create or replace function private.handle_new_qr_studio_user()
 returns trigger
