@@ -4,10 +4,10 @@
   const $$ = (selector) => Array.from(document.querySelectorAll(selector));
   const DEMO_KEY = "sdc-qr-business-demo-v1";
   const DEMO_MEMBERS = [
-    { id:"owner-demo", name:"You · Business owner", email:"owner@thegreentable.example", role:"owner" },
-    { id:"manager-demo", name:"Sara Ahmed", email:"sara@thegreentable.example", role:"manager" },
-    { id:"waiter-demo", name:"Ali Raza", email:"ali@thegreentable.example", role:"waiter" },
-    { id:"kitchen-demo", name:"Kitchen team", email:"kitchen@thegreentable.example", role:"kitchen" }
+    { id:"owner-demo", name:"You · Business owner", email:"owner@thegreentable.example", role:"owner", membership_status:"active" },
+    { id:"manager-demo", name:"Sara Ahmed", email:"sara@thegreentable.example", role:"manager", membership_status:"active" },
+    { id:"waiter-demo", name:"Ali Raza", email:"ali@thegreentable.example", role:"waiter", membership_status:"active" },
+    { id:"kitchen-demo", name:"Kitchen team", email:"kitchen@thegreentable.example", role:"kitchen", membership_status:"active" }
   ];
   const DEMO_CATEGORIES = [
     {id:"cat-coffee",name:"Hot drinks",category_type:"product"},
@@ -40,7 +40,7 @@
         return {
           ...saved,
           business:saved.business||{id:"demo-business",name:"The Green Table",business_type:"cafe",currency:"PKR"},
-          members:Array.isArray(saved.members)?saved.members:DEMO_MEMBERS,
+          members:Array.isArray(saved.members)?saved.members.map(member=>({...member,membership_status:member.membership_status||"active"})):DEMO_MEMBERS,
           categories:Array.isArray(saved.categories)?saved.categories:DEMO_CATEGORIES,
           items:Array.isArray(saved.items)?saved.items:DEMO_ITEMS,
           tables:Array.isArray(saved.tables)?saved.tables:DEMO_TABLES,
@@ -96,7 +96,7 @@
     $("#owner-greeting").textContent=state.user?.user_metadata?.display_name||"Business Owner";
   }
   function renderStats() {
-    $("#stat-team").textContent=state.members.length;
+    $("#stat-team").textContent=state.members.filter(member=>member.membership_status!=="suspended").length;
     $("#stat-products").textContent=state.items.filter(item=>item.is_active!==false).length;
     $("#stat-tables").textContent=state.tables.filter(table=>table.is_active!==false).length;
     const end=state.subscription?.trial_ends_at?new Date(state.subscription.trial_ends_at):null;
@@ -114,17 +114,73 @@
   }
   function renderMembers() {
     const list=$("#member-list");list.replaceChildren();
+    const activeCount=state.members.filter(member=>member.membership_status!=="suspended").length;
     state.members.forEach(member=>{
+      const status=member.membership_status||"active";
       const row=document.createElement("div");row.className="member-row";
+      row.classList.toggle("is-suspended",status==="suspended");
       const avatar=document.createElement("span");avatar.className="member-avatar";avatar.textContent=initials(member.name||member.email||"Staff");
       const info=document.createElement("span");info.className="member-info";
       const name=document.createElement("strong");name.textContent=member.name||member.email||"Team member";
       const email=document.createElement("small");email.textContent=member.email||member.user_id||"Workspace member";
-      info.append(name,email);
+      const statusText=document.createElement("small");statusText.className="member-status";statusText.textContent=status==="suspended"?"Suspended · no workspace access":"Active member";
+      info.append(name,email,statusText);
       const role=document.createElement("span");role.className="role-tag";role.textContent=member.role;
-      row.append(avatar,info,role);list.appendChild(row);
+      row.append(avatar,info,role);
+
+      const isSelf=member.user_id===state.user?.id || member.id==="owner-demo";
+      const canManage=["owner","manager"].includes(state.role)
+        && !isSelf && member.role!=="owner"
+        && !(state.role==="manager" && member.role==="manager");
+      if(canManage){
+        const controls=document.createElement("div");controls.className="member-controls";
+        const roleSelect=document.createElement("select");roleSelect.className="member-role-select";
+        roleSelect.setAttribute("aria-label","Role for "+(member.email||member.name||"team member"));
+        const allowedRoles=state.role==="owner"?["manager","waiter","kitchen","counter"]:["waiter","kitchen","counter"];
+        const currentRole=allowedRoles.includes(member.role)?member.role:allowedRoles[0];
+        allowedRoles.forEach(value=>{
+          const option=document.createElement("option");option.value=value;
+          option.textContent=value==="manager"?"Manager":value==="waiter"?"Waiter":value==="kitchen"?"Kitchen / chef":"Counter staff";
+          roleSelect.appendChild(option);
+        });
+        roleSelect.value=currentRole;
+        controls.appendChild(roleSelect);
+        controls.appendChild(makeAction("Save role","",()=>manageMember(member,"change_role",roleSelect.value)));
+        controls.appendChild(status==="suspended"
+          ?makeAction("Reactivate","",()=>manageMember(member,"reactivate"))
+          :makeAction("Suspend","danger",()=>manageMember(member,"suspend")));
+        row.appendChild(controls);
+      }
+      list.appendChild(row);
     });
-    $("#member-count").textContent=state.members.length+" members";
+    $("#member-count").textContent=state.members.some(member=>member.membership_status==="suspended")
+      ?activeCount+" active · "+state.members.length+" total"
+      :state.members.length+" members";
+  }
+  async function manageMember(member,action,role) {
+    const userId=member.user_id||member.id;
+    if(!userId||member.role==="owner"||userId===state.user?.id){toast("The business owner cannot be changed or suspended.");return;}
+    if(state.demo){
+      if(action==="change_role")member.role=role;
+      else if(action==="suspend")member.membership_status="suspended";
+      else if(action==="reactivate")member.membership_status="active";
+      else return;
+      saveDemoData();renderMembers();renderStats();
+      toast(action==="change_role"?"Demo staff role updated.":action==="suspend"?"Demo staff access suspended.":"Demo staff access restored.");
+      return;
+    }
+    const {error}=await state.client.rpc("manage_business_member",{
+      p_business_id:state.business.id,
+      p_user_id:userId,
+      p_action:action,
+      p_role:action==="change_role"?role:null
+    });
+    if(error){toast(error.message||"Could not update this team member.");return;}
+    if(action==="change_role")member.role=role;
+    else if(action==="suspend")member.membership_status="suspended";
+    else if(action==="reactivate")member.membership_status="active";
+    renderMembers();renderStats();
+    toast(action==="change_role"?"Staff role updated.":action==="suspend"?"Staff access suspended.":"Staff access reactivated.");
   }
   function makeAction(label,kind,handler) {
     const button=document.createElement("button");
@@ -312,6 +368,7 @@
 
     const selectedMembership=memberships[0];
     state.role=selectedMembership.role;
+    configureInviteRole();
     if(!["owner","manager"].includes(state.role)){
       $("#backend-banner").hidden=false;
       $("#backend-banner span").textContent="Your staff account is active as "+state.role+". Waiter, counter and kitchen workspaces are part of the Restaurant Operations phase; this owner/manager console is restricted to business management roles.";
@@ -326,7 +383,7 @@
     const [businessResult,subscriptionResult,membersResult,categoriesResult,itemsResult,tablesResult]=await Promise.all([
       state.client.from("businesses").select("*").eq("id",businessId).single(),
       state.client.from("business_subscriptions").select("*").eq("business_id",businessId).maybeSingle(),
-      state.client.from("business_memberships").select("user_id,role,membership_status,created_at").eq("business_id",businessId).eq("membership_status","active"),
+      state.client.from("business_memberships").select("user_id,role,membership_status,created_at").eq("business_id",businessId).in("membership_status",["active","suspended"]),
       state.client.from("business_categories").select("*").eq("business_id",businessId).order("created_at"),
       state.client.from("business_items").select("*").eq("business_id",businessId).order("created_at"),
       state.client.from("business_tables").select("*").eq("business_id",businessId).order("sort_order").order("created_at")
@@ -340,7 +397,7 @@
     const profileMap=new Map((profiles||[]).map(profile=>[profile.id,profile]));
     state.members=(membersResult.data||[]).map(row=>{
       const profile=profileMap.get(row.user_id)||{};
-      return {user_id:row.user_id,name:row.user_id===state.user.id?(profile.display_name||"You · Business owner"):(profile.display_name||"Team member"),email:profile.email||null,role:row.role};
+      return {user_id:row.user_id,name:row.user_id===state.user.id?(profile.display_name||"You · Business owner"):(profile.display_name||"Team member"),email:profile.email||null,role:row.role,membership_status:row.membership_status};
     });
     state.categories=categoriesResult.data||[];state.items=itemsResult.data||[];state.tables=tablesResult.data||[];
     state.demo=false;refreshDemoUi();
@@ -377,6 +434,14 @@
     const {data,error}=await state.client.from("business_items").insert({...item,business_id:state.business.id}).select().single();
     if(error){toast(error.message);return;}
     state.items.push(data);renderItems();renderStats();$("#item-form").reset();renderCategories();toast("Menu item added.");
+  }
+  function configureInviteRole() {
+    const managerOption=$("#invite-role")?.querySelector('option[value="manager"]');
+    if(managerOption){
+      managerOption.disabled=state.role!=="owner";
+      managerOption.hidden=state.role!=="owner";
+      if(state.role!=="owner"&&$("#invite-role").value==="manager")$("#invite-role").value="waiter";
+    }
   }
   async function inviteMember(event) {
     event.preventDefault();
@@ -491,6 +556,8 @@
     const params=new URLSearchParams(window.location.search);
     state.demo=params.get("demo")==="1"||localStorage.getItem("sdc-qr-demo-mode")==="true";
     if(state.demo){
+      state.role="owner";
+      configureInviteRole();
       localStorage.setItem("sdc-qr-demo-mode","true");
       const demo=loadDemoData();state.business=demo.business;state.members=demo.members;state.categories=demo.categories;state.items=demo.items;state.tables=demo.tables;state.subscription=demo.subscription;
       refreshDemoUi();registerPwa();return;
