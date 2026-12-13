@@ -180,6 +180,7 @@ Deno.serve(async (request) => {
       return json(502, {
         error: "auth_invitation_failed",
         invitationPending: true,
+        invitationId,
         emailSent: false,
         message: authInviteError?.message || "The invitation was saved, but Supabase could not send the Auth invitation email. Check the project's SMTP configuration and retry."
       }, origin);
@@ -205,6 +206,7 @@ Deno.serve(async (request) => {
       return json(502, {
         error: "existing_user_notification_failed",
         invitationPending: true,
+        invitationId,
         emailSent: false,
         message: "The account is linked to this invitation, but its sign-in email could not be delivered. Check custom SMTP and retry the same email and role."
       }, origin);
