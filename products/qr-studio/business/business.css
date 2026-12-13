@@ -185,3 +185,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:380px){.brand{font-size:11px;gap:7px}.brand-mark{width:34px;height:34px}.environment-label{font-size:8px;padding:6px 7px}.avatar-button{width:30px;height:30px}.plan-choices{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 @media print{.app-header,.sidebar,.dashboard-header,.demo-banner,.backend-banner,.page-heading button,.primary-button,.secondary-button,.dashboard-footer{display:none!important}.dashboard-layout{display:block}.dashboard-main{padding:0}.dashboard-panel{display:block!important;break-inside:avoid}}
+
+.progress-track .progress-one-fifth{width:20%}
+.dashboard-toast{position:fixed;z-index:80;bottom:22px;left:50%;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;background:#e2f6be;color:#15200b;padding:11px 16px;border-radius:10px;font-size:11px;font-weight:800;box-shadow:0 12px 40px #0008;max-width:calc(100vw - 30px)}
+.dashboard-toast.is-visible{opacity:1;transform:translate(-50%,0)}
