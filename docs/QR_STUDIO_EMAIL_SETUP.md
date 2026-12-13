@@ -13,23 +13,25 @@
 
 Supabase's built-in SMTP service is intended for development/testing. It only sends to addresses on the Supabase organization team, has a current project-wide limit of two messages per hour, and provides no delivery SLA. It refuses mail to arbitrary external staff addresses until a custom SMTP provider is configured. These restrictions apply regardless of the project's plan. Custom SMTP can be configured on the Free Plan; enabling it through the Dashboard raises the default email-send rate limit to 30 per hour.
 
-Official reference: https://supabase.com/docs/guides/auth/auth-smtp
+Official references: https://resend.com/docs/send-with-smtp and https://supabase.com/docs/guides/auth/auth-smtp
 
 ## Configure a production sender
 
-Choose an SMTP provider and verify a sending domain you control. Supabase documents providers including Resend, AWS SES, Postmark, Twilio SendGrid, ZeptoMail and Brevo.
+Resend is the selected primary provider for SDC. The central SDC Resend account will be shared as an external delivery vendor only; QR Studio keeps its own Supabase project, Auth users, templates, invitation records and secrets. See [SDC shared email provider architecture](SDC_EMAIL_PROVIDER_ARCHITECTURE.md) for the boundary and future-product policy.
+
+Before configuring SMTP, the owner must create/sign in to the Resend account, add an agreed sending subdomain (a candidate is `notify.softwaredamagecontrol.com`, subject to checking the current DNS/mail setup), verify it using the DNS records Resend provides, and create a QR Studio-specific sending API key. Do not change the existing root-domain MX records or enable inbound receiving for this outgoing-mail setup. Do not paste the API key into chat or commit it to the repository.
 
 In the **SDC QR Studio** Supabase project:
 
 1. Open **Authentication → SMTP Settings**.
 2. Enable custom SMTP.
-3. Enter the provider's SMTP host, port, username and password.
-4. Set a verified sender address, for example `no-reply@your-verified-sending-domain`, and sender name `SDC QR Studio`.
+3. Enter these Resend SMTP values: host `smtp.resend.com`; port `465` (implicit TLS) or `587` (STARTTLS); username `resend`; password = the QR Studio-specific Resend API key.
+4. Set a verified sender address on the sending subdomain (for example `qr-studio@notify.softwaredamagecontrol.com`, only after that domain has been verified) and sender name `SDC QR Studio`.
 5. Save and run a test email to an address outside your Supabase organization team.
 6. When custom SMTP is enabled through the Supabase Dashboard, the default Auth email-send limit becomes 30 messages per hour; adjust it under **Authentication → Rate Limits** if your provider/account permits a different limit. (When configuring SMTP through the Management API, the built-in 2/hour limit remains until `rate_limit_email_sent` is also updated.)
 7. Keep SMTP credentials in Supabase's SMTP settings only. Never commit them to Git, add them to browser JavaScript or paste them into chat.
 
-Configure the DNS records exactly as the selected provider supplies them. Enable SPF and DKIM; publish a DMARC policy for the sending domain. Disable click tracking, URL rewriting or link wrapping for Auth emails: rewriting confirmation or magic links can break Supabase's signed URLs.
+Configure the DNS records exactly as Resend supplies them. Enable SPF and DKIM; publish a DMARC policy for the sending domain. Do not create duplicate SPF records or change the existing root MX records. Disable click tracking, URL rewriting or link wrapping for Auth emails: rewriting confirmation or magic links can break Supabase's signed URLs. Resend's SMTP password is an API key, so use only the dedicated QR Studio key and keep it in Supabase's SMTP settings.
 
 ## Apply the branded email templates
 
