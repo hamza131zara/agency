@@ -15,7 +15,7 @@ CATALOGUE = ROOT / "products.html"
 
 EXPECTED_IDS = {
     "strideto", "regexlab", "jotjson",
-    "siteintel-pulse", "free-ai-mixer", "auto-trading-agent",
+    "siteintel-pulse", "free-ai-mixer", "auto-trading-agent", "qr-studio",
 }
 PUBLIC_DETAIL_IDS = EXPECTED_IDS - {"auto-trading-agent"}
 
@@ -68,11 +68,11 @@ def main():
     if len(ids) != len(set(ids)):
         fail("product release register IDs must be unique")
     if set(ids) != EXPECTED_IDS:
-        fail(f"expected six release records; found {sorted(set(ids))}")
+        fail(f"expected {len(EXPECTED_IDS)} release records; found {sorted(set(ids))}")
 
     readiness_ids = {p.get("id") for p in readiness.get("products", [])}
     if readiness_ids != EXPECTED_IDS:
-        fail("release register does not match six-candidate readiness inventory")
+        fail("release register does not match the product-catalogue readiness inventory")
 
     cards = {
         item_id: status
@@ -81,7 +81,7 @@ def main():
         )
     }
     if set(cards) != EXPECTED_IDS:
-        fail("product catalogue cards do not match the six release-register IDs")
+        fail("product catalogue cards do not match the release-register IDs")
 
     expected_catalogue_states = {
         "strideto": "public",
@@ -90,6 +90,7 @@ def main():
         "siteintel-pulse": "development",
         "free-ai-mixer": "development",
         "auto-trading-agent": "unavailable",
+        "qr-studio": "development",
     }
     expected_dispositions = {
         "strideto": "reference-only",
@@ -98,6 +99,7 @@ def main():
         "siteintel-pulse": "development-only",
         "free-ai-mixer": "development-only",
         "auto-trading-agent": "excluded",
+        "qr-studio": "development-only",
     }
     expected_release_states = {
         "strideto": "hosted-reference-not-for-resale",
@@ -106,6 +108,7 @@ def main():
         "siteintel-pulse": "not-released",
         "free-ai-mixer": "not-released",
         "auto-trading-agent": "not-released",
+        "qr-studio": "not-released",
     }
 
     for product in products:
@@ -173,7 +176,10 @@ def main():
                 fail(f"{product_id}: commercial offer lacks approval evidence")
 
         if product_id in PUBLIC_DETAIL_IDS:
-            page = ROOT / "products" / f"{product_id}.html"
+            detail_page_overrides = {
+                "qr-studio": ROOT / "products" / "qr-studio" / "index.html",
+            }
+            page = detail_page_overrides.get(product_id, ROOT / "products" / f"{product_id}.html")
             page_text = require_file(page)
             if f'data-product-id="{product_id}"' not in page_text:
                 fail(f"{product_id}: detail page ID does not match release register")
@@ -207,7 +213,7 @@ def main():
         print("Product release governance validation passed with an approved installable product.")
     else:
         print(
-            "Product release governance validation passed: six records, "
+            "Product release governance validation passed: seven records, "
             "catalogue parity, explicit approval gates and no unapproved installable/commercial claims."
         )
 

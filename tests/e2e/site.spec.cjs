@@ -41,6 +41,9 @@ const PAGES = [
   '/approach.html',
   '/team.html',
   '/products.html',
+  '/products/qr-studio/',
+  '/products/qr-studio/business/',
+  '/products/qr-studio/business/dashboard/',
   '/products/strideto.html',
   '/products/regexlab.html',
   '/products/jotjson.html',
@@ -75,7 +78,7 @@ test.describe('Phase I route and content checks', () => {
   }
 
   test('internal page links use safe attributes when opening new tabs', async ({ page }) => {
-    for (const route of ['/', '/services.html', '/work.html', '/about.html', '/approach.html', '/team.html', '/products.html', '/products/strideto.html', '/products/regexlab.html', '/products/jotjson.html', '/products/siteintel-pulse.html', '/products/free-ai-mixer.html', '/automation.html', '/contact.html', '/privacy.html', '/terms.html', '/disclaimer.html', '/work/regexlab.html', '/work/jotjson.html', '/work/siteintel-pulse.html', '/work/free-ai-mixer.html']) {
+    for (const route of ['/', '/services.html', '/work.html', '/about.html', '/approach.html', '/team.html', '/products.html', '/products/qr-studio/', '/products/strideto.html', '/products/regexlab.html', '/products/jotjson.html', '/products/siteintel-pulse.html', '/products/free-ai-mixer.html', '/automation.html', '/contact.html', '/privacy.html', '/terms.html', '/disclaimer.html', '/work/regexlab.html', '/work/jotjson.html', '/work/siteintel-pulse.html', '/work/free-ai-mixer.html']) {
       await page.goto(route);
       const unsafeLinks = await page.locator('a[target="_blank"]').evaluateAll(links =>
         links.filter(link => !/\bnoopener\b/.test(link.rel) || !/\bnoreferrer\b/.test(link.rel))
@@ -469,16 +472,17 @@ test.describe('Phase I route and content checks', () => {
     await page.goto('/products.html');
     const cards = page.locator('[data-product-card]');
     const visibleCards = page.locator('[data-product-card]:visible');
-    await expect(cards).toHaveCount(6);
-    await expect(page.locator('#product-result-count')).toHaveText('Showing all 6 products.');
+    await expect(cards).toHaveCount(7);
+    await expect(page.locator('#product-result-count')).toHaveText('Showing all 7 products.');
     expect(await cards.evaluateAll(nodes => nodes.map(node => node.dataset.productId))).toEqual([
-      'strideto', 'regexlab', 'jotjson', 'siteintel-pulse', 'free-ai-mixer', 'auto-trading-agent'
+      'strideto', 'regexlab', 'jotjson', 'qr-studio', 'siteintel-pulse', 'free-ai-mixer', 'auto-trading-agent'
     ]);
 
     const expected = [
       ['strideto','platform','public','LIVE · FREE TO USE'],
       ['regexlab','developer-tool','public','PUBLIC TOOL'],
       ['jotjson','developer-tool','public','PUBLIC TOOL'],
+      ['qr-studio','developer-tool','development','IN DEVELOPMENT'],
       ['siteintel-pulse','ai-intelligence','development','IN DEVELOPMENT'],
       ['free-ai-mixer','ai-intelligence','development','IN DEVELOPMENT'],
       ['auto-trading-agent','research','unavailable','NOT AVAILABLE']
@@ -492,15 +496,15 @@ test.describe('Phase I route and content checks', () => {
     }
 
     await page.getByRole('button', { name: 'Developer tools' }).click();
-    await expect(visibleCards).toHaveCount(2);
-    await expect(page.locator('#product-result-count')).toHaveText('Showing 2 of 6 products.');
+    await expect(visibleCards).toHaveCount(3);
+    await expect(page.locator('#product-result-count')).toHaveText('Showing 3 of 7 products.');
 
     await page.getByRole('searchbox', { name: 'Search products' }).fill('JotJSON');
     await expect(visibleCards).toHaveCount(1);
     await expect(visibleCards.first()).toContainText('local-first JSON toolkit');
 
     await page.getByRole('button', { name: 'Clear filters' }).click();
-    await expect(visibleCards).toHaveCount(6);
+    await expect(visibleCards).toHaveCount(7);
 
     await page.getByRole('button', { name: 'AI & intelligence' }).focus();
     await page.keyboard.press('Enter');
@@ -524,14 +528,216 @@ test.describe('Phase I route and content checks', () => {
     await page.getByRole('searchbox', { name: 'Search products' }).fill('no-matching-product-xyz');
     await expect(visibleCards).toHaveCount(0);
     await expect(page.locator('#product-empty-state')).toBeVisible();
-    await expect(page.locator('#product-result-count')).toHaveText('Showing 0 of 6 products.');
+    await expect(page.locator('#product-result-count')).toHaveText('Showing 0 of 7 products.');
 
     await page.getByRole('button', { name: 'Clear filters' }).click();
-    await expect(visibleCards).toHaveCount(6);
+    await expect(visibleCards).toHaveCount(7);
     await expect(page.locator('#product-empty-state')).toBeHidden();
-    await expect(page.locator('#product-result-count')).toHaveText('Showing all 6 products.');
+    await expect(page.locator('#product-result-count')).toHaveText('Showing all 7 products.');
     await expect(page.getByRole('button', { name: 'All products' })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByLabel('Availability')).toHaveValue('all');
+  });
+
+  test('SDC QR Studio advanced QR design, validation and editable Design Studio work', async ({ page }) => {
+    await page.goto('/products/qr-studio/');
+    await expect(page).toHaveTitle(/SDC QR Studio/);
+    await expect(page.locator('h1')).toContainText('Make every scan');
+    await page.waitForFunction(() => typeof window.QRCodeStyling === 'function' && typeof window.jsQR === 'function');
+    await expect(page.locator('#qr-renderer svg')).toBeVisible();
+
+    await page.getByRole('button', { name: /Plain text/i }).click();
+    await page.getByLabel('Text to encode').fill('Welcome to The Green Table');
+    await page.locator('#generate').click();
+    await expect(page.locator('#qr-caption')).toHaveText('Welcome to The Green Table');
+
+    await page.locator('[data-pattern="dots"]').click();
+    await expect(page.locator('[data-pattern="dots"]')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('[data-style-preset="violet"]').click();
+    await expect(page.locator('[data-style-preset="violet"]')).toHaveClass(/is-selected/);
+    await page.locator('#custom-eye-colors').check();
+    await page.locator('#eye-outer-color').evaluate((node, value) => { node.value = value; node.dispatchEvent(new Event('input', { bubbles: true })); node.dispatchEvent(new Event('change', { bubbles: true })); }, '#054080');
+    await page.locator('#eye-inner-color').evaluate((node, value) => { node.value = value; node.dispatchEvent(new Event('input', { bubbles: true })); node.dispatchEvent(new Event('change', { bubbles: true })); }, '#f30505');
+    await page.locator('details:has(#frame-enabled)').evaluate(node => { node.open = true; });
+    await page.locator('#frame-enabled').check();
+    await page.locator('#frame-left').check();
+    await page.locator('#frame-label').fill('SCAN OUR MENU');
+
+    await page.locator('[data-sticker="coffee"]').click();
+    await expect(page.locator('[data-sticker="coffee"]')).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'Validate QR' }).click();
+    await expect(page.locator('#qr-validate-status')).toContainText('Verified', { timeout: 30000 });
+
+    await page.getByRole('tab', { name: 'Design Studio' }).click();
+    await page.getByLabel('Business / store name').fill('QA Cafe Preview');
+    await page.getByLabel('Tagline').fill('A saved cafe design');
+    await page.locator('#design-header-color').evaluate((node, value) => { node.value = value; node.dispatchEvent(new Event('input', { bubbles: true })); node.dispatchEvent(new Event('change', { bubbles: true })); }, '#204b43');
+    await page.locator('#design-accent-color').evaluate((node, value) => { node.value = value; node.dispatchEvent(new Event('input', { bubbles: true })); node.dispatchEvent(new Event('change', { bubbles: true })); }, '#c7f36b');
+    await page.getByRole('button', { name: /Voucher/i }).click();
+    await expect(page.locator('#design-preview')).toHaveAttribute('data-design-type', 'voucher');
+    await page.getByRole('button', { name: 'Save design' }).click();
+    await expect(page.locator('#saved-design-select option')).toHaveCount(2);
+    await page.getByRole('button', { name: 'Open saved' }).click();
+    await expect(page.locator('#design-preview-name')).toHaveText('QA Cafe Preview');
+    await expect(page.locator('#design-preview')).toHaveAttribute('data-design-type', 'voucher');
+    await page.getByRole('button', { name: 'Duplicate draft' }).click();
+    await expect(page.locator('#saved-design-select option')).toHaveCount(3);
+
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download SVG' }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toMatch(/sdc-design-studio\.svg/);
+
+    await page.getByRole('tab', { name: 'Menu Preview' }).click();
+    await page.getByLabel('Restaurant name').fill('QA Cafe Menu');
+    await page.getByLabel('Table number').selectOption('Table 02');
+    await page.getByRole('button', { name: 'Update customer preview' }).click();
+    await expect(page.locator('#menu-title')).toHaveText('QA Cafe Menu');
+    await expect(page.locator('#menu-table-label')).toHaveText('Table 02');
+    await page.getByRole('button', { name: /Add sample item/i }).click();
+    await expect(page.locator('#order-message')).toContainText('No order was sent to staff');
+  });
+
+  test('SDC QR Studio styles load under the site CSP and remain responsive', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/products/qr-studio/');
+    await expect(page.locator('link[rel="stylesheet"][href="./qr-studio.css"]')).toHaveCount(1);
+    await expect(page.locator('script[src="./qr-studio.js"]')).toHaveCount(1);
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(11, 12, 13)');
+    await expect(page.locator('.hero')).toHaveCSS('display', 'grid');
+    await expect(page.locator('.grid').first()).toHaveCSS('display', 'grid');
+    await expect(page.locator('.tab').first()).toBeVisible();
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.reload();
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(11, 12, 13)');
+    const layout = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+      columns: getComputedStyle(document.querySelector('.grid')).gridTemplateColumns
+    }));
+    expect(layout.document).toBeLessThanOrEqual(layout.viewport);
+    expect(layout.columns.trim().split(/\s+/)).toHaveLength(1);
+    await expect(page.getByRole('tab', { name: 'Menu Preview' })).toBeVisible();
+    await page.getByRole('tab', { name: 'Menu Preview' }).click();
+    await expect(page.locator('#menu-view')).toBeVisible();
+  });
+
+  test('SDC QR Studio team roster shows pending demo invitations without claiming email delivery', async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('sdc-qr-business-demo-v1', JSON.stringify({
+        members: [
+          {id:'owner-demo',name:'Demo Owner',email:'owner@example.invalid',role:'owner',membership_status:'active'},
+          {id:'pending-invite-1',invitation_id:'pending-invite-1',name:'qa-pending',email:'qa-pending@example.invalid',role:'waiter',membership_status:'invited'}
+        ]
+      }));
+    });
+    await page.goto('/products/qr-studio/business/dashboard/?demo=1');
+    await page.getByRole('button', { name: /Team & roles/i }).click();
+    const pending = page.locator('.member-row').filter({ hasText: 'qa-pending@example.invalid' });
+    await expect(pending.locator('.member-status')).toContainText('Invitation pending');
+    await expect(pending.getByRole('button', { name: 'Resend email' })).toBeVisible();
+    await pending.getByRole('button', { name: 'Resend email' }).click();
+    await expect(page.locator('#dashboard-toast')).toContainText('Demo invitation only. No email was sent.');
+  });
+
+  test('SDC QR Studio business account page clearly distinguishes live auth from preview mode', async ({ page }) => {
+    await page.goto('/products/qr-studio/business/');
+    await expect(page).toHaveTitle(/Business Workspace/);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('#config-notice')).toBeVisible();
+    await expect(page.locator('#auth-submit')).toBeDisabled();
+    await expect(page.getByRole('link', { name: /Preview owner dashboard/i })).toHaveAttribute('href', './dashboard/?demo=1');
+    await page.getByRole('tab', { name: 'Sign in' }).click();
+    await expect(page.locator('#signup-fields')).toBeHidden();
+    await expect(page.locator('#auth-card-title')).toHaveText('Sign in to your workspace');
+    await page.getByRole('tab', { name: 'Create account' }).click();
+    await expect(page.locator('#signup-fields')).toBeVisible();
+  });
+
+  test('SDC QR Studio owner workspace demo supports profile, team and catalogue interactions', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/products/qr-studio/business/dashboard/?demo=1');
+    await expect(page).toHaveTitle(/Owner Dashboard/);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('#demo-banner')).toBeVisible();
+    await expect(page.locator('#environment-label')).toHaveText('DEMO WORKSPACE');
+    await expect(page.locator('#stat-team')).toHaveText('4');
+
+    await page.locator('.workspace-nav-item[data-panel="profile"]').click();
+    await page.getByLabel('Business name').fill('QA QR Studio Cafe');
+    await page.getByRole('button', { name: 'Save profile' }).click();
+    await expect(page.locator('#sidebar-business-name')).toHaveText('QA QR Studio Cafe');
+
+    await page.getByRole('button', { name: /Team & roles/i }).click();
+    await page.getByLabel('Staff email address').fill('qa-waiter@example.com');
+    await page.getByRole('button', { name: 'Invite team member' }).click();
+    await expect(page.locator('#member-count')).toHaveText('5 members');
+    await expect(page.locator('#invite-status')).toContainText('No email was sent');
+
+    const invitedStaff = page.locator('.member-row').filter({ hasText: 'qa-waiter@example.com' });
+    await page.getByLabel('Role for qa-waiter@example.com').selectOption('kitchen');
+    await invitedStaff.getByRole('button', { name: 'Save role' }).click();
+    await expect(invitedStaff.locator('.role-tag')).toHaveText('kitchen');
+    await invitedStaff.getByRole('button', { name: 'Suspend' }).click();
+    await expect(invitedStaff.locator('.member-status')).toContainText('Suspended');
+    await expect(page.locator('#stat-team')).toHaveText('4');
+    await expect(page.locator('#member-count')).toHaveText('4 active · 5 total');
+    await invitedStaff.getByRole('button', { name: 'Reactivate' }).click();
+    await expect(invitedStaff.locator('.member-status')).toContainText('Active member');
+    await expect(page.locator('#stat-team')).toHaveText('5');
+    await expect(page.locator('#member-count')).toHaveText('5 members');
+
+    await page.getByRole('button', { name: /Menu & catalogue/i }).click();
+    await page.getByLabel('Name', { exact: true }).fill('QA Matcha Latte');
+    await page.getByLabel('Price').fill('520');
+    await page.getByRole('button', { name: 'Add to catalogue' }).click();
+    await expect(page.locator('#stat-products')).toHaveText('4');
+    await expect(page.locator('#catalog-list input[aria-label="Item name"]').last()).toHaveValue('QA Matcha Latte');
+
+    await page.locator('#category-name').fill('QA Beverages');
+    await page.getByRole('button', { name: 'Add category' }).click();
+    await expect(page.locator('#category-list input[aria-label="Category name"]').last()).toHaveValue('QA Beverages');
+
+    await page.getByRole('button', { name: /Dining tables/i }).click();
+    await page.getByLabel('Table name / number').fill('QA Table');
+    await page.getByLabel('Area / section').fill('Courtyard');
+    await page.getByLabel('Guest capacity').fill('6');
+    await page.getByRole('button', { name: 'Add table' }).click();
+    const qaTable = page.locator('.table-admin-row').last();
+    await expect(qaTable.locator('input[aria-label="Table name"]')).toHaveValue('QA Table');
+    await expect(qaTable.locator('input[aria-label="Table area"]')).toHaveValue('Courtyard');
+    await expect(page.locator('#stat-tables')).toHaveText('4');
+    await qaTable.locator('input[aria-label="Table name"]').fill('QA Table Updated');
+    await qaTable.getByRole('button', { name: 'Save' }).click();
+    await expect(qaTable.locator('input[aria-label="Table name"]')).toHaveValue('QA Table Updated');
+    await qaTable.getByRole('button', { name: 'Pause' }).click();
+    await expect(qaTable.locator('.managed-meta')).toContainText('Paused');
+    await expect(page.locator('#stat-tables')).toHaveText('3');
+    page.once('dialog', dialog => dialog.accept());
+    await qaTable.getByRole('button', { name: 'Delete' }).click();
+    await expect(page.locator('#table-list')).not.toContainText('QA Table Updated');
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.reload();
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth
+    }));
+    expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+    await expect(page.locator('#demo-banner')).toBeVisible();
+  });
+
+  test('SDC QR Studio business PWA exposes a standalone manifest and app shell', async ({ page }) => {
+    await page.goto('/products/qr-studio/business/');
+    const manifestResponse = await page.request.get('/products/qr-studio/business/manifest.webmanifest');
+    expect(manifestResponse.ok()).toBeTruthy();
+    const manifest = await manifestResponse.json();
+    expect(manifest.display).toBe('standalone');
+    expect(manifest.start_url).toBe('./?source=pwa');
+    await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', './manifest.webmanifest');
+    const workerResponse = await page.request.get('/products/qr-studio/business/sw.js');
+    expect(workerResponse.ok()).toBeTruthy();
+    expect(await workerResponse.text()).toContain('SHELL_FILES');
   });
 
   test('five public product detail pages share a complete and navigable structure', async ({ page }) => {

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0d">
+  <meta name="description" content="Manage your SDC QR Studio business workspace, people, products and subscription.">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Owner Dashboard — SDC QR Studio</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="../icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../business.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+  <script src="./dashboard.js" defer></script>
+</head>
+<body class="dashboard-body">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="dashboard-header">
+    <button class="icon-button sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Open workspace menu" aria-expanded="false">☰</button>
+    <a class="brand" href="../"><span class="brand-mark">⌗</span><span>SDC QR STUDIO<small>BUSINESS WORKSPACE</small></span></a>
+    <div class="dashboard-header-actions">
+      <span class="environment-label" id="environment-label">DEMO WORKSPACE</span>
+      <button class="icon-button" id="install-app" type="button" hidden>Install app</button>
+      <button class="avatar-button" id="account-button" type="button" aria-label="Account menu">BH</button>
+    </div>
+  </header>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="workspace-switcher">
+        <span class="business-avatar" id="business-avatar">GT</span>
+        <span><strong id="sidebar-business-name">The Green Table</strong><small id="sidebar-business-type">Cafe / restaurant</small></span>
+        <span class="switch-caret">⌄</span>
+      </div>
+      <nav class="workspace-nav" aria-label="Business workspace">
+        <button class="workspace-nav-item is-active" data-panel="overview"><span>▦</span> Overview</button>
+        <button class="workspace-nav-item" data-panel="profile"><span>◉</span> Business profile</button>
+        <button class="workspace-nav-item" data-panel="team"><span>♙</span> Team & roles</button>
+        <button class="workspace-nav-item" data-panel="catalog"><span>▤</span> Menu & catalogue</button>
+        <button class="workspace-nav-item" data-panel="tables"><span>▦</span> Dining tables</button>
+        <button class="workspace-nav-item" data-panel="branding"><span>✳</span> Branding</button>
+        <button class="workspace-nav-item" data-panel="subscription"><span>◇</span> Subscription</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="../">← Back to QR Studio</a>
+        <button id="sign-out" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <main id="main" class="dashboard-main">
+      <div class="demo-banner" id="demo-banner"><strong>Preview mode</strong><span>This is sample business data. Changes stay in this browser and are not sent to a live business account.</span></div>
+      <div class="backend-banner" id="backend-banner" hidden><strong>Backend not connected</strong><span>Owner workspace screens are ready. Live data, accounts, staff invitations and subscriptions activate after the dedicated database is configured.</span></div>
+
+      <section class="dashboard-panel is-visible" id="panel-overview" data-panel-section="overview">
+        <div class="page-heading">
+          <div><span class="eyebrow">BUSINESS OVERVIEW</span><h1>Good day, <em id="owner-greeting">Business Owner</em></h1><p>Here is a quick look at your business workspace.</p></div>
+          <button class="primary-button compact" data-open-panel="profile" type="button">Edit business profile →</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>TEAM MEMBERS</span><strong id="stat-team">4</strong><small>People in this workspace</small></article>
+          <article class="stat-card"><span>MENU ITEMS</span><strong id="stat-products">12</strong><small>Active products and services</small></article>
+          <article class="stat-card"><span>DINING TABLES</span><strong id="stat-tables">4</strong><small>Active tables in your workspace</small></article>
+          <article class="stat-card"><span>TRIAL STATUS</span><strong id="stat-trial">7 days</strong><small id="stat-trial-detail">Free trial preview</small></article>
+          <article class="stat-card"><span>SUBSCRIPTION</span><strong id="stat-plan">Trial</strong><small id="stat-plan-detail">Choose monthly or yearly</small></article>
+        </div>
+        <div class="dashboard-columns">
+          <article class="content-card">
+            <div class="card-heading"><div><span class="eyebrow">GETTING STARTED</span><h2>Complete your setup</h2></div><span class="completion" id="setup-progress">2 / 5</span></div>
+            <div class="progress-track"><span id="setup-progress-bar" ></span></div>
+            <div class="setup-steps">
+              <button data-open-panel="profile"><span class="step-dot">1</span><span><strong>Business information</strong><small>Add your business contact and location.</small></span><b>→</b></button>
+              <button data-open-panel="branding"><span class="step-dot">2</span><span><strong>Business branding</strong><small>Upload your logo and set your brand colors.</small></span><b>→</b></button>
+              <button data-open-panel="team"><span class="step-dot">3</span><span><strong>Invite your team</strong><small>Prepare access for managers and staff.</small></span><b>→</b></button>
+              <button data-open-panel="catalog"><span class="step-dot">4</span><span><strong>Add products or services</strong><small>Start building the catalogue customers will see.</small></span><b>→</b></button>
+              <button data-open-panel="subscription"><span class="step-dot">5</span><span><strong>Review your subscription</strong><small>Choose your billing preference after the trial.</small></span><b>→</b></button>
+            </div>
+          </article>
+          <article class="content-card subscription-preview-card">
+            <span class="eyebrow">YOUR PLAN</span><h2>Seven-day free trial</h2>
+            <p>Explore QR Studio before your paid plan begins.</p>
+            <div class="trial-price"><strong>$10</strong><span>/ month</span></div>
+            <div class="trial-alt">Or $100 per year · save $20</div>
+            <button class="secondary-button" data-open-panel="subscription" type="button">Manage subscription →</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="dashboard-panel" id="panel-profile" data-panel-section="profile">
+        <div class="page-heading"><div><span class="eyebrow">WORKSPACE SETTINGS</span><h2>Business <em>profile</em></h2><p>Keep your business identity and contact details accurate.</p></div></div>
+        <form class="content-card editor-form" id="profile-form">
+          <div class="form-grid">
+            <div class="field"><label for="profile-name">Business name</label><input id="profile-name" required maxlength="120" value="The Green Table"></div>
+            <div class="field"><label for="profile-type">Business type</label><select id="profile-type"><option value="cafe">Cafe / coffee shop</option><option value="restaurant">Restaurant</option><option value="hotel">Hotel / guest house</option><option value="food_truck">Food truck</option><option value="pub_bar">Pub / bar</option><option value="food_store">Food store</option><option value="drink_corner">Drink / shake corner</option><option value="retail_shop">Retail shop / store</option><option value="service_business">Service business</option><option value="other">Other</option></select></div>
+            <div class="field"><label for="profile-email">Business email</label><input id="profile-email" type="email" value="hello@thegreentable.example"></div>
+            <div class="field"><label for="profile-phone">Phone / WhatsApp</label><input id="profile-phone" type="tel" value="+92 300 1234567"></div>
+            <div class="field"><label for="profile-location">Location / address</label><input id="profile-location" value="Gulberg, Lahore"></div>
+            <div class="field"><label for="profile-currency">Business currency</label><select id="profile-currency"><option value="PKR">PKR — Pakistani Rupee</option><option value="USD">USD — US Dollar</option><option value="GBP">GBP — Pound Sterling</option><option value="AED">AED — UAE Dirham</option></select></div>
+          </div>
+          <div class="form-actions"><button class="primary-button" type="submit">Save profile</button><span class="form-status" id="profile-status" role="status"></span></div>
+        </form>
+      </section>
+
+      <section class="dashboard-panel" id="panel-team" data-panel-section="team">
+        <div class="page-heading"><div><span class="eyebrow">PEOPLE & PERMISSIONS</span><h2>Team <em>& roles</em></h2><p>Give every employee the access they need — and nothing more.</p></div></div>
+        <div class="role-grid">
+          <article><span class="role-mark">O</span><strong>Owner</strong><small>Full business control, billing and staff permissions.</small></article>
+          <article><span class="role-mark">M</span><strong>Manager</strong><small>Manage business settings, products and team operations.</small></article>
+          <article><span class="role-mark">W</span><strong>Waiter</strong><small>Assigned tables, customer requests and serving updates.</small></article>
+          <article><span class="role-mark">K</span><strong>Kitchen</strong><small>Kitchen orders and preparation status.</small></article>
+          <article><span class="role-mark">C</span><strong>Counter</strong><small>Orders, billing and authorized payment confirmation.</small></article>
+        </div>
+        <div class="content-card">
+          <div class="card-heading"><div><span class="eyebrow">YOUR TEAM</span><h2>Workspace members</h2></div><span class="member-count" id="member-count">4 members</span></div>
+          <div class="member-list" id="member-list"></div>
+        </div>
+        <form class="content-card invite-form" id="invite-form">
+          <div class="card-heading"><div><span class="eyebrow">ADD A TEAM MEMBER</span><h2>Invite staff</h2></div></div>
+          <div class="form-grid">
+            <div class="field"><label for="invite-email">Staff email address</label><input id="invite-email" type="email" placeholder="staff@business.com" required></div>
+            <div class="field"><label for="invite-role">Assign role</label><select id="invite-role"><option value="manager">Manager</option><option value="waiter">Waiter</option><option value="kitchen">Kitchen / chef</option><option value="counter">Counter staff</option></select></div>
+          </div>
+          <div class="form-actions"><button class="primary-button" type="submit" id="invite-submit">Invite team member</button><span class="form-status" id="invite-status" role="status">Live invitations require the private invitation function to be configured.</span></div>
+        </form>
+      </section>
+
+      <section class="dashboard-panel" id="panel-catalog" data-panel-section="catalog">
+        <div class="page-heading"><div><span class="eyebrow">BUSINESS CATALOGUE</span><h2>Menu <em>& catalogue</em></h2><p>Manage menu categories, products and services that customers can browse.</p></div></div>
+        <div class="dashboard-columns catalog-columns">
+          <form class="content-card" id="category-form">
+            <span class="eyebrow">CATEGORIES</span><h2>Add a category</h2>
+            <div class="field"><label for="category-name">Category name</label><input id="category-name" placeholder="e.g. Hot drinks" required></div>
+            <div class="field"><label for="category-kind">Category type</label><select id="category-kind"><option value="product">Products</option><option value="service">Services</option></select></div>
+            <button class="secondary-button" type="submit">Add category</button>
+            <div class="category-list" id="category-list"></div>
+          </form>
+          <form class="content-card" id="item-form">
+            <span class="eyebrow">ITEM DETAILS</span><h2>Add product or service</h2>
+            <div class="field"><label for="item-name">Name</label><input id="item-name" required placeholder="e.g. Cappuccino"></div>
+            <div class="form-grid">
+              <div class="field"><label for="item-type">Type</label><select id="item-type"><option value="product">Product</option><option value="service">Service</option></select></div>
+              <div class="field"><label for="item-price">Price</label><input id="item-price" type="number" min="0" step="0.01" value="450"></div>
+            </div>
+            <div class="field"><label for="item-description">Description</label><textarea id="item-description" rows="3" placeholder="Short description"></textarea></div>
+            <div class="field"><label for="item-category">Category</label><select id="item-category"><option value="">Uncategorized</option></select></div>
+            <button class="primary-button" type="submit">Add to catalogue</button>
+          </form>
+        </div>
+        <div class="content-card"><div class="card-heading"><div><span class="eyebrow">CURRENT CATALOGUE</span><h2>Your items</h2></div><span id="catalog-count" class="member-count">12 items</span></div><div class="catalog-list" id="catalog-list"></div></div>
+      </section>
+
+<section class="dashboard-panel" id="panel-tables" data-panel-section="tables">
+        <div class="page-heading"><div><span class="eyebrow">FLOOR & SEATING</span><h2>Dining <em>tables</em></h2><p>Set up your seating areas, table labels and guest capacity. Inactive tables stay in your workspace but are not offered for new scans.</p></div></div>
+        <div class="dashboard-columns catalog-columns">
+          <form class="content-card" id="table-form">
+            <span class="eyebrow">ADD A TABLE</span><h2>Create a dining table</h2>
+            <div class="field"><label for="table-label">Table name / number</label><input id="table-label" required maxlength="60" placeholder="e.g. Table 01"></div>
+            <div class="form-grid">
+              <div class="field"><label for="table-area">Area / section</label><input id="table-area" maxlength="60" placeholder="e.g. Terrace"></div>
+              <div class="field"><label for="table-capacity">Guest capacity</label><input id="table-capacity" type="number" min="1" max="50" value="4" required></div>
+            </div>
+            <button class="primary-button" type="submit">Add table</button>
+            <p class="field-help">A permanent table code is generated when each table is created.</p>
+            <span class="form-status" id="table-status" role="status"></span>
+          </form>
+          <article class="content-card">
+            <span class="eyebrow">TABLE MANAGEMENT</span><h2>Your seating plan</h2>
+            <p class="field-help">Update table details, pause a table, or remove a table that is no longer used.</p>
+            <div class="table-list" id="table-list" aria-live="polite"></div>
+          </article>
+        </div>
+      </section>
+
+            <section class="dashboard-panel" id="panel-branding" data-panel-section="branding">
+        <div class="page-heading"><div><span class="eyebrow">YOUR VISUAL IDENTITY</span><h2>Business <em>branding</em></h2><p>Your customers see your business identity — never the SDC management workspace.</p></div></div>
+        <form class="content-card branding-editor" id="branding-form">
+          <div class="branding-preview">
+            <div class="brand-preview-logo" id="brand-preview-logo">GT</div>
+            <div><strong id="brand-preview-name">The Green Table</strong><small>Customer-facing brand preview</small></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="brand-logo-file">Business logo</label><input id="brand-logo-file" type="file" accept="image/png,image/jpeg,image/webp"><small class="field-help">PNG, JPG or WebP · up to 1 MB.</small></div>
+            <div class="field"><label for="brand-color">Primary brand color</label><input id="brand-color" type="color" value="#0f8778"></div>
+            <div class="field"><label for="brand-tagline">Customer-facing tagline</label><input id="brand-tagline" value="Fresh food. Thoughtfully made."></div>
+          </div>
+          <div class="form-actions"><button class="primary-button" type="submit">Save branding</button><span class="form-status" id="branding-status" role="status"></span></div>
+        </form>
+      </section>
+
+      <section class="dashboard-panel" id="panel-subscription" data-panel-section="subscription">
+        <div class="page-heading"><div><span class="eyebrow">PLAN & BILLING</span><h2>Your <em>subscription</em></h2><p>Review your free trial and preferred renewal plan.</p></div></div>
+        <div class="content-card current-plan">
+          <div><span class="eyebrow">CURRENT STATUS</span><h2 id="subscription-status">Seven-day free trial</h2><p id="subscription-detail">Trial starts when the business workspace is created.</p></div>
+          <span class="plan-pill" id="subscription-pill">TRIAL</span>
+        </div>
+        <div class="subscription-plans">
+          <article class="plan-card"><span class="eyebrow">MONTHLY</span><h2>$10 <small>/ month</small></h2><p>Flexible month-to-month billing.</p><button type="button" class="secondary-button" data-plan="monthly">Choose monthly</button></article>
+          <article class="plan-card is-recommended"><span class="eyebrow">YEARLY · SAVE $20</span><h2>$100 <small>/ year</small></h2><p>One annual payment, lower total cost.</p><button type="button" class="secondary-button" data-plan="annual">Choose yearly</button></article>
+        </div>
+        <p class="billing-notice" id="billing-notice">Payment processing is not connected. No charge is taken in this preview. A payment provider and approved terms are required before paid subscriptions can activate.</p>
+      </section>
+      <footer class="dashboard-footer">
+        <span>SDC QR Studio · Business workspace</span>
+        <nav aria-label="Legal links"><a href="../../../../privacy.html">Privacy</a><a href="../../../../terms.html">Terms</a><a href="../../../../disclaimer.html">Disclaimer</a></nav>
+        <a href="../">Open QR Generator</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

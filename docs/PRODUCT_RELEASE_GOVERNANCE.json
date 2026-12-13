@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-11-06",
+  "reviewedAt": "2026-12-12",
   "purpose": "Internal P5.4 release-governance register. This file records evidence and approvals required for public release or commercial distribution. It does not constitute approval or a sale offer.",
   "requiredGates": [
     "ownerAuthority",
@@ -297,10 +297,43 @@
       ],
       "approvalEvidence": [],
       "commercialOfferApproved": false
+    },
+    {
+      "productId": "qr-studio",
+      "productName": "SDC QR Studio",
+      "marketplaceDisposition": "development-only",
+      "releaseStatus": "not-released",
+      "ownerAuthority": "not-recorded",
+      "approvedPublicCopy": "not-recorded",
+      "screenshotAndBrandPermissions": "not-approved",
+      "licenseReview": "not-reviewed",
+      "thirdPartyNoticesReview": "not-reviewed",
+      "privacyAndSecurityReview": "not-reviewed",
+      "distributionArtifact": "not-created",
+      "installDocumentation": "not-available",
+      "cleanInstallVerification": "not-run",
+      "versionAndChangelog": "not-established",
+      "pricingApproval": "not-approved",
+      "supportPolicyApproval": "not-approved",
+      "updatePolicyApproval": "not-approved",
+      "refundAndConsumerTerms": "not-approved",
+      "releaseApproval": "not-approved",
+      "readyToInstall": false,
+      "reviewedAt": "2026-12-13",
+      "blockers": [
+        "Phase 1/2/3 remain development previews; no production QR SaaS, live business account, cloud data, paid subscription or restaurant ordering service is released.",
+        "The business account UI and PWA are preview scaffolding. A dedicated QR Studio Supabase project, formal migration, Auth configuration and Data API exposure are still required.",
+        "Review and apply the multi-tenant RLS schema only to a dedicated QR Studio development project; complete cross-tenant, role escalation, invitation and storage policy tests.",
+        "Deploy and test the private invitation Edge Function, configure exact allowed origins, keep JWT verification enabled, and store service-role credentials only as server-side function secrets.",
+        "Validate QR/browser dependencies, self-hosting/integrity strategy, privacy notices and cross-browser install behavior.",
+        "Payment provider, subscription webhooks, trial expiry, invoices, refunds, commercial terms and support policy are not implemented or approved."
+      ],
+      "approvalEvidence": [],
+      "commercialOfferApproved": false
     }
   ],
   "releaseRule": "A product may be marked readyToInstall=true only when owner authority, copy/asset permissions, licence and third-party review, privacy/security review, a versioned distribution artifact, approved installation instructions, a passing clean-install verification, version/change history, support/update policies and final release approval are all recorded as approved/verified. Pricing and consumer/refund terms must also be approved before any paid offer. A public hosted tool can remain public without being installable or commercially offered.",
-  "currentFinding": "No product is approved as ready to install or commercially available through the agency marketplace. STRIDETO is reference-only; RegexLab and JotJSON are public tools without commercial packages; SiteIntel Pulse and Free AI Mixer remain in development; Auto-Trading-Agent is excluded.",
+  "currentFinding": "No product is approved as ready to install or commercially available through the agency marketplace. STRIDETO is reference-only; RegexLab and JotJSON are public tools without commercial packages; SiteIntel Pulse, Free AI Mixer and SDC QR Studio remain in development; Auto-Trading-Agent is excluded.",
   "approvalEvidenceRule": "ApprovalEvidence entries must identify the approver, decision, timestamp/date, exact asset/claim/release version or artifact digest, scope/channels, and an immutable evidence location. Do not use a blank placeholder, repository README or inferred owner identity as approval.",
   "autoTradingBoundary": "This marketplace register does not override or revise the separate Solana Autonomous DEX Trading Agent roadmap. Auto-Trading-Agent remains excluded until its own roadmap exit criteria and explicit owner release approval."
 }
