@@ -52,17 +52,52 @@
       const user = sessionData.session?.user;
       if (!user) return false;
 
+      // An invite must take precedence over an existing workspace. This matters
+      // when an account is already a member of another business.
+      const { data: invitations, error: invitationError } = await state.client
+        .from("business_invitations")
+        .select("id,business_id")
+        .eq("invited_user_id", user.id)
+        .eq("status", "pending")
+        .gt("expires_at", new Date().toISOString())
+        .order("created_at", { ascending: true })
+        .limit(1);
+      if (invitationError) throw invitationError;
+
+      if (invitations?.length) {
+        const invitation = invitations[0];
+        const { error } = await state.client.rpc("accept_business_invitation", {
+          p_invitation_id: invitation.id
+        });
+        if (error) throw error;
+        localStorage.removeItem(pendingKey);
+        try {
+          await state.client.auth.updateUser({
+            data: {
+              pending_business_name: null,
+              pending_business_type: null,
+              pending_billing_interval: null
+            }
+          });
+        } catch (metadataError) {
+          console.warn("Could not clear pending owner-signup metadata:", metadataError);
+        }
+        window.location.href = "./dashboard/?business=" + encodeURIComponent(invitation.business_id);
+        return true;
+      }
+
       const { data: memberships, error: memberError } = await state.client
         .from("business_memberships")
-        .select("business_id")
+        .select("business_id,created_at")
         .eq("user_id", user.id)
         .eq("membership_status", "active")
+        .order("created_at", { ascending: true })
         .limit(1);
       if (memberError) throw memberError;
 
       if (memberships?.length) {
         localStorage.removeItem(pendingKey);
-        window.location.href = "./dashboard/";
+        window.location.href = "./dashboard/?business=" + encodeURIComponent(memberships[0].business_id);
         return true;
       }
 
@@ -77,6 +112,7 @@
             }
           : null
       );
+
       if (pending) {
         const slug = slugify(pending.businessName) + "-" + crypto.randomUUID().slice(0, 6);
         const { error } = await state.client.from("businesses").insert({
@@ -88,7 +124,39 @@
           contact_email: user.email,
           preferred_billing_interval: pending.billingInterval || "monthly"
         });
-        if (error) throw error;
+
+        if (error) {
+          // Concurrent confirmation tabs can race. The unique owner index lets
+          // only one transaction create the workspace; the loser joins it.
+          if (error.code === "23505") {
+            const { data: existing, error: lookupError } = await state.client
+              .from("business_memberships")
+              .select("business_id,created_at")
+              .eq("user_id", user.id)
+              .eq("membership_status", "active")
+              .order("created_at", { ascending: true })
+              .limit(1);
+            if (lookupError) throw lookupError;
+            if (existing?.length) {
+              localStorage.removeItem(pendingKey);
+              try {
+                await state.client.auth.updateUser({
+                  data: {
+                    pending_business_name: null,
+                    pending_business_type: null,
+                    pending_billing_interval: null
+                  }
+                });
+              } catch (metadataError) {
+                console.warn("Could not clear duplicate signup metadata:", metadataError);
+              }
+              window.location.href = "./dashboard/?business=" + encodeURIComponent(existing[0].business_id);
+              return true;
+            }
+          }
+          throw error;
+        }
+
         localStorage.removeItem(pendingKey);
         await state.client.auth.updateUser({
           data: {
@@ -97,25 +165,19 @@
             pending_billing_interval: null
           }
         });
-        window.location.href = "./dashboard/";
-        return true;
-      }
 
-      const { data: invitations, error: invitationError } = await state.client
-        .from("business_invitations")
-        .select("id")
-        .eq("invited_user_id", user.id)
-        .eq("status", "pending")
-        .gt("expires_at", new Date().toISOString())
-        .limit(1);
-      if (invitationError) throw invitationError;
-
-      if (invitations?.length) {
-        const { error } = await state.client.rpc("accept_business_invitation", {
-          p_invitation_id: invitations[0].id
-        });
-        if (error) throw error;
-        window.location.href = "./dashboard/";
+        const { data: createdMemberships, error: createdMembershipError } = await state.client
+          .from("business_memberships")
+          .select("business_id")
+          .eq("user_id", user.id)
+          .eq("membership_status", "active")
+          .order("created_at", { ascending: true })
+          .limit(1);
+        if (createdMembershipError) throw createdMembershipError;
+        const createdBusinessId = createdMemberships?.[0]?.business_id;
+        window.location.href = createdBusinessId
+          ? "./dashboard/?business=" + encodeURIComponent(createdBusinessId)
+          : "./dashboard/";
         return true;
       }
 
@@ -130,7 +192,7 @@
     }
   }
 
-  async function loadConfiguration() {
+    async function loadConfiguration() {
     try {
       const response = await fetch("/.netlify/functions/qr-studio-config", { headers: { Accept: "application/json" }, cache: "no-store" });
       if (!response.ok) throw new Error("Business configuration endpoint is unavailable.");
