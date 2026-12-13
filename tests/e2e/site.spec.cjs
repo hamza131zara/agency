@@ -555,6 +555,7 @@ test.describe('Phase I route and content checks', () => {
     await page.locator('#custom-eye-colors').check();
     await page.locator('#eye-outer-color').evaluate((node, value) => { node.value = value; node.dispatchEvent(new Event('input', { bubbles: true })); node.dispatchEvent(new Event('change', { bubbles: true })); }, '#054080');
     await page.locator('#eye-inner-color').evaluate((node, value) => { node.value = value; node.dispatchEvent(new Event('input', { bubbles: true })); node.dispatchEvent(new Event('change', { bubbles: true })); }, '#f30505');
+    await page.locator('details:has(#frame-enabled)').evaluate(node => { node.open = true; });
     await page.locator('#frame-enabled').check();
     await page.locator('#frame-left').check();
     await page.locator('#frame-label').fill('SCAN OUR MENU');
@@ -576,6 +577,8 @@ test.describe('Phase I route and content checks', () => {
     await page.getByRole('button', { name: 'Open saved' }).click();
     await expect(page.locator('#design-preview-name')).toHaveText('QA Cafe Preview');
     await expect(page.locator('#design-preview')).toHaveAttribute('data-design-type', 'voucher');
+    await page.getByRole('button', { name: 'Duplicate draft' }).click();
+    await expect(page.locator('#saved-design-select option')).toHaveCount(3);
 
     const downloadPromise = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Download SVG' }).click();
