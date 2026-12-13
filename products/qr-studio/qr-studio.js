@@ -268,7 +268,7 @@ async function validateGeneratedQr(){
     else if(result?.data)setValidation("A QR was detected, but the decoded content differs. Regenerate and test again.","bad");
     else setValidation("No QR was detected. Try a simpler pattern, remove the sticker/logo or increase error correction.","bad");
   }catch(error){console.error("QR validation error:",error);setValidation(error.message||"Could not validate the QR image.","bad");}
-  finally{button.disabled=false;button.textContent="Validate QR";renderQr();}
+  finally{button.disabled=false;button.textContent="Validate QR";}
 }
 async function validateUploadedQr(file){
   if(!file)return;const resultNode=$("#scan-upload-result");resultNode.textContent="Decoding image locally…";
