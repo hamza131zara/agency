@@ -25,7 +25,10 @@ The QR Studio workspace migrations are applied to the dedicated project:
 - `20261213054441_qr_studio_storage_policy_path_fix`
 - `20261213054743_qr_studio_admin_roles_only`
 - `20261213055132_qr_studio_team_role_management`
-- `20261213055402_qr_studio_team_management_server_only`
+- `20261213055402_qr_studio_team_management_server_only
+- `20261213101320_qr_studio_single_workspace_per_owner`
+- `20261213101936_qr_studio_invitation_acceptance_rls_fix`
+- `20261213102023_qr_studio_invitation_acceptance_unique_violation_fix``
 - `20261213101320_qr_studio_single_workspace_per_owner`
 
 The database contains nine QR Studio tables, each with Row Level Security enabled. One account owns one business workspace in this phase; a unique owner index and signup race handling prevent duplicate workspaces.
@@ -50,7 +53,7 @@ The branch includes these Phase 3 workspace capabilities:
 
 - Email/password business registration and sign-in, with owner business creation.
 - Owner and manager workspace access, plus waiter, kitchen and counter membership roles.
-- Staff invitations through the JWT-verified `invite-business-member` Edge Function. New accounts receive an Auth invitation email. Existing QR Studio accounts are linked to the invitation and can accept it on their next sign-in.
+- Staff invitations through the JWT-verified `invite-business-member` Edge Function. New accounts receive a Supabase Auth invitation email; existing QR Studio accounts receive a one-time sign-in link. Pending invitations appear in the team roster and can be resent. External delivery requires custom SMTP; see `docs/QR_STUDIO_EMAIL_SETUP.md`.
 - Staff role changes and suspend/reactivate actions use the JWT-verified `manage-business-member` Edge Function. Its privileged database routine is executable only by `service_role`, never browser users. Owners can manage manager and staff roles; managers can manage only waiter/kitchen/counter staff. No one can alter or suspend the owner through this feature.
 - Only owner/manager roles can edit business settings, menu categories/items and dining tables; waiter, kitchen and counter users are recognized but routed to a later operations workspace.
 - Business profile editing (name, type, business contact, phone, address and currency).
@@ -107,6 +110,12 @@ The function `invite-business-member` is deployed and active on the QR Studio pr
 If the production or preview frontend origin changes, update the function's `defaultOrigins` list and redeploy. The current allow-list contains the SDC production origins and the PR #68 Netlify Deploy Preview origin.
 
 
+## Auth email and invitation delivery
+
+The owner has already set the production Site URL and redirect URL allow-list, and has manually confirmed a signup email. The external staff invitation path still requires a custom SMTP provider; Supabase's default SMTP is restricted to team-authorized recipients and a very low project-wide send limit. See the dedicated runbook at `docs/QR_STUDIO_EMAIL_SETUP.md` and the branded HTML templates in `supabase/templates/`.
+
+The deployed `invite-business-member` function sends a signup invitation to new users or a sign-in magic link to existing QR Studio accounts. It leaves failed invitations pending and supports retry from the team roster. Successful delivery to a real external recipient has not yet been confirmed; do not mark email invitations production-ready until the runbook's new-user and existing-user tests pass.
+
 ## CLI and configuration-as-code
 
 The repository includes `supabase/config.toml`. It identifies the dedicated QR Studio production remote by project reference and records the intended production Auth Site URL, Redirect URL allow-list, email confirmation setting, and JWT verification for both `invite-business-member` and `manage-business-member`. The same file keeps local development pointed at localhost.
@@ -132,13 +141,16 @@ These amounts are proposed product settings, not an approved live billing contra
 - [x] Create the private business asset bucket and access policies.
 - [x] Deploy the staff invitation Edge Function with JWT verification.
 - [x] Connect the app's public bootstrap to the QR Studio project.
-- [ ] Set the Auth Site URL and exact Redirect URLs above.
-- [ ] Test registration, email confirmation and sign-in using a real test account.
-- [ ] Test invitation and acceptance for a new user and an existing QR Studio user.
-- [ ] Test two isolated businesses and verify that neither can read the other's profile, menu, table or storage data.
-- [ ] Test private logo upload and signed URL display.
-- [ ] Run the final browser, responsive, accessibility and CI checks on the latest PR commit.
-- [ ] Configure a production email sender and approve commercial/billing terms before launch.
+- [x] Set the Auth Site URL and exact Redirect URLs above (manually confirmed by the owner).
+- [x] Test owner registration, email confirmation, sign-in, dashboard access and business profile (manually confirmed by the owner).
+- [x] Verify two-business tenant isolation for business, categories, menu items, tables and private Storage object policies with a rollback-only test.
+- [x] Test invitation acceptance and role activation with a rollback-only SQL regression test.
+- [ ] Configure a production/custom SMTP sender and branded Auth templates; then test delivery to an external staff address.
+- [ ] Complete a real staff invitation test for both a new account and an existing QR Studio account.
+- [ ] Test private business-logo upload and signed URL display using the owner account.
+- [ ] Enable leaked-password protection in Auth and re-run the Supabase Auth/security advisor.
+- [ ] Run the latest browser, responsive and accessibility checks and ensure the latest CI run is green.
+- [ ] Approve commercial/billing terms before activating any paid subscription.
 
 Do not merge PR #68 or announce public registration as launch-ready until the remaining Auth, email, tenant-isolation and browser verification checks have passed.
 
