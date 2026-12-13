@@ -329,3 +329,14 @@ input[type="checkbox"]{width:auto;min-width:16px;height:16px;accent-color:var(--
  .section-summary-note{display:none}
  .design-preview[data-design-type="catalogue"] .design-preview-items{grid-template-columns:1fr}
 }
+
+/* User-selectable Design Studio brand colors */
+.design-preview{background:var(--design-bg,#f1eee7)}
+.design-preview-header{background:var(--design-header,#222a23)}
+.design-overline{color:var(--design-accent,#c7f36b)}
+.design-preview.theme-modern{background:var(--design-bg,#f5eadb)}
+.design-preview.theme-modern .design-preview-header{background:var(--design-header,#5b3726)}
+.design-preview.theme-bold{background:var(--design-bg,#e9edf7)}
+.design-preview.theme-bold .design-preview-header{background:var(--design-header,#202945)}
+.design-preview.theme-fresh{background:var(--design-bg,#eff5e9)}
+.design-preview.theme-fresh .design-preview-header{background:var(--design-header,#204b43)}
