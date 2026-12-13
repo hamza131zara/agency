@@ -575,7 +575,7 @@ using (
   bucket_id = 'qr-studio-assets'
   and exists (
     select 1 from public.businesses as b
-    where b.id::text = (storage.foldername(name))[2]
+    where b.id::text = (storage.foldername(storage.objects.name))[2]
       and private.has_business_role(b.id, null)
   )
 );
@@ -587,7 +587,7 @@ with check (
   bucket_id = 'qr-studio-assets'
   and exists (
     select 1 from public.businesses as b
-    where b.id::text = (storage.foldername(name))[2]
+    where b.id::text = (storage.foldername(storage.objects.name))[2]
       and private.has_business_role(b.id, array['owner','manager'])
   )
 );
@@ -599,7 +599,7 @@ using (
   bucket_id = 'qr-studio-assets'
   and exists (
     select 1 from public.businesses as b
-    where b.id::text = (storage.foldername(name))[2]
+    where b.id::text = (storage.foldername(storage.objects.name))[2]
       and private.has_business_role(b.id, array['owner','manager'])
   )
 )
@@ -607,7 +607,7 @@ with check (
   bucket_id = 'qr-studio-assets'
   and exists (
     select 1 from public.businesses as b
-    where b.id::text = (storage.foldername(name))[2]
+    where b.id::text = (storage.foldername(storage.objects.name))[2]
       and private.has_business_role(b.id, array['owner','manager'])
   )
 );
@@ -619,7 +619,7 @@ using (
   bucket_id = 'qr-studio-assets'
   and exists (
     select 1 from public.businesses as b
-    where b.id::text = (storage.foldername(name))[2]
+    where b.id::text = (storage.foldername(storage.objects.name))[2]
       and private.has_business_role(b.id, array['owner','manager'])
   )
 );
