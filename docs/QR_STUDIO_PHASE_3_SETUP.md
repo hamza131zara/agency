@@ -78,21 +78,20 @@ Optional Netlify overrides:
 
 Never place a Supabase secret/service-role key, SMTP password or payment-provider secret in browser code, a public environment file or static site content. Both staff Edge Functions use the project-provided server-side `SUPABASE_SERVICE_ROLE_KEY` environment variable only inside their Edge Function runtimes.
 
-## Authentication URL configuration still required
+## Authentication URL configuration — verified
 
-Before testing real account emails on the production/custom domain, open the **SDC QR Studio** project in the Supabase Dashboard and go to **Authentication → URL Configuration**.
+The owner has manually configured **SDC QR Studio → Authentication → URL Configuration** and shared a screenshot confirming the saved values.
 
-Set the Site URL to:
-
+**Site URL**
 - `https://softwaredamagecontrol.com`
 
-Add these exact Redirect URLs:
-
+**Redirect URLs**
+- `https://softwaredamagecontrol.com`
 - `https://softwaredamagecontrol.com/products/qr-studio/business/`
 - `https://www.softwaredamagecontrol.com/products/qr-studio/business/`
 - `https://deploy-preview-68--software-damage-control.netlify.app/products/qr-studio/business/`
 
-The preview URL is for PR #68 verification; remove it from the allow-list when no longer needed. Also verify email/password sign-up and email confirmation settings. A custom SMTP provider is recommended before public launch for branded, dependable delivery; Supabase's default email service has restrictions and rate limits.
+Keep the production and www business URLs. The Netlify preview entry is temporary; remove it after PR #68 is merged and the preview is retired. Owner account registration and confirmation email have been manually tested successfully. External staff invitation emails still require custom SMTP; follow `docs/QR_STUDIO_EMAIL_SETUP.md`.
 
 ## Staff invitation function
 
