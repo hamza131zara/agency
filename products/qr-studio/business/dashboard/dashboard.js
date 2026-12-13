@@ -128,7 +128,7 @@
       const role=document.createElement("span");role.className="role-tag";role.textContent=member.role;
       row.append(avatar,info,role);
 
-      const isSelf=member.user_id===state.user?.id || member.id==="owner-demo";
+      const isSelf=(Boolean(member.user_id)&&member.user_id===state.user?.id) || member.id==="owner-demo";
       const canManage=["owner","manager"].includes(state.role)
         && !isSelf && member.role!=="owner"
         && !(state.role==="manager" && member.role==="manager");
